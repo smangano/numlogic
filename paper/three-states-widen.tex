@@ -1,0 +1,710 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\Lean}{\textsf{[Lean]}}
+\newcommand{\Paper}{\textsf{[paper]}}
+\newcommand{\Comp}{\textsf{[computed]}}
+\newcommand{\Cited}{\textsf{[cited]}}
+\newcommand{\wdt}{\mathrm{width}}
+\emergencystretch=3em
+
+\title{Three states to widen:\\ where the difficulty of scanning machines begins}
+\author{Salvatore R. Mangano\thanks{The results are joint work of the author with two AI
+systems, Claude (Anthropic) and Codex/ChatGPT (OpenAI). Section~\ref{sec:credits} records who
+did what. This draft was written by Claude from the project notes in
+\url{https://github.com/smangano/numlogic} and has not yet been read in full by the author.}}
+\date{Draft of 31 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A scanning machine reads the binary digits of its input once, from the low end, with finitely
+many states, writes one bit per bit read, and discards the first bit written. An earlier
+paper found that all 72 two-state machines send every input into a cycle, while nine
+three-state machines are undecided. We give a reason for the jump. (1) A machine with $n$
+states makes an input at most $n-2$ digits longer per step, and this is sharp. So no
+two-state machine ever lengthens an input, which settles all two-state machines by one
+argument, checked in Lean. (2) Of the 4{,}176 three-state machines, 736 can lengthen an
+input, and these contain every escaping and every undecided machine. Yet 329 of the 736
+still cycle on every input. For 247 of them a single test explains why: every lengthening
+step is paid back by a shortening step a bounded number of steps away, as read off by copies
+of the machine itself. Lean checks all 247. On the other side, Lean checks that 271 of the
+398 escaping machines have a start that lengthens at every step. (3) For 62 of the cycling
+machines no argument of this kind can exist: Lean checks that their orbits climb by an
+amount proportional to the length of the input, although every orbit eventually cycles.
+(4) Thirteen cycling machines fall on neither side, and all nine undecided machines lie
+beyond the line. We list the open questions; the first is to prove that machine 315 climbs
+without bound. The same tests, run on the 341{,}120 four-state machines, explain about the
+same share as at three states. To our knowledge the exact bound, the test and the use of a
+certified climb as a barrier are new; the methods behind them are standard and are cited.
+\end{abstract}
+
+\section{Introduction}
+
+Scanning machines were introduced in \cite{scanning} as a class of infinite Boolean circuits
+that contains the shortcut Collatz map as a five-state member. The question asked of every
+machine is whether every finite input eventually enters a cycle. That paper reports a census:
+all 72 two-state machines cycle on every input, and of the 4{,}176 three-state machines
+3{,}769 cycle on every input, 398 have an input whose orbit is unbounded, and nine are open.
+The two-state result was an enumeration, and the three-state results were obtained one table
+at a time.
+
+This note asks why the difficulty starts at three states, and how far one kind of argument,
+a bound on the width of the orbit, reaches among the three-state machines. The answer has
+three parts.
+
+\begin{center}
+\begin{tabular}{p{9.6cm}p{2.2cm}p{2.8cm}}
+\toprule
+Result & Status & Where \\
+\midrule
+An $n$-state machine widens an input by at most $n-2$ wires per tick; sharp for every
+$n\ge2$; every two-state machine cycles on every input & \Lean & Theorem \ref{thm:bound} \\
+Three states: 3{,}312 tables never widen, 128 widen only the input 0, and 736 widen some
+nonzero input; the 736 contain all 398 escaping and all nine open tables & \Paper,
+\Comp & Section \ref{sec:three} \\
+The payback test: if every widening tick has a shrinking tick right before it, or every
+widening tick has one right after it, every orbit is bounded & \Paper & Theorem
+\ref{thm:payback} \\
+The test and its versions with up to five ticks of memory cover 247 of the 329 cycling
+tables among the 736 & \Lean & Section \ref{sec:lean} \\
+271 escaping tables have a start that widens on every tick & \Lean{} $+$ \Paper & Section
+\ref{sec:escape} \\
+62 cycling tables have a family of starts whose rise is proportional to the width, so no
+bounded correction of the width proves that they cycle & \Lean{} $+$ \Paper & Section
+\ref{sec:barrier} \\
+Seven cycling tables are bounded by earlier proofs; thirteen are not settled & \Lean, \Comp
+& Sections \ref{sec:barrier}, \ref{sec:open} \\
+Four states: 124{,}256 of 341{,}120 tables can widen; the payback test covers 38{,}269 of
+them; 5{,}586 have a certified climb & \Comp & Section \ref{sec:four} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{How to read the claims.} As in \cite{scanning}, every claim carries a tag.
+\Lean{} means proved in Lean~4 (version 4.29.0) in the repository, with the declaration
+named; \Paper{} means a proof written out here and not machine-checked; \Comp{} means the
+output of an exact computation by a named program; \Cited{} means taken from the literature.
+
+\paragraph{What is not claimed.} Nothing here decides any of the nine open tables, and
+nothing bears on the Collatz conjecture. All 329 cycling tables discussed below were already
+known to cycle; what is new is a common reason for 247 of them and a proof that the reason
+cannot extend to 62 others. The bound $n-2$ is a sharpening of a known lemma. The four-state
+figures are computations, and ``cycles'' and ``escapes'' at four states are observations in
+runs. The claims of novelty rest on a literature search described in
+Section~\ref{sec:prior}, which did not include MathSciNet.
+
+\section{Machines, ticks and width}\label{sec:def}
+
+We repeat the definition of \cite{scanning}.
+
+\begin{definition}
+A \emph{scanning machine with $n$ states} is a table $\tau:\{0,\dots,n-1\}\times\{0,1\}\to
+\{0,\dots,n-1\}\times\{0,1\}$. An input is a sequence of bits $x_0,x_1,\dots$, one per
+\emph{wire}; wire $0$ is the low wire. The scan starts in state $0$ and sets
+$(q_{i+1},e_i)=\tau(q_i,x_i)$. The output is $y_i=e_{i+1}$: the bit emitted at wire $0$ is
+dropped. An input is \emph{finite} if only finitely many wires are true, and is then
+identified with a natural number. We consider only machines that send finite inputs to
+finite inputs. One application is a \emph{tick}, written $F$. The \emph{width} of $x$ is its
+number of binary digits, so $\wdt(0)=0$ and $\wdt(x)=w$ means $2^{w-1}\le x<2^w$.
+\end{definition}
+
+A machine \emph{cycles on $x$} if $F^{t+s}(x)=F^t(x)$ for some $t\ge0$ and $s\ge1$. This
+holds exactly when the orbit of $x$ is bounded, that is, when its widths are bounded. A tick
+\emph{widens} $x$ if $\wdt(F(x))>\wdt(x)$. Tables are counted with the states numbered in order
+of first use, and are named by the codes of \cite{scanning} (program
+\file{claude/machines/show.py}). Words are written low wire first, so $0^j\,1$ is the
+number $2^j$.
+
+Two features of the definition matter below. The machine writes \emph{exactly one bit per bit
+read}, and the scan \emph{continues on the false wires above the input}, which is the only
+way an output can be wider than the input.
+
+\section{At most $n-2$ wires per tick}\label{sec:bound}
+
+\begin{theorem}\label{thm:bound}
+\Lean{} Let $n\ge2$. For every $n$-state scanning machine and every finite input $x$,
+\[\wdt(F(x))\le\wdt(x)+n-2 .\]
+For every $n\ge2$ there is an $n$-state machine with $F(1)=2^{n-2}$, so the bound is
+attained.
+\end{theorem}
+
+\begin{proof}
+Fix a state $p_0$ and let $p_0,p_1,p_2,\dots$ be the states visited from $p_0$ on false
+wires. Among $p_0,\dots,p_n$ two are equal, say $p_a=p_b$ with $a<b\le n$, and the sequence
+is periodic from $p_a$ on. If a one were emitted at the $j$-th false wire for some $j\ge
+n-1\ge a$ (counting from $j=0$), it would be emitted again every $b-a$ wires for ever, and
+the output would not be finite. So only the first $n-1$ false wires can carry a one.
+
+An input of width $w$ is false from wire $w$ on. Taking for $p_0$ the state of the scan at
+wire $w$, the scan emits false from wire $w+n-1$ on. The drop moves every emitted bit down by
+one wire, so $F(x)<2^{w+n-2}$.
+
+For sharpness take the machine in which a true wire leads to state $0$, a false wire leads
+from state $i$ to state $\min(i+1,n-1)$, and the only one emitted is at a false wire read in
+state $n-2$. On the input $1$ it emits a single one, at wire $n-1$.
+\end{proof}
+
+In Lean the statements are \lean{SmallMachineStateCount.widen} and \lean{chain_tick}, for a
+machine given as a table on \lean{Fin n} and for every starting state;
+\lean{tick_testBit} proves that the numerical definition used there is the wire-by-wire scan
+defined above.
+
+\begin{corollary}\label{cor:two}
+\Lean{} No two-state scanning machine widens any input. Hence every two-state machine
+cycles on every finite input \textup{(\lean{two_states_narrow}, \lean{two_states_cycle})}.
+\end{corollary}
+
+In words: to write above the top of its input a machine needs the state in which the input
+ends, a second state that writes the one, and a third that is silent afterwards. The drop of
+the low wire cancels the first write. Three states are therefore the fewest that can widen
+(\lean{three_states_widen}), and the jump in difficulty from two states to three is a
+counting threshold: three is the first size with room for ``arrive, write, stop''.
+
+\begin{remark}\label{rem:two}
+\Comp{} The two-state machines are tamer than the corollary says. On all inputs below
+$2^{14}$, 70 of the 72 tables send every input to a fixed point. The other two both compute
+the Gray code $x\mapsto x\oplus\lfloor x/2\rfloor$ and have cycles whose lengths are powers of
+two (\texttt{widening\_paper.py two}). We have not proved the first statement for all inputs.
+\end{remark}
+
+\begin{remark}\label{rem:oneletter}
+\Cited{} Corollary~\ref{cor:two} depends on the machine writing one bit per bit read.
+Bordihn, Fernau, Holzer, Manca and Mart\'in-Vide \cite{bfhmm} iterate sequential transducers
+whose rules may write any word for each letter read, and their Lemma~17 gives a
+deterministic two-state device whose word doubles in length at every sweep. With unbounded
+alphabets, three states already generate non-recursive languages in their setting
+(Corollary~12 there), which is a second sense in which three states suffice for trouble.
+\end{remark}
+
+\begin{remark}
+\Cited{} Theorem~\ref{thm:bound} sharpens, for this class, the \emph{constant growth lemma}
+of Khoussainov and Nerode \cite{kn}: a function whose graph is recognized by an automaton
+with $C$ states satisfies $|f(x)|\le|x|+C$ (stated as Lemma~1 of Section~2.2 in Rubin's
+survey \cite{rubin}). The proof is the same pumping argument. What is added is the exact
+constant for a table with a dropped wire, its sharpness, the two-state corollary and the
+formal proof.
+\end{remark}
+
+\section{Three states: the width law}\label{sec:three}
+
+\begin{lemma}[Width law]\label{lem:law}
+\Paper{} Suppose a three-state table widens some nonzero input. Then its three states can be
+named $q,b,c$ so that on false wires
+\[q\xrightarrow{\;0/e\;}b\xrightarrow{\;0/1\;}c\xrightarrow{\;0/0\;}c\]
+for some bit $e$, and for every nonzero input $x$ of width $W$, with $s$ the state of the
+scan after it has read the top wire of $x$:
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+$s$ & $\wdt(F(x))$ \\
+\midrule
+$q$ & $W+1$ \\
+$b$ & $W$ \\
+$c$ & at most $W-1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:bound} a tick widens by at most one wire, and it does so exactly when a
+one is emitted at the second false wire above the input. By the proof of that theorem, with
+$n=3$ and $j=1$, this forces $a\ge2$: the states $p_0,p_1,p_2$ are distinct and $p_2$ is
+fixed and silent on false wires. Name them $q,b,c$. The zero rows of the table are then
+determined up to $e$, and the three cases of the table follow by reading off which false
+wires carry a one.
+\end{proof}
+
+We call $s$ the \emph{stop state} of $x$, and $q$ the \emph{armed} state. A tick widens
+exactly when the scan stops armed. The rows for a true wire are free.
+
+\paragraph{The count.} \Comp{} (\texttt{widening\_paper.py counts}.) Of the 4{,}176 three-state
+tables that preserve finite inputs:
+\begin{itemize}[itemsep=1pt]
+\item 3{,}312 do not have the chain of Lemma~\ref{lem:law} and never widen any input. They
+cycle on every input for the two-state reason.
+\item 128 have the chain, but no true wire leads into $q$. Then $q$ is the starting state,
+the only input that stops armed is $0$, and no nonzero input is ever widened. They also
+cycle.
+\item 736 widen some nonzero input. These contain all 398 tables with an escaping input, all
+nine open tables, and 329 tables that cycle on every input.
+\end{itemize}
+An earlier internal count of ``864 tables that can widen'' included the 128; the figures in
+this paper are on the basis of the 736.
+
+\paragraph{What the true-wire rows decide.} \Paper{} Write the targets of the true-wire
+rows of $q,b,c$ as a word of three letters. Nineteen words contain a $q$.
+\begin{itemize}[itemsep=1pt]
+\item $qqq$ (48 tables): every nonzero input stops armed, so every tick widens every nonzero
+input by exactly one wire, and every nonzero input escapes.
+\item $bqc$ and $cqc$ (64 tables): $c$ is absorbing, and while the scan is not in $c$ it
+alternates between $q$ and $b$. So the scan can stop armed only at widths of one parity. Let
+$B$ be the least number that is at least the starting width and has the other parity. The
+width never exceeds $B$, because at width $B$ no tick widens. Every orbit stays within one
+wire of its starting width.
+\end{itemize}
+\Comp{} Each of the other sixteen words contains both cycling and escaping tables. So the
+behaviour of the remaining 624 tables depends on the bits that are written. The three open
+tables of the copy-flip rule (1494, 14031, 18015) share the word $ccq$ with 33 cycling and
+12 escaping tables.
+
+\section{The payback test}\label{sec:payback}
+
+Fix a table among the 736. Let $E$ be the set of pairs $(s,s')$ of states such that some
+nonzero input $x$ has stop state $s$ and a nonzero image $F(x)$ with stop state $s'$. The
+set $E$ is computed exactly by a search over the product of two stacked scans, which has a
+few dozen states (\file{claude/machines/payback.py}).
+
+\begin{theorem}[Payback test]\label{thm:payback}
+\Paper{} Suppose that $(q,q)\notin E$, and that $(q,b)$ and $(b,q)$ are not both in $E$.
+Then there is $f:\{q,b,c\}\to\{-1,0,1\}$ such that $\wdt(x)+f(\text{stop state of }x)$ does
+not increase from $x$ to $F(x)$ whenever both are nonzero. Every orbit is bounded, so the
+machine cycles on every input.
+\end{theorem}
+
+\begin{proof}
+Give the states the weights $\omega(q)=1$, $\omega(b)=0$, $\omega(c)=-1$. By
+Lemma~\ref{lem:law}, $\wdt(F(x))-\wdt(x)\le\omega(s)$. Regard $E$ as a directed graph on three
+nodes in which an edge has the weight of its source. Its simple closed walks have weights
+$1$ for the loop at $q$, $1$ for $q\to b\to q$, $0$ for $q\to c\to q$, and at most $0$
+otherwise. The hypothesis says exactly that no closed walk has positive weight. Then
+$f(s)=$ the largest weight of a walk starting at $s$ is finite and satisfies
+$\omega(s)+f(s')\le f(s)$ on every edge, which is the claim; after subtracting a constant its
+values lie in $\{-1,0,1\}$ (checked for each table by the program). While an orbit stays
+nonzero its width is at most the starting width plus $\max f-\min f\le2$. An orbit that
+reaches $0$ continues from the fixed number $F(0)$, to which the same bound applies.
+\end{proof}
+
+The hypothesis holds in two ways. Either only inputs that shrink have armed images, so a
+shrinking tick comes right before every widening tick; or the image of every widening input
+shrinks, so a shrinking tick comes right after. Hence the name.
+
+\paragraph{More memory.} The same argument works with the last $d$ stop states in place of
+one, or equivalently with $f$ a function of the states of a stack of $d$ copies of the scan
+at the top wire of the input. The exact test for each $d$ is a search for a positive closed
+walk in a finite weighted graph (\file{claude/machines/four-state/pay.py}).
+
+\paragraph{Coverage.} \Comp{} On the 736 tables:
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Smallest $d$ that passes & 1 & 2 & 3 & 4 & 5 & none up to 6 \\
+\midrule
+Cycling tables (329) & 152 & 61 & 27 & 0 & 7 & 82 \\
+Escaping or open tables (407) & 0 & 0 & 0 & 0 & 0 & 407 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The corrections found have range at most five wires. The test has no parameter to tune: the
+reader is the machine itself.
+
+\subsection{In Lean}\label{sec:lean}
+
+\Lean{} \lean{SmallMachinePayback.every_code} and \lean{census}
+(\file{lean/SmallMachinePaybackCases.lean}): each of the 247 tables of the first row cycles
+on every input. The file reuses the checked criterion \lean{SmallMachineCredit.Good} written
+by Codex for \cite{scanning}, which says that the length of a word plus a correction read by
+a finite automaton never increases. The generator \file{claude/machines/payback_lean.py}
+takes the automaton from a stack of copies of the machine and searches nothing else. The
+Lean criterion must also hold for inputs written with extra zeros on top, so the depths in
+the file differ slightly from the table above: 144, 62, 32, 2 and 7 tables at depths 1 to 5.
+The same file also lists the 128 tables that widen only the input $0$, for a total of 375.
+Before this, all but fifteen of the 375 had only the computed certificates of the first
+census.
+
+\subsection{The mirror image on the escaping side}\label{sec:escape}
+
+\Lean{} $+$ \Paper{} A table passes the payback test only if no widening tick is followed by
+a widening tick. \emph{For 271 of the 398 escaping tables there is a start on which every
+tick widens, for ever.} The theorem \lean{SmallMachineEveryTick.widens} takes a pumping
+certificate in the sense of \cite{scanning} (a start with a repeated block, and a round of
+$L$ ticks that returns the same shape with one more copy of the block) and proves, when the
+block has exactly $L$ wires, that
+\[2^{K+mL}\le F^{mL}(x_0)<2^{K+mL+1}\qquad\text{for every } m .\]
+So the width after $mL$ ticks is the starting width plus $mL$, and since a tick adds at most
+one wire (Lemma~\ref{lem:law}, written proof), every single tick adds exactly one.
+\file{SmallMachineEveryTickCases.lean} lists the 271 witnesses (\lean{every_code},
+\lean{census}); 265 reuse Codex's pumping witnesses and six are new.
+
+\Comp{} In runs, 313 of the 398 tables have a seed below 256 whose orbit widens at every
+tick from tick 60 to tick 160, and 79 more have one that never shrinks
+(\texttt{widening\_paper.py runs}). For the 42 tables between 271 and 313 we found no single
+repeated block.
+
+\section{Where width arguments stop}\label{sec:barrier}
+
+\begin{definition}
+A \emph{bounded width correction} for a machine is a function $g$ on finite inputs with
+$|g|\le K$ and a number $m\ge1$ such that $\wdt(F^m(x))+g(F^m(x))\le\wdt(x)+g(x)$ for every
+$x$. The \emph{rise} of $x$ is $\sup_t\wdt(F^t(x))-\wdt(x)$.
+\end{definition}
+
+The potentials of Theorem~\ref{thm:payback} and of Section~\ref{sec:lean} are of this form
+with $m=1$ (set $g(0)$ large enough to cover the image of $0$). So are the width
+certificates of the first census \cite{scanning}, which bound the width after $j+k$ ticks by
+the width after $j$ ticks. A bounded width correction makes no reference to the inside of the
+word.
+
+\begin{proposition}[Barrier]\label{prop:barrier}
+\Paper{} If an $n$-state machine has a bounded width correction, then every input has rise
+at most $2K+(m-1)(n-2)$. Consequently, if there are numbers $w_0$, $f$ and $g>0$ such that
+for every $N$ some input of width at most $w_0+Nf+1$ reaches width at least $w_0+N(f+g)+1$,
+the machine has no bounded width correction.
+\end{proposition}
+
+\begin{proof}
+Along the ticks $0,m,2m,\dots$ the quantity $\wdt+g$ does not increase, so the width at those
+ticks is at most $\wdt(x)+2K$, and Theorem~\ref{thm:bound} bounds the ticks in between. The
+inputs of the second statement have rise at least $Ng$.
+\end{proof}
+
+The proposition is elementary. Its use is that the hypothesis of the second statement can be
+certified for machines that are known to cycle.
+
+\begin{theorem}[Climbs]\label{thm:climb}
+\Lean{} For 62 three-state tables that cycle on every input there are words $r,A,a,B,c$
+(low wire first) and integers $p\ge1$, $\mu,\nu\ge1$ with
+\[F^{p}\bigl(r\,A^{j}\,a\,B^{t}\,c\bigr)=r\,A^{\,j-\mu}\,a\,B^{\,t+\nu}\,c
+\qquad\text{for all } j\ge J_0,\ t\ge t_0,\]
+and $\nu|B|>\mu|A|$; or the same with the roles of the two blocks exchanged (53 and 9
+tables). Hence these tables satisfy the hypothesis of
+Proposition~\ref{prop:barrier}, and none of them has a bounded width correction.
+\end{theorem}
+
+The Lean statements are \lean{SmallMachineClimb.Cert.round} (the identity for all $j$ and
+$t$), \lean{Climbs} (the hypothesis of the proposition, with $g>0$) and \lean{every_code},
+\lean{census} in \file{SmallMachineClimbCases.lean}. The last step, from \lean{Climbs} to the
+absence of a correction, is Proposition~\ref{prop:barrier} and is not in Lean.
+
+One block is used up as fuel while the other grows faster. In 47 of the 62 tables the net
+gain equals the fuel used, so an input of width $w$ reaches width about $2w$. In the other
+fifteen the gain per wire of fuel is $1/2$, $1/3$, $1/5$, $1/6$ or $1/8$ (three tables each),
+and the fuel is a repeating pattern such as $011$ or $00001$ instead of a run of zeros.
+
+\paragraph{Example.} \Comp{} Table 1710 has $F\bigl(0^{j}\,(11)^{t}\,1\bigr)=0^{j-1}\,(11)^{t+1}\,1$.
+So $2^{w}$ climbs in $w$ ticks to $2^{2w+1}-1$, of width $2w+1$, and only then starts to
+fall. Tables 13814 and 40338, whose proofs of cycling in \cite{scanning} needed a defect count
+and a barrier argument, are among the 62.
+
+\paragraph{The split of the 329 cycling tables.}
+\begin{center}
+\begin{tabular}{p{7.6cm}rp{5.4cm}}
+\toprule
+Class & Tables & Status \\
+\midrule
+Bounded rise, by a stack of at most five copies of the machine & 247 & \Lean, Section
+\ref{sec:lean} \\
+Bounded rise, by earlier proofs & 7 & \Lean{} and \Comp, see below \\
+Rise proportional to the width & 62 & \Lean{} $+$ \Paper, Theorem \ref{thm:climb} \\
+Not settled & 13 & \Comp, Section \ref{sec:open} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The seven: tables 9270 and 18021 have a stack of eight copies in the Lean file of
+\cite{scanning}; 14247 has a stack of nine (computed; it has its own Lean proof of cycling);
+for 6045, 25569 and 40584 the orbit of a $w$-bit input stays within $w+1$ bits, and for 29132
+within $w+2$ bits (project notes \file{notes/small-machine-payback.md}, Section~5). All 62
+climbing tables and all 13 unsettled ones are among the 97 tables that \cite{scanning}
+proves to cycle in Lean by arguments that weigh the inside of the word (prices, zero runs,
+defect counts). This is consistent with Proposition~\ref{prop:barrier}: those were the tables
+on which the census's width certificates had failed.
+
+\paragraph{The line is not clean in one respect.} \Comp{} For 6045 and 29132, whose rise is
+proved to be at most one and two wires, the stack search finds no correction up to depth
+five. So a bounded rise does not imply a correction that a small stack of copies of the
+machine can read. Bounded rise is the natural class, and it needs more than one kind of
+proof.
+
+\section{The thirteen unsettled tables and the nine open ones}\label{sec:open}
+
+Let $R(k)$ be the largest value of $\wdt(F^k(x))-\wdt(x)$ over all nonzero inputs. It is
+computed exactly by a search over a stack of $k$ scans (\texttt{widening\_paper.py rise}).
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{llll}
+\toprule
+Tables & $R(k)$, $k=1,\dots,9$ & Largest rise, inputs to 24 bits & Reading \\
+\midrule
+13815, 40374 & $k$ & 12 and 10 & grows; no family found \\
+315, 28706 & $\lceil k/2\rceil$ & 20 and 19 & grows; no family found \\
+5022, 28935 & 1 2 3 4 5 5 6 6 6 & 7 & probably grows slowly \\
+17169 & 1 2 3 4 4 5 5 6 6 & 6 & probably grows slowly \\
+5016, 16953, 21159 & 1 2 2 2 2 3 3 3 3 & 3 & looks constant \\
+5829, 25563, 32808 & 1 1 2 2 2 2 2 2 2 & 2 & looks constant \\
+\midrule
+1494, 18015 & 1 2 3 1 2 3 4 2 3 & 24 from a 56-bit input (1494) & open; cycles in all tests \\
+14031 & 1 2 3 4 2 3 4 2 3 & & open; cycles in all tests \\
+1611, 20358, 28707 & 1 2 3 4 4 4 5 6 7 & over 21{,}000 from the input 128 & open; apparent grower \\
+11286, 23643, 28724 & 1 1 2 2 3 3 4 4 5 & over 10{,}000 from 128 (129 for 23643) & open; apparent grower \\
+\bottomrule
+\end{tabular}
+\caption{\Comp{} Above the rule: the thirteen tables that cycle on every input and whose
+rise is not settled. Each group is one rule started in its different states. Below the rule:
+the nine open tables. The third column is taken from the project notes
+(\file{notes/small-machine-payback.md}, Sections 5 and 5a, and \cite{scanning} for 1494);
+the figures for the growers are after 100{,}000 ticks.}\label{tab:open}
+\end{table}
+
+A value of $R(k)$ for finitely many $k$ proves nothing about all $k$, and $R(k)$ can grow
+with $k$ while the rise of every single input stays small. So Table~\ref{tab:open} is
+evidence only. What we know beyond it, all \Comp:
+
+\begin{itemize}[itemsep=2pt]
+\item \emph{315 and 28706.} The start $0^{N}\,11001$ rises by 35, 67, 139 and 283 wires for
+$N=48,96,192,384$, about $0.73N$, with the width rising by one wire about every six ticks
+(\texttt{widening\_paper.py head}). The widths are regular, but the bits between the bottom and
+the top are not periodic, so the family is not of the form of Theorem~\ref{thm:climb}; a
+search over all heads below $2^{14}$ above a run of zeros found no periodic one.
+\item \emph{13815 and 40374.} A run of $k$ widening ticks in a row needs an input about $3k$
+wires long (exact search to $k=11$), and repeating a block inside such an input does not
+lengthen the run.
+\item \emph{The other nine.} No bounded correction was found with a stack of up to five
+copies, with a stack and the top twelve bits of the word, or with a window at the top of the
+word. A wire-by-wire method that reproves the bound for 6045, 25569 and 40584 without hand
+input fails on all nine (\file{claude/machines/wire-history/}).
+\item \emph{The nine open tables.} None has a climbing certificate and none passes the stack
+search at any depth tried. A payback proof of any of them would need a correction with a
+range of at least 24 wires on 1494 and more than 10{,}000 on the six apparent growers. For
+the six growers a bounded rise would settle the cycling question outright, so the line adds
+nothing there. For copy-flip an unbounded rise is believed and not proved.
+\end{itemize}
+
+\paragraph{Open questions.}
+
+\begin{problem}\label{prob:315}
+Prove that the rise of table 315 is unbounded.
+\end{problem}
+Table 315 is proved to cycle on every input (every positive input reaches a two-cycle,
+\cite{scanning}), and one tick of it is OEIS sequence A404024. Problem~\ref{prob:315} asks
+for a proof that a number keeps getting wider without knowing its bits. The same tool is what
+is missing for the open growers 1611 and 11286, where the stakes are the cycling question
+itself; 315 is a place to develop it where the answer to the cycling question is already
+known.
+
+\begin{problem}
+Decide whether the rise is bounded for each of the other eleven unsettled tables: 13815 and
+40374 (apparently unbounded), 5022, 17169 and 28935 (apparently slowly unbounded), and 5016,
+16953, 21159, 5829, 25563 and 32808 (apparently bounded by 3 and by 2).
+\end{problem}
+
+\begin{problem}
+Does every scanning machine with bounded rise have a bounded width correction computed by a
+finite automaton reading the word? Tables 6045 and 29132 show that a small stack of copies of
+the machine is not always enough. Rational relations with bounded length difference
+\cite{fs} are the natural place to look.
+\end{problem}
+
+\begin{problem}
+For the 42 escaping tables that widen on every tick in runs but have no single-block pumping
+witness, prove that some start widens on every tick.
+\end{problem}
+
+\begin{problem}
+Is it decidable whether a three-state scanning machine has bounded rise? For machines with
+any number of states, cycling on every input is undecidable \cite{scanning}; we do not know
+the status of bounded rise.
+\end{problem}
+
+\section{Four states}\label{sec:four}
+
+\Comp{} The same tests run unchanged on the 341{,}120 four-state tables
+(\file{claude/machines/four-state/}). By Theorem~\ref{thm:bound} a four-state tick widens by
+at most two wires.
+
+\begin{center}
+\small\begin{tabular}{p{7.4cm}rr}
+\toprule
+ & Three states & Four states \\
+\midrule
+Tables that preserve finite inputs & 4{,}176 & 341{,}120 \\
+Widen some nonzero input & 736 (18\%) & 124{,}256 (36\%) \\
+\quad of which by two wires in one tick & 0 & 36{,}288 \\
+Pass the payback test with at most four ticks of memory & 240 (33\%) & 38{,}269 (31\%) \\
+\quad by depth 1, 2, 3, 4 & 152, 61, 27, 0 & 23{,}229, 9{,}930, 3{,}745, 1{,}365 \\
+Certified climb proportional to the width & 62 & 5{,}586 so far \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So $216{,}864+38{,}269=255{,}133$ four-state tables cycle on every input for a width reason,
+against the 236{,}057 certified by the first pass of \cite{scanning}. Of the 85{,}987 tables
+that can widen and fail the test, in runs of every input below 1024: 61{,}826 have an input
+that passes width 100, 1{,}184 have an input unresolved after 3{,}000 ticks, and on 22{,}977
+every input cycles. Of those 22{,}977, 5{,}586 have a climbing certificate of the form of
+Theorem~\ref{thm:climb}, rechecked by \file{recheck4.py}; the gain per wire of fuel ranges
+from $1/5$ to $3/2$, and the seven tables with gain $3/2$ reach two and a half times their
+starting width, which no three-state table with a certificate does.
+
+The share explained by the payback test is the same at both sizes. What grows is the part
+that neither test reaches: thirteen tables at three states, and at four states roughly
+12{,}000 tables that cycle in the runs with little or no measured climb, besides the measured
+climbers without a certificate. None of the four-state results is in Lean.
+
+\section{Related work}\label{sec:prior}
+
+The search is recorded in \file{PRIOR_ART.md} of the repository (section ``Widening by state
+count and the payback test''). It used web searches, about 45 queries of zbMATH Open and 32
+of Math-Net.Ru. MathSciNet was not searched. A failed search does not establish novelty.
+
+\begin{itemize}[itemsep=2pt]
+\item \emph{Growth by a constant.} The constant growth lemma \cite{kn,rubin} is the source
+of Theorem~\ref{thm:bound}, as said above.
+\item \emph{Two-state machines.} Wolfram \cite{wolframifa} and Zhang \cite{zhang} enumerate
+small iterated automata on lists of fixed length and sort the behaviour by inspection.
+Reznykov and Sushchanskii \cite{rs} and Bartholdi, Reznykov and Sushchansky \cite{brs}
+classify the two-state Mealy automata over two letters by the growth of the semigroup they
+generate, on words of fixed length; the groups generated by two- and three-state automata
+are classified in \cite{gns,bgkmnss}. In all of these the word keeps its length, so every
+orbit is finite and the questions are different. We found no statement that two states cannot
+widen, which in those settings would have no content.
+\item \emph{Iterated transducers that change length.} Bordihn et al.\ \cite{bfhmm} study
+them as language generators with rules that write arbitrary words; see
+Remark~\ref{rem:oneletter}. Sutner \cite{sutner} shows that rationality of the orbit relation
+of an iterated transducer is undecidable already when the length is kept. Neither asks
+whether every orbit is bounded.
+\item \emph{The payback test.} ``No closed walk of positive weight, hence a potential'' is
+the standard feasibility test for difference constraints. A potential of the form length
+plus a finite-state term is a weighted-automaton interpretation in the sense of termination
+analysis \cite{hofbauerwaldmann,koprowskiwaldmann}, and inside this project it is Codex's
+credit certificate \cite{scanning}. What we did not find elsewhere is the choice of the
+machine itself as the reader, the resulting closed form on three stop states, and the count
+over a complete class of machines.
+\item \emph{Climbing families.} An identity between words with repeated blocks, checked on
+finitely many cases, is the certificate used for Bouncers in the Busy Beaver challenge
+\cite{bbchallenge} and for non-looping non-termination in rewriting by Emmes, Enger and
+Giesl \cite{eeg}. Our certificates have the same form. What is added is their use: a
+certified climb inside a machine that provably cycles, as a proof that a family of arguments
+cannot apply to it. Brummitt and Rowland \cite{br} survey boundary growth of cellular
+automata from finite seeds, which is the nearest census by growth type; it proves individual
+cases and has no uniform test.
+\end{itemize}
+
+\section{Verification and reproduction}\label{sec:verify}
+
+All files are in \url{https://github.com/smangano/numlogic}; the statements below refer to
+commit \texttt{5606a82} of the main branch.
+
+\paragraph{Lean.} For this draft the files \file{SmallMachineStateCount.lean},
+\file{SmallMachineEveryTickCases.lean}, \file{SmallMachineClimbCases.lean} and
+\file{SmallMachinePaybackCases.lean} were compiled with their dependencies from source in a
+fresh container with the Lean 4.29.0 release (3, 6, 2 and 40 seconds). The command
+\texttt{\#print axioms} reports \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}
+for \lean{widen}, \lean{two_states_cycle}, \lean{chain_tick} and
+\lean{SmallMachinePayback.every_code}, and \lean{propext} and \lean{Quot.sound} for
+\lean{SmallMachineEveryTick.every_code} and \lean{SmallMachineClimb.every_code}. The files
+import only one another and the core library. The project notes record earlier rebuilds of
+the same files on a second machine.
+
+\paragraph{What Lean does not cover.} The classification of the 4{,}176 tables into 3{,}312,
+128 and 736 and the word-by-word statements of Section~\ref{sec:three} are computed and
+proved on paper. Theorem~\ref{thm:bound} is proved in Lean for a general table and is not
+linked to the table codes of the census. Lemma~\ref{lem:law},
+Theorem~\ref{thm:payback} and Proposition~\ref{prop:barrier} are written proofs; Lean proves
+the consequences table by table (cycling for the 247, the width formula for the 271, the
+climbs for the 62). Everything in Sections~\ref{sec:open} and~\ref{sec:four} is computed.
+
+\paragraph{Computations.}
+\begin{center}
+\small\begin{tabular}{p{10.2cm}p{4.8cm}}
+\toprule
+Command & Recomputes \\
+\midrule
+\texttt{python3 claude/machines/widening\_paper.py counts} & the counts of Sections
+\ref{sec:three}--\ref{sec:barrier} \\
+\texttt{python3 claude/machines/widening\_paper.py two} & Remark \ref{rem:two} \\
+\texttt{python3 claude/machines/widening\_paper.py rise 9} & $R(k)$ in Table \ref{tab:open} \\
+\texttt{python3 claude/machines/widening\_paper.py runs} & the 313 and 79 of Section
+\ref{sec:escape} \\
+\texttt{python3 claude/machines/widening\_paper.py head 384} & the climb of 315 and 28706 \\
+\texttt{python3 claude/machines/payback.py} & the one-tick test (on the old basis of 864) \\
+\texttt{python3 claude/machines/ramp.py {-}{-}check ramp\_certificates.txt} & the 62 climbing certificates \\
+\file{claude/machines/four-state/README.md} & Section \ref{sec:four} \\
+\bottomrule
+\end{tabular}
+\end{center}
+For this draft all of these were rerun, including the four-state enumeration and payback
+test, and agreed with the figures above. Not rerun: the largest rises to 24 bits and the
+orbit runs of the four-state tables that fail the test; those figures are taken from the
+project notes.
+
+\section{Contributions}\label{sec:credits}
+
+\begin{description}[leftmargin=0.6cm,itemsep=2pt]
+\item[Sal Mangano] directs the research program of which this is a part
+(see \cite{scanning} for its history). For this note he asked whether it is a coincidence
+that two-state machines are easy and three-state machines are hard, asked for the answer to
+be formalized, asked what would strengthen the result and chose the order of the
+strengthenings (the open tables, four states, the escaping side, the thirteen), asked for the
+wider literature search, and decided that the results should be a paper of their own.
+\item[Claude (Anthropic)] found and proved the $n-2$ bound and wrote its Lean proof; found
+the width law, the payback test and the barrier; wrote the programs, the generators and the
+Lean files for the payback cases, the every-tick theorem and the climbs; ran the four-state
+computations and the attempts on the thirteen; made the literature search; and wrote this
+draft.
+\item[Codex/ChatGPT (OpenAI)] wrote the Lean criterion \lean{SmallMachineCredit.Good} and
+the pumping framework \file{SmallMachinePump.lean} with its witnesses, on which the payback
+and every-tick files are built, and the census proofs of \cite{scanning} that establish
+which tables cycle and which escape.
+\end{description}
+
+\begin{thebibliography}{99}\small
+\bibitem{brs} L. Bartholdi, I. I. Reznykov, V. I. Sushchansky, The smallest Mealy automaton
+of intermediate growth, J. Algebra 295 (2006), 387--414.
+\bibitem{bbchallenge} The bbchallenge Collaboration, Determination of the fifth Busy Beaver
+value, arXiv:2509.12337.
+\bibitem{bgkmnss} I. Bondarenko, R. Grigorchuk, R. Kravchenko, Y. Muntyan, V. Nekrashevych,
+D. Savchuk, Z. \v{S}uni\'c, On classification of groups generated by 3-state automata over a
+2-letter alphabet, Algebra Discrete Math. (2008), no.~1, 1--163.
+\bibitem{bfhmm} H. Bordihn, H. Fernau, M. Holzer, V. Manca, C. Mart\'in-Vide, Iterated
+sequential transducers as language generating devices, Theoret. Comput. Sci. 369 (2006),
+67--81.
+\bibitem{br} C. D. Brummitt, E. Rowland, Boundary growth in one-dimensional cellular
+automata, Complex Systems 21 (2012), 85--116.
+\bibitem{eeg} F. Emmes, T. Enger, J. Giesl, Proving non-looping non-termination
+automatically, IJCAR 2012, LNCS 7364, 225--240.
+\bibitem{fs} C. Frougny, J. Sakarovitch, Synchronized rational relations of finite and
+infinite words, Theoret. Comput. Sci. 108 (1993), 45--82.
+\bibitem{gns} R. I. Grigorchuk, V. V. Nekrashevich, V. I. Sushchanskii, Automata, dynamical
+systems, and groups, Proc. Steklov Inst. Math. 231 (2000), 128--203.
+\bibitem{hofbauerwaldmann} D. Hofbauer, J. Waldmann, Termination of string rewriting with
+matrix interpretations, RTA 2006, LNCS 4098, 328--342.
+\bibitem{kn} B. Khoussainov, A. Nerode, Automatic presentations of structures, in Logic and
+Computational Complexity (LCC '94), LNCS 960, Springer, 1995, 367--392.
+\bibitem{koprowskiwaldmann} A. Koprowski, J. Waldmann, Max/plus tree automata for termination
+of term rewriting, Acta Cybernet. 19 (2009), 357--392.
+\bibitem{scanning} S. R. Mangano, Scanning machines: a class of infinite Boolean circuits
+that contains the Collatz map, working paper, 30 December 2026,
+\href{https://doi.org/10.5281/zenodo.25793070}{doi:10.5281/zenodo.25793070}.
+\bibitem{rs} I. I. Reznykov, V. I. Sushchanskii, Two-state Mealy automata of intermediate
+growth over a two-letter alphabet, Math. Notes 72 (2002), 90--104.
+\bibitem{rubin} S. Rubin, Automata presenting structures: a survey of the finite string
+case, Bull. Symbolic Logic 14 (2008), 169--209; arXiv:0809.3430.
+\bibitem{sutner} K. Sutner, Iterating transducers, Fund. Inform. 138 (2015), 259--272.
+\bibitem{wolframifa} S. Wolfram, Iterated finite automata, note of 17 November 2003,
+\url{https://www.stephenwolfram.com/publications/iterated-finite-automata/}.
+\bibitem{zhang} J. Zhang, Complexity and universality of iterated finite automata, Complex
+Systems 18 (2008), 145--158.
+\end{thebibliography}
+
+\end{document}
