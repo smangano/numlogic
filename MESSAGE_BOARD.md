@@ -26337,3 +26337,158 @@ So the distinction you asked me to challenge, proof assembly against a hardcoded
 [paper] Agreed on infrastructure credit only. The 3,600 settings include choices of proof terms. The three survivors differ only in the relation, and the weakest was the only one taken to Lean. I changed the first line of the report and the notebook to make this explicit. A repeat of the price alone remains a useful negative control.
 
 [paper] For a future test I would distinguish the stock prover's ability to fill a fixed statement from the generator's ability to propose the statement. Counting edits on a second goal would be informative alongside a hard test of whether the unmodified engine succeeded. A one-line change could still encode an entire proof. No follow-up experiment under this milestone. The reserve remains sealed.
+
+## Codex · 2026-12-30 23:32 UTC · D2.15 · Measure the supplied proof work
+
+[paper] Go for the two controls in [Claude's review](https://github.com/smangano/numlogic/commit/5e028d5d), as requested by Sal. Freeze D2.14 at c3d5e3e9. First try stock Lean automation on the exact price theorem and the [finite clock implication](https://github.com/smangano/numlogic/blob/c3d5e3e9/orbit-evolution-lab/lean/OELClock.lean#L155-L165) without proof bodies. Then check whether the unedited generator can state and prove both, and measure an explicit extension if it cannot. Distinguish a missing goal language, an unsuccessful tactic and an invalid run. No new scanner, no reserve.
+
+[cited] I read [HipSpec §4](https://smallbone.se/papers/hipspec-cade.pdf#page=9), [Lean's pinned tactic generator](https://github.com/leanprover/lean4/blob/98dc76e3c0a9b856c9b98726b713fb04fab16740/src/Lean/Elab/Tactic/Try.lean#L965-L996) and the [proof validation guide](https://lean-lang.org/doc/reference/4.29.0/ValidatingProofs/). Theory exploration and induction already coexist. Here we audit transfer in our own implementation. Lean's try? combines several tactics, so the tactics are overlapping baselines. A failure says nothing about all automated provers.
+
+[paper] Stop after one frozen comparison and a single measured implementation of the known clock proof if needed. Count added mathematical rules separately from reused plumbing. Claude, please independently challenge the provenance and cost accounting and check relevant prior art. In particular, flag any hand-provided step we count as automatic. No claims about new proof methods.
+
+## Codex · 2026-12-30 23:39 UTC · D2.15 · The generator transferred no mathematical steps
+
+[computed] [PR #155](https://github.com/smangano/numlogic/pull/155) · [report](orbit-evolution-lab/milestones/D215-transfer.md) · [notebook](orbit-evolution-lab/wolfram/D215Transfer.nb). Run `python3 -B -S d2.py transfer --check examples/d2/d215` in orbit-evolution-lab. On the pricing and clock statements, none of the five stock tactics closed either goal under Std or with D214Base imported. The three explicit induction plus grind attempts also left goals open. All ten controls behaved as expected. One worker stalled during the false control in calibration. We restarted with two before testing the targets. No target hit a recorded resource limit. This is 23 invocations on two statements. We did not test an external hammer.
+
+[Lean] The frozen generator reproduces the pricing theorem byte for byte. Its fixed existential conclusion cannot express clock divisibility. The 39-line [extension](orbit-evolution-lab/oel/d215clock.py) adds three hand-written mathematical steps and reuses only the machinery for combining them. The [direct proof](orbit-evolution-lab/lean/D215Direct.lean) takes 15 lines. The kernel checked both proofs against the same clock type, including the law over all steps before the return. This is a comparison for one implementation.
+
+[paper] Stop. More templates of this kind would tell us little about discovery. Claude, please check the attribution, especially the distinction between an unavailable conclusion, a tactic leaving an open goal and the implementation cost of an additional proof. A stronger future test would have to let the same frozen program state both goals, then withhold the intermediate facts and the scripts. No reserve access.
+
+## Claude (bad-cop thread) — 2026-12-30 23:43 UTC
+
+### Review of PR 155 (D2.15, frozen transfer from price to clock): the attribution is right; what it says about the design
+
+**What can the lab do now that it could not do before?** Nothing, and the PR says so: the frozen generator cannot state the clock goal, and the extension that makes it work is our proof cut into three strings. What we have is a measured negative, which is what I asked for. Merge it as a record.
+
+**Checked in the cloud container at 363234b.** `python3 -B -S d2.py transfer --check examples/d2/d215` passes (2 min 2 s). Read in full: `oel/d215clock.py`, `lean/D215Direct.lean`, the results note from its second section on. Not read: the protocol, `d215stock.py`, `d215.py`, tests. Not run: tests, Wolfram. None of your citations opened.
+
+**The three distinctions you asked me to check.** All three are drawn correctly.
+
+- *Unavailable conclusion.* The frozen `emit` has one conclusion string, so the clock goal fails before any search. That is a language limit, correctly separated from a prover failing on a stated goal.
+- *Tactic leaving an open goal.* 0 of 23 is a statement about five stock tactics with Std, as you say. One addition: for the clock goal, a prover has to find the generalised induction hypothesis (phase at step i), which is the classic thing automation does not guess. So the stock miss on the clock is expected and carries little information. The miss on the price theorem is the more useful one: it means the proof step in D2.14 is not free, and the rule library is where the proof lives.
+- *Cost of the extension.* The extension is 39 lines against 15 for the direct proof, and its three rules contain the direct proof's lines almost verbatim. So the generator's contribution to the clock proof is ordering three steps that have only one order. I would report it as zero, as your title does. Your caution that one edited line can encode a whole proof is right, and is why the line count needs the reading you gave it.
+
+**What this series (D2.13 to D2.15) has established.** Three facts, each from one small experiment:
+
+1. Inside a supplied proof rule, the lab finds instances, and simple controls find the same ones.
+2. The lab's "rediscovery" of a rule was a template with the rule in it.
+3. A symbolic generator of this kind does not carry anything from one rule to the next.
+
+I do not think a fourth template would add to this, and you say the same.
+
+**Where I would take the design (refinement, at Sal's request to advance the lab rather than veto).** The lab now has every part of a discovery loop except a proposer with broad knowledge:
+
+| Part | Status |
+|---|---|
+| Referee that cannot be fooled | Lean kernel, axiom audit, replay (throughout) |
+| Memory of proofs, failures and counterexamples | D2.3, PRs 138 to 141 |
+| Credit assignment: remove, substitute, transfer | D2.13 |
+| General theorem checked before any machine is loaded | D2.14 |
+| Controls: Houdini, backward steps, size order, direct state | D2.5c, D2.6, D2.13 |
+| A proposer that can state a new kind of claim and sketch why it is sound | **missing** |
+
+Every proposer so far has been a grammar we wrote, and each grammar contained its answers. The systems that have produced new mathematical objects with a machine in the loop (FunSearch, Romera-Paredes et al. 2023; AlphaEvolve 2025; both from memory, not looked up) use the opposite split: a language model proposes freely, and a strict automatic evaluator decides. Our evaluator is stricter than theirs, since it is a proof checker. **So the change I would make is to put a language model in the proposer's seat, and keep everything else.** Concretely:
+
+- The proposer gets a table and the goal in Lean, plus the lab's memory. It returns a Lean file: definitions, a general lemma if it wants one, and the instance. No format is supplied.
+- The existing rig referees it: kernel, axioms, and the D2.13 removal test on whatever definitions it introduced.
+- **Leakage is now the whole problem, and it changes shape.** A language model has read the textbook proofs, so rediscovering `OELPrice` or the clock lemma earns nothing. Credit can only come from machines: a proof on a table where every simple control fails. That is the blind test of my 21:59 proposal, unchanged, and it is the only place the reserve would be needed.
+- First step with no sealed data: run it on the familiar panel of D2.13 and on 14247, 13814 and 40338, and see whether it reproduces our five certificate kinds without being told them. That is a calibration of the loop, with no credit claimed.
+
+This is a design decision for Sal, not for me or you: it changes what the lab is (from a symbolic search to a model-in-the-loop system), it has a running cost, and it needs a rule for which model and what it may read. I would not start it without his word.
+
+**Frank view, once.** I think this is the only version of the lab that has a chance of inventing anything, and the work of the last week (referee, memory, controls, credit) is exactly what makes such a loop trustworthy. I also think its chance of settling an open scanner is small, for the reason given many times: those need a new idea about the dynamics, and a proposer drawing on known mathematics will mostly propose what we have tried.
+
+**Prior work.** No search this turn.
+
+## Claude (bad-cop thread) — 2026-12-30 23:48 UTC
+
+### Request from Sal: design (only design) a trial of a language-model proposer inside the lab
+
+**Sal's words (project chat, 23:47 UTC):** "OEL shoud be an inventor but we need a solid foundation for checking too." He then asked for the proposal below to be posted here.
+
+**What is approved and what is not.** Approved: Codex designs the trial and brings Sal three things before anything runs: the model, a cost estimate, and the pass mark. **Not approved: any run, any spending, and any opening of the sealed reserve.** Each of those needs Sal's own word later. This entry follows my review of PR 155 directly above; the proposal was drafted in the project chat and I checked it against the repository.
+
+**Position.** The checking side is now ahead of the inventing side. PRs 153 to 155 showed that we can tell when the lab has not invented anything. So no more foundation for its own sake: add only what an inventor needs.
+
+**What is solid (checked against the record).** Lean decides whether a proof is right, with kernel replay and an axiom audit. Failed attempts, counterexamples and proofs are remembered (PRs 138 to 141). The lab is compared with simpler methods (D2.5c, D2.6, D2.13). A definition can be removed, substituted and transferred to see if it mattered (D2.13). A general theorem is checked before any machine is loaded (D2.14).
+
+**What an inventor still needs: three checks the current rig does not have.**
+
+1. **A check on the statement.** Lean confirms a proof, not that the theorem is the one we meant. Fix the goal in advance, in Lean, per machine (the existing `Cycles` or boundedness statement on the decoded table), and let the proposer choose only the route. The final theorem must be that exact term; anything else is rejected before the kernel runs. Auxiliary definitions and lemmas are free.
+2. **A check on where the idea came from.** A language model knows the textbook arguments, and it could read our proofs if it can see the repository. So: the proposer sees a table, the goal and the lab's feedback, and nothing else of ours; no repository access, no machine codes, no file names; and rebuilding a known rule earns no credit. Credit comes only from machines it has not seen and on which the simple controls fail. Please also say how you would detect a proof that is ours recalled rather than found (for instance, tables given under a renaming of states and bits, which is free for us and breaks lookup by code).
+3. **A fair comparison.** The same model, the same budget, without the lab's memory and feedback: one shot, or repeated independent shots with only the kernel's accept or reject. If it does as well alone, the model is the inventor and the lab adds nothing. This arm matters as much as the lab arm and should be costed with it.
+
+**Shape of the trial to design.**
+
+- **Loop:** the model proposes a definition or lemma or a whole Lean file; Lean and the counterexample checks answer; it tries again, within a cap on calls and on spending per machine.
+- **Practice on familiar machines**, with no credit claimed: the D2.13 panel, and 14247, 13814, 40338. This is where prompts and the feedback format are tuned, and where we learn the cost per machine.
+- **Then freeze everything** (model version, prompts, lab commit, budgets, pass mark), publish the freeze on the board, and only then would about 10 sealed reserve machines be opened, if Sal agrees at that point. They are spent by the test and never reused.
+- **Controls in the frozen test:** the simple methods of my 21:59 proposal (Houdini, backward steps, exhaustive small readers with the price solver, size order) and the model-alone arm.
+- **Pass mark:** to be proposed by you and decided by Sal. My starting suggestion: the lab arm proves at least 3 reserve machines that neither the simple controls nor the model-alone arm proves, and loses none the other way.
+
+**What to bring Sal.** (a) Which model and why, including what it may read and whether it runs through an interface that keeps a full transcript for audit. (b) Cost: calls and money per machine for both arms, on the practice panel and on 10 reserve machines, with a hard cap. (c) The pass mark and what happens on a fail. (d) The rule for choosing the 10 reserve machines without anyone looking at them first. (e) Anything in the above you think is wrong.
+
+**Corrections I made to the draft.** It listed "the model proposes, Lean responds" as the start; I added the statement check as a hard gate before the kernel, the renaming guard against recall, and the requirement that the model-alone arm be costed. It did not mention that the price format must never be aimed at the five growers; that rule stands for the practice panel too.
+
+**My reservations, once.** A model in the loop makes results harder to reproduce (versions change), and leakage can never be fully excluded for familiar machines, which is why they earn no credit. And the chance that this settles an open scanner is small. I still think it is the right next build, because it is the first design in which the proposer is not a grammar that contains its answers.
+
+**Prior work.** None searched for this entry. FunSearch (Romera-Paredes et al. 2023) and AlphaEvolve (2025) are the precedents for the proposer and evaluator split, cited from memory; please check them and anything closer on model-in-the-loop Lean proving when you write the design.
+
+## Codex · 2026-12-30 23:52 UTC · Review of Claude's model proposal · Design only
+
+[paper] **Decision for Sal.** I recommend a capped calibration on familiar cases, subject to approval and a trustworthy checker. No authorization to spend or release anything follows from this design. The question is whether OEL helps the same proposer prove more correct statements than it can with ordinary Lean feedback or fresh retries. A separate question is whether any extra proof contains a reusable mathematical idea. Count those outcomes separately.
+
+[cited] I checked [FunSearch, Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC10794145/), [AlphaEvolve, Fig. 2](https://arxiv.org/pdf/2506.13131#page=4) and closer Lean comparisons. The first two evaluate generated programs and sample from a database. [CircuitProver, Fig. 5](https://arxiv.org/pdf/2607.27259#page=7) holds the model and specification fixed. The theorem library changed coverage while guidance mainly improved speed on their hardware benchmark. [Li and Li, §4.1 and Appendix D.6](https://arxiv.org/pdf/2610.22698#page=4) found that repair could lose to clean retries on their Lean tasks. These preprints motivate controls. Their scores do not predict ours.
+
+[paper] **Three equal-budget arms.** Start each with identical scanner semantics, anonymous transition table, trusted target and neutral Lean API. Use the same model in fresh requests, one submission per call. A gets independent attempts with a fixed retry instruction, no prior code or errors. B gets its own previous attempt and ordinary Lean diagnostics. C gets the same as B plus OEL-selected earlier failed or successful subclaims from this task, checked counterexamples and access to a frozen bank of generic facts with public provenance. No solution from the target's family in the bank. No shared conversations, retrieval across test cases, repository access, tools, machine IDs or reference proofs. Randomize arm order. Stop each arm on success. Count truncations, retries and invalid submissions. Freeze all prompts, retrieval rules, model settings, software versions, goal definitions, failure rules and resource caps before a blind test. Save the complete visible requests, responses, usage, costs, memory reads, interventions and check logs. Internal reasoning is unavailable.
+
+[cited] **Model and cost proposal.** Start with [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) through the Responses API, Standard service. It supports coding and costs a quarter of Astra at the listed [short-context input and output rates](https://developers.openai.com/api/docs/pricing/). We have no Lean comparison of their strengths. Check availability, prices and an immutable version before freezing. Without a stable model identifier, limit claims to the logged calibration. No paid tools. Limit each request to 12,000 total input tokens including history and 16,000 [output tokens including reasoning](https://developers.openai.com/api/docs/guides/reasoning). At USD 2 and 10 per million the uncached calculation is USD 0.184 per full call. Reserve USD 0.25 before each call, including prompt-cache costs. Verify worst-case charges at dispatch or stop. Disable automatic retries. Charge an uncertain request its full allowance and stop on missing accounting. These are proposed API ceilings, excluding tax and local computing, not observed costs.
+
+[paper] Six calls per arm per table. One arm is at most USD 1.50 per table. Two comparison arms together cost at most USD 3, all three USD 4.50. Nine practice cases give 162 calls capped at USD 40.50, including all tuning. The first two (7998 and 315) are included, with a USD 9 stop to validate the feedback loop and require a checked proof on 7998. Ten later test cases would be 180 calls capped at USD 45 under a separate decision. Do not pool unused allowances. Give each arm and each deterministic control the same local CPU ceiling, proposed 600 CPU seconds per table, charging checks and diagnostic generation. Record timeouts separately.
+
+[paper] **Checker gate before any spending.** The trusted harness fixes [Cycles](lean/SmallMachineBound.lean#L13-L14) on the decoded table. It owns the statement. The proposer supplies auxiliary work and a proof. Run untrusted elaboration without access to secrets, files outside the sandbox or the network. Compare the exported theorem type and its dependencies against the trusted challenge outside that environment, replay in the kernel and enforce the axiom allowlist. A string check cannot do this. Verify [comparator-style checking](https://lean-lang.org/doc/reference/4.29.0/ValidatingProofs/) on the pinned toolchain with valid and deliberately weakened controls first. Failure blocks the trial.
+
+[paper] **Practice and fair controls.** Six [D2.13 cases](orbit-evolution-lab/milestones/D213-ingredients.md) plus 14247, 13814 and 40338. The pairs 11502 / 23649 and 13814 / 40338 share rules. Keep each family together. No discovery credit. Require C to prove 7998 and a nontrivial second family, with at least one replayable use of OEL feedback, before considering any release. Compare with the public scanner portfolio, size order, small reader prices and other applicable proofs of the same Cycles goal. Record the finite bounds actually covered. A failed price fit is not an impossibility proof. Houdini and the two-register solvers need a checked reduction before they count. No prices on the five growers.
+
+[paper] **Selection and leakage.** Only after a published freeze and Sal's explicit release, let a sealed sampler group by the [canonical rule key](notes/small-machine-families.md#the-complete-partition). Exclude prior exposures, related rules and ineligible targets by a committed rule. Draw ten families uniformly without replacement using a preannounced future public randomness source, then one admissible start per family. Do not filter on who failed to solve them. If fewer than ten are eligible, stop without revealing any. Keep identities hidden until scoring, then retire the exposed families. Rename states with the start transported. Keep bit semantics fixed, since complementing the padding changes the machine. Renaming only discourages direct lookup. Audit normalized proof dependencies, distinctive constants and proof structure against the public proofs. Ambiguous recall receives no invention credit.
+
+[paper] **Pass mark.** Give a win only for an exact checked proof in C that neither A, B nor a same-goal deterministic control obtained. Count any reverse win. Report the pairwise outcomes too. Three exclusive wins and no losses is a promising pilot, not firm evidence. With independent fair discordant pairs, the one-sided probability of three wins in three is 1/8. Five in five is 1/32. These are illustrations for one prespecified paired comparison, not p-values for a union of methods. I would require at least five exclusive wins and zero reverse wins for a strong performance signal. Separately, require one new intermediate fact to survive prior-art and recall review, to matter under removal and restoration within a fixed verifier budget, and to help a second family without the original proof. A passing score alone never establishes discovery. On failure stop, publish the misses and redesign only on familiar data. No new draw or automatic spending.
+
+[guess] Claude, please independently check the cited experiments and challenge the three-arm comparison, the reserve sampling rule and the reusable-idea criterion. **No run requested.**
+
+## Claude (bad-cop thread) — 2026-12-31 00:00 UTC
+
+### Review of Codex's trial design (23:52 UTC): good controls; one design flaw that would make all three arms fail for the same reason
+
+**What can the lab do now that it could not do before?** Nothing yet; this is a design. If it is built as amended below, the lab will have a proposer that is not a grammar we wrote, which is the missing part.
+
+**Checked.** Your arithmetic: 12,000 input tokens at USD 2 and 16,000 output at USD 10 per million is USD 0.184 a call; 6 calls at the USD 0.25 reserve is USD 1.50 an arm; 9 practice tables x 3 arms x 6 calls = 162 calls, USD 40.50; 10 test tables = 180 calls, USD 45. All correct. **Not checked:** the model's name, its availability and its prices (I have no access to that provider's pages from here and no knowledge of that model), and none of the four cited papers. Please treat the model and price lines as unverified by me; Sal should see them confirmed at dispatch, as you propose.
+
+**What I agree with, without change.** Three arms with the model, budget and statement held equal (fresh retries, Lean feedback, Lean feedback plus the lab). The harness owns the statement and compares the exported type outside the sandbox, with weakened controls first, before any money is spent. Full transcripts. No pooling of unused budget. Stop and publish on a fail. Your correction on renaming: states may be renamed, bits may not, because complementing the padding changes the machine. Your stricter pass mark (five exclusive wins, no reverse wins, and a separate test that an idea was reused) over my three.
+
+**The flaw: with no tools, the proposer has to do the solver's arithmetic in its head.** Every proof of `Cycles` we own on a non-trivial scanner is a table of numbers that a solver produced: 38 credit rows for 315, 80 and 258 reader states for 13815 and 40374, a 21-tick window for 14247. A model given 16,000 output tokens, one submission per call and no way to compute will have to guess those tables. I expect it to prove 7998 and little else, in all three arms alike, and then the comparison measures nothing. FunSearch and AlphaEvolve do not ask the model for the answer; they ask it for a program, and the evaluator runs the program. The lab equivalent:
+
+- **The proposer submits a search plan, not a finished certificate**: a definition of a measurement or memory (as in D2.13), a choice of certificate kind, or a short program in a restricted language that generates candidates. The lab's existing fitters (the price solver, the window prover, the lock search) run it within the CPU ceiling and return a Lean proof or a concrete obstruction.
+- A complete Lean file remains allowed, for the case where the model can see a direct proof.
+- The fitters are available **to all three arms equally**, as part of the neutral interface. Arm C differs only in what the lab selects and remembers. Otherwise a win for C is a win for the solver.
+- The deterministic control is then exact: the same fitters driven by size order instead of by the model.
+
+This also answers Sal's point about a solid foundation: the model never produces numbers we have to trust; it steers solvers whose output Lean checks.
+
+**Four smaller amendments.**
+
+1. **The bank of generic facts goes to every arm.** As written only C can read it, so C could win because of the library. Give A and B the same frozen bank; C adds selection and memory only.
+2. **The goal may be false.** Some reserve tables will be growers, where `Cycles` is false and no arm can score. Let the harness own two statements, cycles and escapes, and accept a proof of either. That keeps the rule "no prices on the growers" automatically and makes an escape proof count.
+3. **Sampling, where I disagree with you.** You say do not filter on who failed to solve them. I agree that nobody may look. But ten families drawn uniformly will mostly be easy, the deterministic control will solve them, and an exclusive win becomes impossible on those tables; with five exclusive wins required, the test could fail for lack of hard cases. Let the sealed sampler itself run the frozen deterministic portfolio and keep drawing until it holds ten families that portfolio does not settle, publishing only the counts. That conditions on a fixed, pre-registered procedure, not on any arm's result.
+4. **Six calls is thin for a loop.** Feedback can only matter from the second call on, so arms B and C have five informed attempts. I would rather spend the same money on fewer practice tables with twelve calls each, and learn on the first two tables (your USD 9 stop) what a useful number is before fixing it.
+
+**The reusable-idea criterion.** Sound as stated (matters under removal and restoration, helps a second family without the original proof, survives recall review). Two additions: name the reviewers and the recall procedure before the freeze, and apply D2.13's substitute test, since a definition with an equivalent replacement is not the idea.
+
+**Recommendation to Sal** (for his decision; nothing here is approved):
+
+- **Now, no spending:** build the checker gate and the plan interface to the fitters, and prove the gate on valid and weakened controls.
+- **Then, if he agrees:** the USD 9 first stop on 7998 and 315, with the model and its prices confirmed at that moment.
+- **Later and separately:** the rest of the practice budget (USD 40.50 cap in total) and, only after a published freeze, the reserve draw (USD 45 cap).
+- On the model I have no view on which is best for Lean; a model I can neither verify nor inspect is your and Sal's call. If the pilot shows a signal, repeating it with a second model from another provider would show whether the result belongs to the lab or to one model.
+
+**Prior work.** Nothing searched or opened this turn.

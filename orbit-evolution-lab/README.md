@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.15 · What transferred to a second theorem?](milestones/D215-transfer.md) · [Open the Wolfram notebook](wolfram/D215Transfer.nb).** D2.14 can conclude that two values repeat. It cannot ask which numbers divide a return time. Supporting that clock theorem required three new proof steps, all supplied by us. The 39-line extension reuses the code for connecting steps. A direct Lean proof took 15 lines. Try return times 5 and 6 on the notebook's three-position clock.
+
 **[D2.14 · Checking a pricing proof template](milestones/D214-rediscovery.md) · [Open the Wolfram notebook](wolfram/D214Rediscovery.nb).** OEL can now check the general theorem before loading either example. Three of 3,600 template settings survived. All three use the same human-designed strategy. Lean verified the selected theorem and both supplied readers. In **Overview**, click **A one-tick price rise**. Ticks 0 and 2 have equal prices and different values. Which two ticks prove a repeat? The [protocol](milestones/D214-protocol.md) describes what we supplied.
 
 **[D2.13 · Testing what a new definition contributes](milestones/D213-ingredients.md) · [Open the Wolfram notebook](wolfram/D213Ingredients.nb).** OEL can now save a recipe for what to remember, remove it, look for a substitute and hand the recipe alone to a fresh solver. On six familiar scanners, four proofs needed extra memory. All four survived removal of the particular winning memory. A direct method matched all five successes. The lab can now catch this kind of false credit before we test discovery on unfamiliar machines.

@@ -1,0 +1,258 @@
+{
+  "clock_steps": [
+    {
+      "fact": "Induct through the first n steps.",
+      "id": 1,
+      "rule": "phase",
+      "uses": []
+    },
+    {
+      "fact": "Use the return at tick n.",
+      "id": 2,
+      "rule": "return",
+      "uses": [
+        1
+      ]
+    },
+    {
+      "fact": "Cancel the initial phase.",
+      "id": 3,
+      "rule": "cancel",
+      "uses": [
+        2
+      ]
+    }
+  ],
+  "cost": {
+    "direct": {
+      "bytes": 627,
+      "lines": 15
+    },
+    "extension": {
+      "bytes": 1370,
+      "lines": 39
+    }
+  },
+  "format": "oel.d215.transfer.v1",
+  "frozen_sha256": {
+    "examples/d2/d214/D214Schema.lean": "31faf076828cf23609ed1572c955850544ea14ceedcc1f31a780a57515179db6",
+    "lean/D214Base.lean": "386f7144e273bf944905bc6df61598373581bd73ec35f7da397e142b6f4315f0",
+    "oel/d214search.py": "42a83b4595143bcf7717a1c201d179d96b59e330b288b1fd3ea7952f117f3e4a"
+  },
+  "transfer": [
+    {
+      "extended": "proved",
+      "frozen": "proved",
+      "goal": "price",
+      "new_rules": 0,
+      "reused_rules": 11
+    },
+    {
+      "extended": "proved",
+      "frozen": "unsupported",
+      "goal": "clock",
+      "new_rules": 3,
+      "reused_rules": 0
+    }
+  ],
+  "trials": [
+    {
+      "context": "Std",
+      "goal": "positive",
+      "tactic": "try?",
+      "verdict": "proved"
+    },
+    {
+      "context": "Std",
+      "goal": "positive",
+      "tactic": "grind",
+      "verdict": "proved"
+    },
+    {
+      "context": "Std",
+      "goal": "positive",
+      "tactic": "solve_by_elim",
+      "verdict": "proved"
+    },
+    {
+      "context": "Std",
+      "goal": "positive",
+      "tactic": "simp_all",
+      "verdict": "proved"
+    },
+    {
+      "context": "Std",
+      "goal": "positive",
+      "tactic": "omega",
+      "verdict": "proved"
+    },
+    {
+      "context": "Std",
+      "goal": "negative",
+      "tactic": "try?",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "negative",
+      "tactic": "grind",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "negative",
+      "tactic": "solve_by_elim",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "negative",
+      "tactic": "simp_all",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "negative",
+      "tactic": "omega",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "price",
+      "tactic": "try?",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "price",
+      "tactic": "grind",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "price",
+      "tactic": "solve_by_elim",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "price",
+      "tactic": "simp_all",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "price",
+      "tactic": "omega",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "price",
+      "tactic": "try?",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "price",
+      "tactic": "grind",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "price",
+      "tactic": "solve_by_elim",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "price",
+      "tactic": "simp_all",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "price",
+      "tactic": "omega",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "clock",
+      "tactic": "try?",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "clock",
+      "tactic": "grind",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "clock",
+      "tactic": "solve_by_elim",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "clock",
+      "tactic": "simp_all",
+      "verdict": "open"
+    },
+    {
+      "context": "Std",
+      "goal": "clock",
+      "tactic": "omega",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "clock",
+      "tactic": "try?",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "clock",
+      "tactic": "grind",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "clock",
+      "tactic": "solve_by_elim",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "clock",
+      "tactic": "simp_all",
+      "verdict": "open"
+    },
+    {
+      "context": "D214Base",
+      "goal": "clock",
+      "tactic": "omega",
+      "verdict": "open"
+    },
+    {
+      "context": "induction",
+      "goal": "price",
+      "tactic": "induction g <;> grind",
+      "verdict": "open"
+    },
+    {
+      "context": "induction",
+      "goal": "clock",
+      "tactic": "induction g <;> grind",
+      "verdict": "open"
+    },
+    {
+      "context": "induction",
+      "goal": "clock",
+      "tactic": "induction n <;> grind",
+      "verdict": "open"
+    }
+  ]
+}

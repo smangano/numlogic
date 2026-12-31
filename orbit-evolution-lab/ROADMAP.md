@@ -1,6 +1,8 @@
 # Orbit Evolution Lab roadmap
 
-**Current work · [D2.14 checking a proof template](milestones/D214-rediscovery.md)** · [Wolfram notebook](wolfram/D214Rediscovery.nb). The lab can fill a template and check a general implication before seeing the examples. Lean verified it on 23649 and 315. The human designers still chose the intermediate goals of nonincrease and a finite range of values. The next gap is learning which intermediate goals to pursue.
+**Current work · [D2.15 transfer between two theorems](milestones/D215-transfer.md)** · [Wolfram notebook](wolfram/D215Transfer.nb). The engine could not express the second goal. All three clock steps came from a hand-written extension. Stop counting additional proof templates as discovery. The next capability to test is proposing intermediate statements in a common language with the proof strategy withheld.
+
+**Previous work · [D2.14 checking a proof template](milestones/D214-rediscovery.md)** · [Wolfram notebook](wolfram/D214Rediscovery.nb). The lab can fill a template and check a general implication before seeing the examples. Lean verified it on 23649 and 315. The human designers still chose the intermediate goals of nonincrease and a finite range of values. The next gap is learning which intermediate goals to pursue.
 
 **Previous work · [D2.13 reusable definitions](milestones/D213-ingredients.md)** · [Wolfram notebook](wolfram/D213Ingredients.nb). OEL can test a proposed definition by deleting it, restoring it and transferring it without the numerical solution. The first six familiar examples expose replaceable definitions. No proof gained over the direct control.
 

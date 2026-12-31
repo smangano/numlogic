@@ -66,6 +66,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    transfer = commands.add_parser("transfer", help="D2.15 audit stock automation and proof transfer")
+    output = transfer.add_mutually_exclusive_group()
+    output.add_argument("--write", type=Path, metavar="DIR", help="save checked sources in a new directory")
+    output.add_argument("--check", type=Path, metavar="DIR", help="rebuild and compare a saved result")
     schema = commands.add_parser("schema", help="D2.14 generate and replay the pricing argument")
     output = schema.add_mutually_exclusive_group()
     output.add_argument("--write", type=Path, metavar="DIR", help="save checked sources in a new directory")
@@ -182,6 +186,10 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "transfer":
+            from oel import d215
+            print(encode(d215.run(write=args.write, check=args.check)), end="")
+            return
         if args.action == "schema":
             from oel import d214
             print(encode(d214.run(write=args.write, check=args.check)), end="")
