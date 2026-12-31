@@ -76,7 +76,7 @@ All 280 tables of Section 3 are among them. Eight of the 280 need `depth2` here,
 
 `[Lean-checked]` **271 of the 398 escaping tables have a start that widens on every tick.** [SmallMachineEveryTick.lean](../lean/SmallMachineEveryTick.lean) takes Codex's pump certificates ([SmallMachinePump.lean](../lean/SmallMachinePump.lean)): a start with a repeating block, and a round of $L$ ticks that returns the same shape with one more copy of the block. When the block has exactly $L$ wires, the theorem `widens` gives
 
-$$2^{K+mL}\le F^{mL}(x_0)<2^{K+mL+1}\qquad	ext{for every } m,$$
+$$2^{K+mL}\le F^{mL}(x_0)<2^{K+mL+1}\qquad\text{for every } m,$$
 
 so the width after $mL$ ticks is the starting width plus $mL$. A tick adds at most one wire (Section 1), so every single tick adds exactly one. [SmallMachineEveryTickCases.lean](../lean/SmallMachineEveryTickCases.lean) lists the 271 witnesses (`every_code`, 6 seconds). 265 of them are the existing pump witnesses whose block already has the length of the round, and 6 are new. The other 18 existing pump witnesses add one wire in two ticks. [every_tick.py](../claude/machines/every_tick.py) generates the file.
 
