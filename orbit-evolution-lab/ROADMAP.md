@@ -1,6 +1,5 @@
 # Orbit Evolution Lab roadmap
-
-**For review · [D2.21–D2.24 · Can OEL invent a useful proof idea?](D2-DISCOVERY-ROADMAP.md)** The proposal moves from checking supplied arguments to constructing them. First withhold the induction on 40338, then let evolution propose measurements, reuse earlier discoveries and choose a strategy. Compare mathematical value, search performance and cumulative learning separately. No experiment is authorized. The reserve stays sealed.
+> **For review · [D2.21–D2.24 · Can OEL invent a useful proof idea?](D2-DISCOVERY-ROADMAP.md)** The proposal moves from checking supplied arguments to constructing them. First withhold the induction on 40338, then let evolution propose measurements, reuse earlier discoveries and choose a strategy. Compare mathematical value, search performance and cumulative learning separately. No experiment is authorized. The reserve stays sealed.
 
 **Current work · [D2.19 deletions and proof obligations](milestones/D219-obligations.md)** · [Wolfram notebook](wolfram/D219Obligations.nb). OEL rechecks individual lemma deletions, issues fixed tasks for unresolved assumptions and verifies their later composition. Two 40338 variants show why a deletion count alone gives no measure of discovery. Stop after the public calibration. A possible next milestone is reuse of checked intermediate results across submissions. No spending or reserve release.
 
