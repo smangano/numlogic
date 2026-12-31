@@ -2,6 +2,7 @@
 
 | File | Contents |
 | --- | --- |
+| [SmallMachineStateCount.lean](SmallMachineStateCount.lean) | Proves that an n-state scanning machine widens an input by at most n − 2 wires per tick, that every two-state machine therefore cycles on every input, and that the bound is attained for every n ≥ 2. [Argument](../notes/small-machine-state-count.md). |
 | [CountdownFive.lean](CountdownFive.lean) | Proves that the five-state scanner reaches zero in exactly the number of ones in its input. Checks zero extension and both repeating block identities. |
 | [CountdownCounter.lean](CountdownCounter.lean) | Implements a one-counter reader and proves its exact language on all marked words, including rejection of malformed inputs. |
 | [CountdownSeparation.lean](CountdownSeparation.lean) | Proves that one counter certifies this scanner’s deadline while every finite-state countdown reader fails at any fixed slack. [Worked example and replay](../notes/countdown-block-probe.md#lean-verification). |

@@ -1054,6 +1054,7 @@ roots = [
   "SmallMachineSpacing",
   "SmallMachineSparseFork",
   "SmallMachineSplit",
+  "SmallMachineStateCount",
   "SmallMachineStream",
   "SmallMachineSurplus",
   "SmallMachineSweep",
