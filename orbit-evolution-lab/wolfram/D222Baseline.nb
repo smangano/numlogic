@@ -1,0 +1,16 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["D2.22a     Can enumeration replace a missing bound?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Select a machine number in Coverage, then follow its proof or inspect one orbit. The viewer uses local data. Source links open the original Lean proofs on GitHub.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"D222Baseline.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`D222Baseline`D222BaselineView","[","]"}]],"Input"],
+ Cell["What did the search receive?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Each of the 30 machines has a published proof that every orbit eventually repeats. The search received only the six transition rows and the task of finding a ceiling that holds at every tick. Different starts can have different ceilings. Task distinguishes a missing bound, a missing certificate and a request for another proof of the whole goal.", "Text"],
+ Cell["What is a price?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Start with the number of binary digits. Add copies of any of 29 counts. For instance, zero counts zero digits and end:parity=1 adds one when the total number of ones is odd. The empty word represents zero. A price that never increases at a fixed stride gives a bound for every future tick. Try machine 321 with start 1. Enumeration gives prices 2, 3, 2, 3, … . Compare prices at ticks two apart, then switch to Scanner.", "Text"],
+ Cell["How can a finite example rule out infinitely many formulas?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Open Exclusions and choose 40338 at stride 2. Starting at 10 gives 14 after two ticks. Starting at 14 gives 46. Each row gives one inequality the formula must satisfy. If their weighted sum has a positive gain in width and no loss in any of the 29 counts, no combination of these counts can repair the failure. Check the other stride separately.", "Text"],
+ Cell["What did this experiment measure?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Enumeration tries the simplest formulas first. Scanner and Window are separate direct methods. These controls measure how much room the supplied language leaves for a later comparison with evolution. A miss alone cannot show that a machine is difficult.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   D2.22a   •   Proof coverage",WindowSize -> {1020,980},
+ CellContext -> Notebook,StyleDefinitions -> "Default.nb",LightDark -> "Light",Background -> White]

@@ -66,6 +66,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    baseline = commands.add_parser("baseline", help="D2.22 reproduce the public ceiling benchmark")
+    mode = baseline.add_mutually_exclusive_group()
+    mode.add_argument("--tasks", action="store_true", help="check and show the frozen list without running a method")
+    mode.add_argument("--audit-sites", action="store_true", help="compare the source locations at the original base")
+    mode.add_argument("--json", action="store_true", help="emit regenerated search evidence")
+    mode.add_argument("--lean", action="store_true", help="also replay all ceilings and exclusions")
     depth = commands.add_parser("depth", help="D2.21 check the frozen 40338 depth search")
     mode = depth.add_mutually_exclusive_group()
     mode.add_argument("--lean", action="store_true", help="verify local laws and comparison failures")
@@ -209,6 +215,22 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "baseline":
+            from oel import d222, d222tasks
+            if args.audit_sites:
+                d222tasks.audit_sites()
+                print("D2.22 proof locations agree with the frozen list.")
+                return
+            if args.tasks or args.json:
+                print(d222tasks.render(d222tasks.check() if args.tasks else d222.generate()), end="")
+                return
+            report = d222.check()
+            print(*d222.summary(report), sep="\n")
+            if args.lean:
+                from oel import d222lean
+                proofs, exclusions = d222lean.replay(report)
+                print(f"Lean checked {proofs} ceilings with repetition and {exclusions} stride exclusions.")
+            return
         if args.action == "depth":
             from oel import d221
             if args.json:

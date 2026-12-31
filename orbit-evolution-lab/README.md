@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[D2.22a · What does enumeration leave for evolution?](milestones/D222-baseline.md) · [Open the Wolfram notebook](wolfram/D222Baseline.nb).** Enumeration recovered 10 of 30 all-time bounds. Direct fitting recovered those ten plus three. Lean rules out every nonnegative combination of the 29 extra counts on 14 more tables at both tested strides. In **Exclusions** choose 40338 and stride 2 to see why two comparisons suffice. Run `python3 -B -S d2.py baseline --lean` to reproduce the experiment and check the proofs.
+
 **[D2.21 · How many W blocks can one orbit accumulate?](milestones/D221-depth.md) · [Open the Wolfram notebook](wolfram/D221Depth.nb).** On 40338 the search recovered the known height and a second count of ones. Both give W-depth bounds using the earlier all-time height theorem. Every short comparison failed. In **Orbit** follow 1037 for eight ticks, then try **Challenges** on 349. Run `python3 -B -S d2.py depth --external` to check the separate library completion.
 
 **[D2.20 · Search for commuting blocks and digit counters](milestones/D220-search.md) · [Open the Wolfram notebook](wolfram/D220Search.nb).** On 40338, OEL recovered the two maps and the defect counter from six scanner rows using supplied search families. Lean verified the laws for all inputs ending in 01 or 10. Try the two routes from 65, edit a counter, and explore the six states that certify the tail inequality. The supplied proof still needs two external results.

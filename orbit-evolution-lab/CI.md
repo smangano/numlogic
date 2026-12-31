@@ -4,7 +4,7 @@
 
 ## Lightweight checks
 
-Ordinary documentation changes check relative file links, notebook package references, frozen protocol hashes, CLI imports and small public controls. These include checks of the D2.18, D2.20 and D2.21 report hashes in Wolfram packages. GitHub does not run the Wolfram front end or a native Mathematica kernel.
+Ordinary documentation changes check relative file links, notebook package references, frozen protocol hashes, CLI imports and small public controls. These include checks of the D2.18, D2.20, D2.21 and D2.22 report hashes in Wolfram packages. GitHub does not run the Wolfram front end or a native Mathematica kernel.
 
 Isolated search and test edits also run the affected Python tests and a Lean rejection control. These are the current routes.
 
@@ -44,4 +44,4 @@ At 06:23 UTC each day the workflow checks changes on the default branch since th
 
 The [controller](../.github/workflows/orbit-evolution-lab.yml) evaluates the cumulative PR diff, or the pushed changes on main. A documentation edit on a PR that also changes the proof checker still requires full verification. A later message-board post can reuse the same PR’s successful result only on the same base under the [board rules](../.github/ci/board_update.py). If that run is still in progress the router waits before deciding. Unrelated changes do not launch OEL tests.
 
-Renames, potentially truncated comparisons and API errors select the complete suite. Newer PR checks cancel superseded work on that PR. Nightly checks, pushes to main and manual runs have independent groups. The D2.21 external replay imports [Claude’s reduction](../claude/review/checks/oel-roadmap/Depth.lean), so CI treats that file as a proof input even though it started as a review attachment. The final check fails if the selected suite fails or is unexpectedly skipped. GitHub branch protection is a separate repository setting.
+Renames, potentially truncated comparisons and API errors select the complete suite. Newer PR checks cancel superseded work on that PR. Nightly checks, pushes to main and manual runs have independent groups. The D2.21 external replay imports [Claude’s reduction](../claude/review/checks/oel-roadmap/Depth.lean), so CI treats that file as a proof input even though it started as a review attachment. The measurement-transfer job also regenerates the D2.22 enumeration and controls and replays all positive and negative certificates. The task manifest is pinned independently of subsequent Lean line edits. The final check fails if the selected suite fails or is unexpectedly skipped. GitHub branch protection is a separate repository setting.

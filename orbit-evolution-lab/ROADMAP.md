@@ -1,7 +1,9 @@
 # Orbit Evolution Lab roadmap
 > **Discovery plan · [D2.21–D2.24 · Can OEL invent a useful proof idea?](D2-DISCOVERY-ROADMAP.md)** The proposal moves from checking supplied arguments to constructing them. First ask OEL to prove a bound on repeated blocks on 40338, then let evolution propose measurements, reuse earlier discoveries and choose a strategy. Compare mathematical value, search performance and cumulative learning separately. Future experiments require separate decisions. The reserve stays sealed.
 
-**Current work · [D2.21 W depth](milestones/D221-depth.md)** · [Wolfram notebook](wolfram/D221Depth.nb). A fixed search recovered the known height and a finite count of ones. Lean checks both W-depth bounds using the earlier height theorem. No short comparison proved the ceiling. Stop for review before D2.22. No spending or reserve release.
+**Current work · [D2.22a public task list and enumeration](milestones/D222-baseline.md)** · [Wolfram notebook](wolfram/D222Baseline.nb). Enumeration proved 10 of 30 goals and direct fitting proved 13. Of 17 remaining, 14 cannot be proved with any number of these extra terms at either stride. Three whole-goal challenges in two families remain undecided for this language. Pause for review before comparing evolution. No spending or reserve access.
+
+**Previous work · [D2.21 W depth](milestones/D221-depth.md)** · [Wolfram notebook](wolfram/D221Depth.nb). A fixed search recovered the known height and a finite count of ones. Lean checks both W-depth bounds using the earlier height theorem. No short comparison proved the ceiling. No spending or reserve release.
 
 **Previous work · [D2.20 local search plans](milestones/D220-search.md)** · [Wolfram notebook](wolfram/D220Search.nb). The public 40338 control uses two new searches, `block` and `counter`. They provide verified local identities to a supplied proof. The external completion stays separate. Stop here for review. An eventual discovery test must ask a proposer to choose a useful strategy independently. Defer the lemma-library comparison until the proposer can select its own lemmas. No paid trial or reserve release.
 

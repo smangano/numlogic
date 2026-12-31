@@ -1,5 +1,6 @@
 """D2.22 public task census. Provenance is kept out of the search interface."""
 import ast
+from hashlib import sha256
 from itertools import permutations
 import json
 from pathlib import Path
@@ -9,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 D2 = ROOT / "orbit-evolution-lab/examples/d2"
 HERE = D2 / "d222"
 BASE = "ced47bcbaf4e7de4fe73699a724632f9b828bb08"
+PIN = "97cf29a5b78d2498a8974b0e44b01548f61288d881c162514cf2e0bbab45ecda"
 SINGLE = re.compile(r"^theorem cycles\d* : (?:SmallMachineBound\.)?Cycles (\d+) :=")
 GROUP = re.compile(r"^theorem family : ∀ c ∈ \[([0-9, ]+)\], Cycles c :=")
 
@@ -74,7 +76,14 @@ def render(obj):
 
 
 def check():
-    data = catalog()
-    if (HERE / "tasks.json").read_text() != render(data):
-        raise ValueError("D2.22 source inventory differs from the published list")
-    return data
+    # Training and verification only see the pinned artifact. The extractor is
+    # a separate provenance audit, so line edits on main cannot move the tasks.
+    raw = (HERE / "tasks.json").read_bytes()
+    if sha256(raw).hexdigest() != PIN:
+        raise ValueError("D2.22 task list changed since the pre-run publication")
+    return json.loads(raw)
+
+
+def audit_sites():
+    if catalog() != check():
+        raise ValueError(f"D2.22 locations differ. Audit sources at {BASE}.")
