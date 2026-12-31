@@ -741,8 +741,9 @@ every reader whose start-up part has no loop. Neither is proved; Lean has a clim
 (\lean{copy_obstruction}).
 
 These results limit one family of proofs. They do not say that the seven machines are hard in
-any absolute sense, and table 29132, which is bit-keeping, fell to an algebraic identity and
-not to a price.
+any absolute sense. Nor does bit-keeping by itself exclude a price. Table 29132 is
+bit-keeping and was first solved by an algebraic identity, but \Lean{} from the first tick on
+its width rounded up to an even number never rises (\lean{SmallMachineShut.never_rises}).
 
 \section{Copy-flip, the smallest machine we cannot decide}\label{sec:copyflip}
 
