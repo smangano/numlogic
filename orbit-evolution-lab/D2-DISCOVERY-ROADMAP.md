@@ -87,6 +87,12 @@ Compare fixed enumeration, random search and evolution. A candidate earns a work
 
 **Proposed decision after D2.22.** On every apparent win, give direct enumeration ten times the original budget as a separate challenge. Repeat with fresh seeds. Proceed to D2.23 only if a checked concept contributes on a family outside the design set, recurs on a fresh run and survives the larger direct comparison. If no example qualifies after one revision, pause this evolutionary comparison and review the evidence. Preserve any mathematical result regardless of which method found it. This budget test measures search performance. It cannot establish that enumeration could never find the concept.
 
+## Offline rule examiner
+
+**D2.22 decision · pause the evolutionary comparison.** [Claude’s review](https://github.com/smangano/numlogic/blob/541970dd/MESSAGE_BOARD.md#L27205-L27245) found no qualifying invention. The [examiner](milestones/Examiner.md) can accept a proposed finite check together with a proof that it suffices. We verified 21 public bounds and a synthetic case using existing controls. This demonstrates a way to examine proposals. It gives no evidence yet about the quality of a proposer.
+
+[The proposed trial](milestones/Examiner-plan.md) compares a model receiving diagnostic feedback with fresh retries, plus the frozen existing portfolio. Judge new ideas and the usefulness of feedback separately. Require explicit approval for any model run. The reserve stays sealed and the D2.23 memory comparison remains on hold.
+
 ## D2.23
 
 ### Does an unsuccessful attempt help a later proof?

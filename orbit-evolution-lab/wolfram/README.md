@@ -4,6 +4,13 @@
 
 ## Available now
 
+Open [RuleExaminer.nb](RuleExaminer.nb) and choose **Evaluation → Evaluate Notebook**. The viewer reads the [saved calibration](../examples/d2/examiner/report.json) and the three local price archives. Keep [RuleExaminer.wl](RuleExaminer.wl) beside the notebook. It executes no proposal or model.
+
+1. In **Coverage** choose 315 and click **Proved**, then **Follow an orbit**. On input 7 the values 7, 8, 12 have prices 8, 6, 8. Move forward one tick to see 6, 8, 6.
+2. In **Orbit examples** choose **Width block** for 14247. In **Price window** select the synthetic 27736 and compare inputs 3 and 0. Each needs a different earlier price. Switch to 13820 to inspect an open fit.
+3. In **Rejections** compare the changed conclusion with the corrupt certificate. Only the latter gets as far as testing a concrete machine. In **Cost plan** compare the pilot with the cumulative plan. Changing the numbers cannot launch anything.
+4. [How the examiner works](../milestones/Examiner.md) · [Proposed budget](../milestones/Examiner-plan.md). Run `WolframKernel -noinit -noprompt -script RuleExaminerTest.wls` in this folder to check the viewer.
+
 Open [D222dWindows.nb](D222dWindows.nb) and choose **Evaluation → Evaluate Notebook**. Explore [the combined pricing and window test](../milestones/D222d-price-windows.md) on six public machines. The viewer checks the local [report](../examples/d2/d222d/report.json) and recalculates the displayed orbits. Reader IDs, sample IDs, states and ticks start at zero.
 
 1. In **Coverage**, select **13814**, then **Width witness**. The window spans eight ticks. Click **Start**, then **›**. Tick 1 costs 30 bits. Tick 9 costs 31. Direct return fails, but the previous eight values already include one that needs 31 bits. Click **First failure** to see both tests fail at the window beginning at tick 23. The bottom table links to the first observed failures across all eight horizons on that same input.

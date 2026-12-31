@@ -66,6 +66,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     d2memory_cli.parser(commands)
+    exam = commands.add_parser("examine", help="offline examiner for two-stage Lean submissions")
+    mode = exam.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--rule", type=Path, help="check an offline rule JSON file")
+    mode.add_argument("--calibrate", action="store_true", help="rebuild controls and print the report")
+    mode.add_argument("--audit", action="store_true", help="compare fresh calibration with saved results")
+    mode.add_argument("--budget", type=int, metavar="PAIRS", help="quote 1 to 32 pairs offline")
+    exam.add_argument("--expect-digest", help="require the SHA-256 from the previously accepted rule")
+    exam.add_argument("--evidence", type=Path, help="finite data to open after the rule passes")
     window = commands.add_parser("price-window", help="D2.22d compare prices over sliding windows")
     mode = window.add_mutually_exclusive_group()
     mode.add_argument("--audit", action="store_true", help="replay all exclusions with Z3 and test the finite fits")
@@ -229,6 +237,28 @@ def main():
     reg.add_argument("--write", action="store_true", help="replace the checked snapshots")
     args = parser.parse_args()
     try:
+        if args.action == "examine":
+            from oel import examcalibration as calibration, examiner
+            if (args.expect_digest or args.evidence) and not args.rule:
+                parser.error("--evidence and --expect-digest require --rule")
+            if args.rule:
+                result = examiner.submission(args.rule, args.evidence, args.expect_digest)
+                print(encode(result), end="")
+                if result["status"] not in ("accepted", "proved"):
+                    sys.exit(1)
+            elif args.budget is not None:
+                amount = calibration.estimate(args.budget)
+                print(f"{args.budget} pairs, at most ${amount/1_000_000:.2f}. "
+                      "Estimate only. No model calls or spending.")
+            else:
+                result = calibration.run()
+                if args.audit:
+                    if result != examiner.load(examiner.HERE / "report.json"):
+                        raise ValueError("examiner calibration changed")
+                    print("Three generic rules, 21 public ceilings, one synthetic and eight negative controls passed.")
+                else:
+                    print(encode(result), end="")
+            return
         if args.action == "price-window":
             from oel import d222d
             if args.run:
