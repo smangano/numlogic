@@ -115,6 +115,18 @@ Each row is one rule from its different start states. For the first two rows the
 
 **The line is not clean in one respect.** `[computed]` The same searches also fail on 6045 and 29132, whose rise is proved to be at most one or two wires. So a bounded rise does not imply a correction read by a stack of copies of the machine, at least not a small one. The guess in the first version of this note, that the two classes coincide, is withdrawn. Bounded rise is the right class, and it needs more than one kind of proof.
 
+## 5a. The nine open tables against this line
+
+`[computed]` None of the nine has a climbing certificate of the form above (same search as for the 62), and none passes the stack search of Section 4 at any depth tried (six for the three that cycle in tests).
+
+| Tables | $R(k)$, $k=1,\dots,10$ | Largest rise found | Reading |
+|---|---|---|---|
+| 1494, 14031, 18015 | 1 2 3 1 2 3 4 2 3 4 (14031: 1 2 3 4 2 3 4 2 3 4) | 24 wires from a 56-bit input on 1494 ([budget note](1494-budget.md), exact by SAT) | rise grows with the width, not proved unbounded |
+| 1611, 20358, 28707 | 1 2 3 4 4 4 5 6 7 8 | over 21,000 wires from the input 128 in 100,000 ticks, no shrinking tick | for these, bounded rise is the open question |
+| 11286, 23643, 28724 | 1 1 2 2 3 3 4 4 5 5 | over 10,000 wires from the input 128 (129 for 23643) in 100,000 ticks | same |
+
+So every open table is on the far side of the line as far as it can be measured: a payback proof of any of them would need a correction with a range of at least 24 wires on 1494 and more than 10,000 on the six growers. Two cautions. For the six growers a bounded rise is the same statement as "every input cycles", so the line adds nothing there. For the copy-flip tables an unbounded rise is believed and was already listed as open on 24 December; the ceiling $w_t\le\max(w_0,143)+11+t/6$ from the [speed note](1494-speed.md) bounds how fast a climb can go, not how far.
+
 ## 6. What is new and what is not
 
 The 280 were already known to cycle: 360 of the 457 have width certificates from the first census, and Codex's [credit certificates](small-machine-cycling.md) are the general form of Section 3 with a searched reader. What is added here is one fixed reader (the machine reading its own output), a test with a closed form, the exact list of what the one-edges decide, the matching count on the escape side, and the overshoot as the line beyond which width-based proofs stop.
