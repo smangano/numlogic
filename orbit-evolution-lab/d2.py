@@ -230,6 +230,7 @@ def main():
                 from oel import d222lean
                 proofs, exclusions = d222lean.replay(report)
                 print(f"Lean checked {proofs} ceilings with repetition and {exclusions} stride exclusions.")
+                print("Separate review replay passed for 3 more formulas and 5 four-state readers.")
             return
         if args.action == "depth":
             from oel import d221

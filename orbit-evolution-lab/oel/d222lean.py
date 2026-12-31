@@ -111,6 +111,12 @@ def _compile(source, names, negative, rejections):
             *(f"{n}.{th}" for n in names for th in ("checked", "ceiling", "cycles"))])
 
 
+def review_certs(report):
+    from . import d222review
+    return [(f"D222.Review.C{r['code']}.{key}", _price(r['code'], r[key]))
+            for r in d222review.check(report) for key in ("fixed", "memory") if r[key] is not None]
+
+
 def replay(report):
     """Require exact evidence and source. Invoke after regenerating the search."""
     expected = [task["code"] for task in d222tasks.check()["tasks"]]
@@ -124,5 +130,6 @@ def replay(report):
     if (d222tasks.HERE / "D222Misses.lean").read_bytes() != negative.encode():
         raise ValueError("D2.22 Lean exclusions differ from the evidence")
     rejections = [f"D222.{name}" for name, _ in _misses(report)]
-    _compile(source, [name for name, _ in certs], negative, rejections)
+    extra = review_certs(report)
+    _compile(_source(certs + extra), [name for name, _ in certs + extra], negative, rejections)
     return len(certs), len(rejections)

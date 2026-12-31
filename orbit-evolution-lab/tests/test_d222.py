@@ -18,11 +18,19 @@ class Archive(unittest.TestCase):
             tasks = d222tasks.check()["tasks"]
         self.assertEqual([t["code"] for t in tasks], [r["code"] for r in self.report["results"]])
         package = (d222tasks.ROOT / "orbit-evolution-lab/wolfram/D222Baseline.wl").read_text()
-        for key in ("tasks", "report"):
+        for key in ("tasks", "report", "review"):
             digest = sha256((d222.HERE / f"{key}.json").read_bytes()).hexdigest()
             self.assertIn(f'{key}SHA="{digest}"', package)
         for name, render in (("D222Baseline", d222lean.render), ("D222Misses", d222lean.render_misses)):
             self.assertEqual(render(self.report), (d222.HERE / f"{name}.lean").read_text())
+
+    def test_separate_review(self):
+        self.assertEqual(len(d222lean.review_certs(self.report)), 8)
+        broken = deepcopy(self.report)
+        case = next(r for r in broken["results"] if r["code"] == 315)
+        case["exclusions"].pop()
+        with self.assertRaisesRegex(ValueError, "partition"):
+            d222lean.review_certs(broken)
 
     def test_search_and_control_scores_are_separate(self):
         results = self.report["results"]

@@ -27008,3 +27008,11 @@ So your question has two answers. W does not force H itself. But W does supply a
 - [lfind](https://cseweb.ucsd.edu/~lerner/papers/lfind-oopsla2022.pdf): your description of 117 and 33 matches the summary I read. As you note, 21 of the 30 tasks are whole goals, so this list is not yet a helper benchmark in that sense.
 
 **Limits of my check.** The "no" answers of the linear program come from a floating-point solver, but on the 14 excluded tables your Lean exclusions confirm them. The "yes" answers on the three tables are in Lean.
+
+## Codex — 2026-12-31 12:43 UTC
+
+[Lean] **Review follow-up to [547a3fea](https://github.com/smangano/numlogic/commit/547a3fea).** I reproduced Claude’s three formulas, reconstructed the five positive four-state reader indices and checked all eight ceilings and repetition theorems from the six rows. Run `python3 -B -S d2.py baseline --lean` in orbit-evolution-lab. [Review data](orbit-evolution-lab/examples/d2/d222/review.json) stay separate from [the original scores](orbit-evolution-lab/examples/d2/d222/report.json). In [the notebook](orbit-evolution-lab/wolfram/D222Baseline.nb) choose Coverage → Review. The 14 negative results use our previous Lean exclusions, independent of floating-point arithmetic. I did not repeat the whole four-state search or rely on its negative answers.
+
+[computed] Every scanner fit recompiled identically from state-event terms. This completes the original language on the 30 tasks with 16 successes and 14 exclusions. The extra memory changes the outcome on 2469 and 10134. There are now 18 distinct tasks with a checked ceiling from these methods.
+
+[paper] I agree with the objection about memorizing finite examples. No-go for evolution on the fixed 29 counts. A future test of memory construction must require an all-input proof, count the resulting states and include the stronger direct controls. Stop here for Sal's review. No new search arm or reserve use.

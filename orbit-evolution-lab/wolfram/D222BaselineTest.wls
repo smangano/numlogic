@@ -30,8 +30,8 @@ Do[
     If[a=!=Null,
       Do[With[{v=trace[rows,a,x,8]},
         check[And@@(#[[3]]<=#[[4]]<=#[[5]]& /@ v),{"price bound",r["code"],k,x}];
-        If[k==="Enumeration",
-          check[price[a,x]===byTerms[rows,r["terms"],x],{"independent formula",r["code"],x}]]],
+        If[ListQ[termsFor[r,k]],
+          check[price[a,x]===byTerms[rows,termsFor[r,k],x],{"independent formula",r["code"],x}]]],
         {x,Join[Range[0,31],{68,255,256,999999999999}]}]];
       If[k==="Window",Do[check[AllTrue[widthTrace[rows,x,8,r["window"]],#[[3]]<=#[[5]]&],
         {"window bound",r["code"],x}],{x,{0,1,68,255,999999999999}}]]],
@@ -50,7 +50,7 @@ check[Length[controls]===2 && body=!=$Failed,"held controls and body"];
 Do[check[And@@Table[Check[ToBoxes[show[t,315,"Enumeration","68",1,p],StandardForm];True,False],
   {p,controls}],{"controls",t}],{t,tabs}];
 Do[check[renders[show["Coverage",315,"Enumeration","68",1,body,f]],{"filter",f}],
-  {f,Join[{"all","remaining"},Keys[kinds]]}];
+  {f,Join[{"all","remaining","review"},Keys[kinds]]}];
 check[Lookup[Select[cs,remaining],"code"]==={9450,14235,14252} &&
   countRows[cs,d["budgets"]][[All,2]]==={10,10,13,0}, "remaining and coverage"];
 check[click[First[actions[show["Coverage"]]]]==={"Task",315,"","Enumeration",0},"source navigation"];
@@ -68,6 +68,10 @@ e2=Last[d["cases"][40338]["exclusions"]];
 check[e2["weights"]==={{10,1},{14,1}} && e2["widthGain"]===2 &&
   (First[click[#]]& /@ actions[show["Exclusions",40338,"Enumeration","0",2]])==={"Orbit","Orbit"},
   "40338 two-stride witness and navigation"];
+check[Lookup[Select[cs,#["fixed"]=!=Null&],"code"]==={9450,14235,14252} &&
+  Lookup[Select[cs,#["memory"]=!=Null&],"code"]==={2469,9450,10134,14235,14252} &&
+  which[d["cases"][10134],"Enumeration"]==="Four states" &&
+  which[d["cases"][9450],"Enumeration"]==="Review formula","distinct review results"];
 Print[StringTemplate["D2.22a passed both notebook cells, five panels, `` tasks and `` exclusion certificates."][Length[cs],
   Total[Length[#["exclusions"]]& /@ cs]]];
 End[];

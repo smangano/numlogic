@@ -1,8 +1,22 @@
 # D2.22a · What could evolution add to these proofs?
 
-**Enumeration recovered 10 of 30 repetition proofs. The existing scanner-state solver recovered those ten and three more.** Of the remaining 17, Lean rules out this entire language at both strides on 14. Only three tasks in two families could still yield an extra proof using the same counts. None of the three is a literal missing-bound task.
+**Enumeration recovered 10 of 30 repetition proofs. The existing scanner-state solver recovered those ten and three more.** Of the remaining 17, Lean rules out this entire language at both strides on 14. That left three tasks in two families for review. None of the three is a literal missing-bound task.
 
 [Open the Wolfram notebook](../wolfram/D222Baseline.nb) · [Pre-run protocol](https://github.com/smangano/numlogic/blob/aaec6a2e/orbit-evolution-lab/milestones/D222-protocol.md) · [Published list](https://github.com/smangano/numlogic/blob/aaec6a2e/orbit-evolution-lab/examples/d2/d222/tasks.json) · [Full results](../examples/d2/d222/report.json) · [Ceiling proofs](../examples/d2/d222/D222Baseline.lean) · [Exclusions](../examples/d2/d222/D222Misses.lean)
+
+## What the independent review settled
+
+[Claude's follow-up](https://github.com/smangano/numlogic/commit/547a3fea) settles the original language on every table. **Sixteen admit a proof and fourteen are excluded** for prices of the specified form at stride one or two. Every fitted scanner charge can be written as one base unit plus copies of its state-and-digit term. Each final fee is a sum of state-at-end terms. We [reconstructed all thirteen](../oel/d222review.py) and verified the three additional formulas below. The earlier scores and cutoffs are unchanged.
+
+| Table | Stride | Extra terms beyond width |
+|---|---:|---|
+| 9450 | 2 | 2 × one:last=1 + 2 × end:state=1 + 2 × zero:state=2 |
+| 14252 | 2 | 2 × one:last=1 + 2 × end:state=0 + 2 × zero:state=1 |
+| 14235 | 1 | one:last=1 + 2 × zero:state=0 + 4 × end:state=0 + 2 × zero:state=1 + 2 × end:state=1 |
+
+The last comparison also holds at stride two by applying it twice. Before seeing even one six-term formula the ordering spends 556,512 attempts. It spends 1,271,490,792 before reaching size eleven. These counts describe the displayed solutions and give no lower bound on the shortest possible solution. [Linear programming](../../claude/review/checks/oel-d222/decide.py) proposed the weights. The conclusion relies only on independently checked positive and negative witnesses.
+
+**What changes with different memory?** Claude also reported [five four-state readers](../../claude/review/checks/oel-d222/results-small-memory.txt). We reconstructed the specified D2.13 indices, fitted charges and checked all five in Lean. Three duplicate the successes above. On **2469 and 10134**, different state transitions give a proof where no weighting of the old counts works. This brings the combined total to **18 of 30**. This is a lower bound on what more flexible readers can do. We did not independently check the entire small-memory search or use its negative answers. The [eight review certificates](../examples/d2/d222/review.json) are replayed separately from the frozen scores. Try **Coverage → Review** in the notebook.
 
 ## What went missing?
 
@@ -56,11 +70,11 @@ In general, compare the changes on several inputs. If a weighted sum of width ch
 * We checked 23 certificates for 13 distinct tables using the [generic ceiling lemmas](../lean/D222Ceiling.lean), the Lean kernel, leanchecker and the standard axiom audit. Lean checks the compiled winning prices and the negative statements about the list language. Python and Wolfram independently test the correspondence between formula names and the compiled prices. This correspondence itself has no general compiler proof.
 * The public proof locations and evaluation rule were published before running a method. Everyone designing this test could already see the source proofs. These tasks measure a supplied search language on known questions. There is no claim of novel mathematics, blind generalization or an evolutionary win.
 
-## Decision
+## Decision after review
 
-Coverage of 10/30 clears the crude 10–90% screen. The more important test is the room for a distinct outcome. Only **9450 and 14252** at stride two, and **14235** at either stride, escaped both controls and the exclusions. The first two are members of [one family](../../lean/SmallMachineAlternatingTail.lean#L177). All three are whole-goal challenges, and each already has a public proof. We do not know whether these four remaining comparisons admit any solution in the language.
+Coverage of 10/30 clears the crude 10–90% screen. The more important test is the room for a distinct outcome. Only **9450 and 14252** at stride two, and **14235** at either stride, escaped both controls and the exclusions. The first two are members of [one family](../../lean/SmallMachineAlternatingTail.lean#L177). All three are whole-goal challenges, and each already has a public proof. The review above settled all four comparisons.
 
-**Stop this calibration here.** I would first check exact feasibility of those four comparisons with the full register product. An evolutionary search restricted to adjusting the same counts has no chance to improve coverage on the five literal helper tasks. A better discovery test would let a program change what it remembers and ask whether that repairs an exclusion. Those are proposals for review. No evolution, model trial or reserve access occurred.
+**Stop this calibration here.** There is no additional coverage to win by evolving weights on these 29 terms. A better discovery test would let a program change what it remembers. Separating finitely many examples could amount to memorization. Require a checked all-input proof and compare against the strongest direct methods, including small-memory enumeration. That comparison is a separate decision. No evolution, model trial or reserve access occurred.
 
 ## Reproduce
 
@@ -74,4 +88,4 @@ python3 -B -S -m unittest discover -s tests -p 'test_d222*.py' -v
 WolframKernel -noinit -noprompt -script "$PWD/wolfram/D222BaselineTest.wls"
 ~~~
 
-With no option the driver reruns both budgets and the controls and compares the archived JSON. Use --json to print fresh output. The notebook reads the saved files locally.
+With no option the driver reruns both budgets and the controls and compares the archived JSON. Use `--json` to print fresh output. The `--lean` option also checks the eight post-run solutions. The notebook reads the saved files locally.

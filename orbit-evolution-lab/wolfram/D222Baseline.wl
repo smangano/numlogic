@@ -55,6 +55,8 @@ bundle=ExpandFileName[FileNameJoin[{here,"..","examples","d2","d222"}]];
 tasksFile=FileNameJoin[{bundle,"tasks.json"}];reportFile=FileNameJoin[{bundle,"report.json"}];
 tasksSHA="97cf29a5b78d2498a8974b0e44b01548f61288d881c162514cf2e0bbab45ecda";
 reportSHA="256bad6e55f55b92194bd2286ddbce045bdc000fdf986c1c9dc471f1cd0ed729";
+reviewFile=FileNameJoin[{bundle,"review.json"}];
+reviewSHA="3a6f1895983cfcc2bef7265df48c6e51891ccf4b59e2548136d592c107d164b7";
 tabs={"Coverage","Task","Orbit","Read bits","Exclusions"};
 kinds=<|"bound"->"Bound","certificate"->"Certificate","whole goal"->"Whole goal"|>;
 meaning=<|
@@ -78,10 +80,13 @@ validQ[t_,d_] := AssociationQ[t] && AssociationQ[d] && d["budgets"]==={2048,2048
 pinnedQ[path_,hash_] := FileType[path]===File && FileByteCount[path]<=2^23 &&
   FileHash[path,"SHA256","HexString"]===hash;
 D222BaselineData[path_String:reportFile,manifest_String:tasksFile] := Quiet[Check[
-  If[!pinnedQ[path,reportSHA] || !pinnedQ[manifest,tasksSHA],$Failed,
-    With[{t=Import[manifest,"RawJSON"],d=Import[path,"RawJSON"]},
+  If[!pinnedQ[path,reportSHA] || !pinnedQ[manifest,tasksSHA] || !pinnedQ[reviewFile,reviewSHA],$Failed,
+    With[{t=Import[manifest,"RawJSON"],d=Import[path,"RawJSON"],
+      extra=Association[(#["code"]->#)& /@ Import[reviewFile,"RawJSON"]]},
       If[TrueQ[validQ[t,d]],<|"base"->t["base"],"budgets"->d["budgets"],
-        "cases"->AssociationThread[Lookup[t["tasks"],"code"],MapThread[Join,{t["tasks"],d["results"]}]]|>,$Failed]]],
+        "cases"->AssociationThread[Lookup[t["tasks"],"code"],MapThread[Function[{a,b},
+          Join[a,b,Lookup[extra,a["code"],<|"memory"->Null,"fixed"->Null,"reviewTerms"->{}|>]]],
+          {t["tasks"],d["results"]}]]|>,$Failed]]],
   $Failed]];
 
 (* Use distinct goals throughout. Several files can supply the same task. *)
@@ -97,8 +102,17 @@ flag[ok_,x_] := If[ok,Style[x,teal,Bold],hint["—"]];
 jump[r_,go_] := With[{c=r["code"]},Button[Style[ToString[c],teal,Bold],go[c],Appearance->"Frameless"]];
 remaining[r_] := r["rank"]===0 && r["direct"]===Null && r["window"]===0 && !excluded[r];
 summary[d_,filter_,go_] := Module[{all=Values[d["cases"]],bs=d["budgets"],cs,n,f},
-  cs=Switch[filter,"all",all,"remaining",Select[all,remaining],_,Select[all,#["kind"]===filter&]];
+  cs=Switch[filter,"all",all,"remaining",Select[all,remaining],"review",Select[all,#["memory"]=!=Null&],_,Select[all,#["kind"]===filter&]];
   If[cs==={},Return[Column[{title["No tasks remain after these checks."]}]]];
+  If[filter==="review",Return[Column[{
+    title["Independent review     ·     Results after the frozen run"],
+    line["The original controls covered 13 tables. Claude found formulas for the other three allowed by the language. Four-state readers give two further proofs outside it."],
+    table[{"Machine","Formula stride","Extra terms","Four-state stride","Reader index"},
+      Table[{jump[r,go],If[r["fixed"]===Null,"Excluded",r["fixed"]["gap"]],
+        If[r["fixed"]===Null,"—",Length[r["reviewTerms"]]],r["memory"]["gap"],r["readerIndex"]},{r,cs}]],
+    line["Click a machine, then choose Orbit. For 14235 switch methods to compare both proofs. For 10134 compare Four states with the Exclusions panel."],
+    note["All eight certificates passed Lean. The original ranking and attempt counts are unchanged.",mint]
+  },Spacings->1]]];
   n=Length[cs];f=Length[DeleteDuplicates[Lookup[cs,"family"]]];
   Column[{
     title[Row[{"Proof coverage     ·     ",n," machines in ",f," families"}]],
@@ -114,8 +128,8 @@ summary[d_,filter_,go_] := Module[{all=Values[d["cases"]],bs=d["budgets"],cs,n,f
         flag[won[r,Last[bs]],"yes"],flag[r["rank"]>0,r["rank"]],flag[AssociationQ[r["direct"]],"yes"],
         flag[r["window"]>0,Row[{"g = ",r["window"]}]]},{r,cs}]],n,255],
     line[hint["Click a machine number to inspect its task. A dash means this method found no proof in budget. Each goal already has a public proof."]],
-    note[Column[{Style["What remains for a different search?",Bold,teal],
-      line[Row[{"Remaining shows ",Count[all,_?remaining]," tasks where all three methods missed and at least one stride lacks an exclusion. A missing exclusion does not guarantee a solution."}]]}],mint]
+    note[Column[{Style["After the frozen run",Bold,teal],
+      line[Row[{"The review closed all ",Count[all,_?remaining]," baseline gaps. That makes 16 proofs and 14 exclusions. Different four-state memories add 2469 and 10134. Choose Review to inspect all five."}]]}],mint]
   },Spacings->.78]];
 
 sourceLink[base_,s_] := Hyperlink[FileNameTake[s["path"]]<>"   L"<>ToString[s["line"]],
@@ -138,6 +152,9 @@ taskView[d_,r_,go_,follow_] := Module[{w=r["price"],u=r["direct"],s=r["sites"],n
       If[w===Null,apricot,mint]],
     line[Row[{"Direct controls     ",hint["Scanner   "],flag[u=!=Null,"yes"],Spacer[20],
       hint["Window   "],flag[r["window"]>0,Row[{"stride ",r["window"]}]]}]],
+    If[r["memory"]===Null,Nothing,line[Style[If[r["fixed"]===Null,
+      "Review     A four-state reader proves a ceiling outside the 29-count language. Follow its orbit and compare Exclusions.",
+      "Review     Choose Review formula or Four states under Orbit to compare the two later proofs."],teal]]],
     Row[{Button["Follow orbit",follow["Orbit"]],Button["Read bits",follow["Read bits"]],
       If[w===Null,Button["Check exclusions",follow["Exclusions"]],""]},Spacer[12]],
     line[hint["One rule has to work on every input. A proof of repetition alone does not determine the entry time or the exact period."]]
@@ -159,9 +176,12 @@ byTerms[rows_,terms_,x_] := width[x]+Total[Lookup[
   AssociationThread[events,eventValues[rows,x]],terms]];
 scan=OrbitEvolutionLab`D28Clocks`Private`scan;
 available[r_] := Join[If[r["price"]===Null,{},{"Enumeration"}],
-  If[r["direct"]===Null,{},{"Scanner"}],If[r["window"]===0,{},{"Window"}],{"Width only"}];
+  If[r["direct"]===Null,{},{"Scanner"}],If[r["window"]===0,{},{"Window"}],
+  If[r["fixed"]===Null,{},{"Review formula"}],If[r["memory"]===Null,{},{"Four states"}],{"Width only"}];
 which[r_,key_] := If[MemberQ[available[r],key],key,First[available[r]]];
-reader[r_,key_] := Switch[key,"Enumeration",r["price"],"Scanner",r["direct"],_,Null];
+reader[r_,key_] := Switch[key,"Enumeration",r["price"],"Scanner",r["direct"],
+  "Review formula",r["fixed"],"Four states",r["memory"],_,Null];
+termsFor[r_,key_] := Switch[key,"Enumeration",r["terms"],"Review formula",r["reviewTerms"],_,None];
 
 (* A window proof protects a width at least g. Smaller inputs may grow. *)
 widthTrace[rows_,x_,n_,g_] := With[{v=orbit[rows,x,n]},
@@ -192,7 +212,7 @@ orbitView[r_,key_,x_,n_,j_,go_] := Module[{a=reader[r,key],t,selected,g,raw=key=
         line["Each digit costs at least one. Compare prices at ticks one stride apart. The corresponding initial price bounds each later width, and the maximum covers all ticks."]}],mint]],
     line[hint["The notebook recomputes this example from the public rows. The separate Lean check covers every start and every tick for a successful rule."]]
   },Spacings->.87]];
-bitView[r_,key_,x_,j_] := Module[{a=reader[r,key],rows=r["rows"],v,data},
+bitView[r_,key_,x_,j_] := Module[{a=reader[r,key],rows=r["rows"],v,data,terms=termsFor[r,key]},
   v=Last[orbit[rows,x,j]];
   data=If[a===Null,scan[rows,v],ledger[a,v]];
   Column[{
@@ -210,10 +230,12 @@ bitView[r_,key_,x_,j_] := Module[{a=reader[r,key],rows=r["rows"],v,data},
         line["The price reader starts at state zero. Read only written bits, from right to left. Add the fee at the final state even when the input has no digits."],
         viewport[table[{"State in","Digit","State out","Charge","Running price"},data],Length[data],225],
         note[Row[{"Total price     ",Style[Last[Last[data]],Bold,teal],
-          "         End fee     ",Last[data][[4]],If[key==="Enumeration",Row[{"         From the formula     ",
-          Style[byTerms[rows,r["terms"],v],Bold,teal]}],""]}],mint],
-        If[key==="Enumeration",line[mono[StringRiffle[Prepend[r["terms"],"width"]," + "]]],
-          line[hint["This direct control fits the scanner’s own state. Its prices are independent of the enumeration."]]]
+          "         End fee     ",Last[data][[4]],If[ListQ[terms],Row[{"         From the formula     ",
+          Style[byTerms[rows,terms,v],Bold,teal]}],""]}],mint],
+        If[ListQ[terms],line[mono[StringRiffle[Prepend[DeleteDuplicates[terms] /. t_String :>
+          If[Count[terms,t]>1,ToString[Count[terms,t]]<>" × "<>t,t],"width"]," + "]]],
+          line[hint[If[key==="Four states","This proof uses a separate four-state memory from Claude’s review.",
+            "This direct control fits the scanner’s own state. Its prices are independent of the enumeration."]]]]
       },Spacings->.9]]
   },Spacings->.9]];
 
@@ -236,7 +258,7 @@ exclusionView[d_,r_,g_,term_,go_,inspect_] := Module[
   If[e===None,Return[Column[{
     title[Row[{r["code"],"     ·     Stride ",g}]],
     line[If[r["rank"]>0,"This search found a proof. The diagnostic only runs on enumeration misses.",
-      "There is no saved exclusion for this stride. This leaves the question open for this method."]],
+      "No exclusion was recorded for this stride. See Task for any later proof."]],
     line[Row[{"Exclusions at both strides   ",Length[both]," of ",Length[misses]," enumeration misses."}]],
     If[cs==={},hint["No saved exclusions at this stride."],
       Column[{hint["Inspect a machine with an exclusion at this stride"],Grid[Partition[jump[#,go]& /@ cs,UpTo[8]]]}]]
@@ -259,14 +281,14 @@ exclusionView[d_,r_,g_,term_,go_,inspect_] := Module[
   },Spacings->.86]];
 
 panel[$Failed,path_] := Column[{Style["Could not verify the D2.22 files.",Bold,rust],
-  line["Restore tasks.json and report.json in examples/d2/d222 and keep the Wolfram packages beside this notebook."],mono[path]}];
+  line["Restore tasks.json, report.json and review.json in examples/d2/d222 and keep the Wolfram packages beside this notebook."],mono[path]}];
 panel[d_,path_] := With[{cases=d["cases"],ids=Keys[d["cases"]],
     start=SelectFirst[Values[d["cases"]],#["rank"]>0&,First[Values[d["cases"]]]]["code"]},
   DynamicModule[{tab="Coverage",filter="all",code=start,key="Enumeration",input="1",n=8,j=0,g=1,term="zero"},
     Column[{
       SetterBar[Dynamic[tab],tabs],
       Dynamic[If[tab==="Coverage",
-        Row[{hint["Task type"],SetterBar[Dynamic[filter],Join[{"all"->"All"},Normal[kinds],{"remaining"->"Remaining"}]]},Spacer[10]],
+        Row[{hint["Task type"],SetterBar[Dynamic[filter],Join[{"all"->"All"},Normal[kinds],{"remaining"->"Gaps","review"->"Review"}]]},Spacer[10]],
         Row[{hint["Machine"],PopupMenu[Dynamic[code,(code=#;key="Enumeration";j=0)&],ids],
           Switch[tab,"Task",hint["Public source locations and proof attempts"],
             "Exclusions",Row[{hint["Stride"],SetterBar[Dynamic[g],{1,2}],hint["Count"],PopupMenu[Dynamic[term],events]},Spacer[9]],
