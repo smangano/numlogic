@@ -192,6 +192,10 @@ $n\ge1$ bits stays within $2n$ bits, and that $H$ has **least** period
 $N$ for powers of two $N\ge8$. The cycle lengths are unbounded despite
 eventual cycling on every finite input.
 
+[A second proof](29132-shut-door.md) needs no Gray code and improves the bound
+from $2n$ to $n+2$ bits. It also shows that after one tick the width rounded up
+to an even number never rises.
+
 ## Why start with copy-flip?
 
 Of the remaining three rules passing the parity test, one has

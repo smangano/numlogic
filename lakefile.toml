@@ -1037,6 +1037,7 @@ roots = [
   "SmallMachineSharedLoop",
   "SmallMachineSharedSeries",
   "SmallMachineShort",
+  "SmallMachineShut",
   "SmallMachineSilent",
   "SmallMachineSilentCharge",
   "SmallMachineSingle",
