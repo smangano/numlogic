@@ -93,6 +93,8 @@ Compare fixed enumeration, random search and evolution. A candidate earns a work
 
 [The proposed trial](milestones/Examiner-plan.md) compares remembering earlier attempts with starting fresh, plus the frozen existing portfolio. Both arms can revise a draft with compiler feedback within the same four-turn allowance. The [offline journal](milestones/Examiner.md#retaining-failed-proofs) preserves counterexamples and leads without awarding credit for unproved implications. First require the synthetic pilot and an intermediate test with 13 public controls. Hold the six main tasks until an existing proof fits the same interface and budget. Judge new ideas and the usefulness of feedback separately. Require explicit approval for any model run. The reserve stays sealed and the D2.23 memory comparison remains on hold.
 
+[The metered rehearsal](milestones/Examiner-driver.md) now exercises both arms through the real examiner with a fake proposer. Inspect the [Wolfram notebook](wolfram/MeteredDriver.nb) for costs, stopping cases and the prompt drafts. The scripted answers establish no model performance. The next decision concerns the four synthetic pairs alone.
+
 ## D2.23
 
 ### Does an unsuccessful attempt help a later proof?

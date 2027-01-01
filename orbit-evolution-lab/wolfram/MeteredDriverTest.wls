@@ -1,0 +1,68 @@
+(* Evaluate the two trusted input cells from a different working directory.
+   All text supplied by the driver is inert, including the Lean examples. *)
+testHere=DirectoryName[ExpandFileName[$InputFileName]];
+SetDirectory[$TemporaryDirectory];
+nb=Get[FileNameJoin[{testHere,"MeteredDriver.nb"}]];
+cells=Cases[nb,Cell[BoxData[b_],"Input",___]:>ToExpression[b,StandardForm,HoldComplete],Infinity];
+If[Head[nb]=!=Notebook || Length[cells]=!=2,Exit[1]];
+ReleaseHold[First[cells]/.HoldPattern[NotebookDirectory[]]:>testHere];
+viewer=ReleaseHold[Last[cells]];
+Begin["OrbitEvolutionLab`MeteredDriver`Private`"];
+check[q_,s_] := If[!TrueQ[q],Print["Failed   ",s];Exit[1]];
+SetAttributes[renders,HoldFirst];
+renders[q_] := Check[With[{obj=q},Head[obj]===Column && Head[ToBoxes[obj,StandardForm]]===TagBox],False];
+data=MeteredDriverData[];
+check[validQ[data] && Head[viewer]===DynamicModule && Head[ToBoxes[viewer,StandardForm]]===DynamicModuleBox,
+  "local files and notebook inputs"];
+check[read["meter.json","wrong"]===$Failed && read["missing.json",meterSHA]===$Failed &&
+  renders[panel[$Failed]],"missing or altered files"];
+check[!validQ[ReplacePart[data,"spent"->1]] && !validQ[ReplacePart[data,"approvedPairs"->1]] &&
+  !validQ[ReplacePart[data,{"prompts","finder","input"}->42]] &&
+  !validQ[ReplacePart[data,{"runs",1,"chargedMicros"}->123]] &&
+  !validQ[ReplacePart[data,{"runs",1,"calls",1,"maxOutput"}->99999]] &&
+  !validQ[ReplacePart[data,{"runs",1,"calls",1,"chargedMicros"}->1]],
+  "rejected malformed data"];
+body=FirstCase[viewer,HoldPattern[Dynamic[z_Switch,TrackedSymbols:>{_,_,_,_,_,_}]]:>HoldComplete[z],$Failed,Infinity];
+nav=FirstCase[viewer,HoldPattern[Dynamic[z_Switch,TrackedSymbols:>{_,_,_}]]:>HoldComplete[z],$Failed,Infinity];
+check[body=!=$Failed && nav=!=$Failed,"navigation and body"];
+show[t_,s_:"normal",idx_:1,p_:1,key_:"initial",prop_:"input",part_:body] :=
+  Block[{d=data,tab=t,scenario=s,call=idx,pair=p,ex=key,field=prop},ReleaseHold[part]];
+actions[obj_] := Cases[obj,HoldPattern[Button[_,a_,___]]:>HoldComplete[a],Infinity];
+Do[check[renders[show[t]] && Check[ToBoxes[show[t,"normal",1,1,"initial","input",nav],StandardForm];True,False],
+  {t,"initial view"}],{t,tabs}];
+Do[Module[{s=r["scenario"],n=Length[r["calls"]],v,c,buttons},
+  If[n===0,check[renders[show["Call ledger",s]],"preflight refusal"]];
+  Do[
+    c=r["calls"][[i]];v=balances[r,i];
+    check[renders[show["Call ledger",s,i]] && Length[Cases[show["Call ledger",s,i],_Graphics,Infinity]]===3,
+      {s,i,"ledger and three balance bars"}];
+    check[Total /@ v===ConstantArray[r["limitMicros"],3] && Min[v]>=0 &&
+      v[[1,3]]-v[[2,3]]===c["reservedMicros"] && v[[3,3]]===c["availableMicros"] &&
+      v[[3,3]]-v[[2,3]]===c["reservedMicros"]-c["chargedMicros"]-c["heldMicros"],
+      {s,i,"reconcile each reservation"}];
+    buttons=actions[show["Call ledger",s,i,1,"initial","input",nav]];
+    check[Length[buttons]===2 && Block[{call=0},ReleaseHold[First[buttons]];call===Max[1,i-1]] &&
+      Block[{call=0},ReleaseHold[Last[buttons]];call===Min[n,i+1]],{s,i,"bounded navigation"}],
+    {i,n}]],{r,data["runs"]}];
+check[run[data,"cap"]["limitMicros"]<264000 && run[data,"cap"]["availableMicros"]===run[data,"cap"]["limitMicros"] &&
+  run[data,"missing-usage"]["heldMicros"]===264000 && run[data,"missing-usage"]["chargedMicros"]===0 &&
+  run[data,"bad-json"]["calls"][[1]]["chargedMicros"]>0 && run[data,"cutoff"]["calls"][[1]]["chargedMicros"]>0,
+  "invalid answers count, unknown usage stays held, unaffordable calls stay unsent"];
+pilot=run[data,"pilot"];
+Do[Module[{card=show["Paired attempts","pilot",1,i],calls,go},
+   check[renders[card],{"pair",i}];
+   go=actions[card];
+   calls=Sort[Join[armCalls[pilot,i,"retry"],armCalls[pilot,i,"feedback"]]];
+   check[Map[Function[b,Block[{tab="",scenario="",call=0},ReleaseHold[b];
+      If[tab==="Call ledger" && scenario==="pilot",call,$Failed]]],go]===calls,
+      {i,"each link opens the correct call"}];
+   check[summary[pilot,i,"retry"][[3]]===0 && summary[pilot,i,"feedback"][[3]]===i-1 &&
+     summary[pilot,i,"feedback"][[4]]<=24000 && summary[pilot,i,"retry"][[4]]<=24000,
+     {i,"history and shared output cap"}]],{i,4}];
+Do[With[{card=show["Prompt review","normal",1,1,key,prop]},
+  check[renders[card] && !FreeQ[card,data["prompts"][key][prop]] && !FreeQ[card,Scrollbars->True] &&
+    FreeQ[card,_Button] && FreeQ[card,_Dynamic],{key,prop,"scrollable exact text"}]],
+  {key,Keys[examples]},{prop,{"input","instructions"}}];
+Print["Metered driver passed both notebook inputs, six fake scenarios, all per-call balances, four paired comparisons and eight prompt fields."];
+End[];
+Exit[0];

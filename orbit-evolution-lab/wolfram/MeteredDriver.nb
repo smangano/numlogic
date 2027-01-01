@@ -1,0 +1,15 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["The metered driver     •     Can we account for every call?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. The notebook reads local examples from a fake client. No button contacts a provider or authorizes a purchase. All the figures below illustrate simulated costs.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"MeteredDriver.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`MeteredDriver`MeteredDriverView","[","]"}]],"Input"],
+ Cell["What happens to a reservation?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Call ledger choose Normal. Before sending the request, the driver must have enough money for the full input allowance and the maximum allowed output. It holds this amount, then uses the response’s token counts to calculate the charge. The rest becomes available again. Output tokens already include reasoning.", "Text"],
+ Cell["Compare Invalid JSON and Cut off with Missing usage. An unusable response can still consume tokens. If usage is missing, the driver cannot safely release the reservation. Choose Insufficient funds to see a stop before the first call.", "Text"],
+ Cell["Can both arms repair a proof?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose Paired attempts. Both arms may revise a proof after compiler feedback, sharing 24,000 generated tokens across at most four rule turns. Only the feedback arm may remember earlier attempts. Click a call to inspect its ledger. The outcomes were scripted, so these examples cannot tell us which strategy works better.", "Text"],
+ Cell["Is there a hint in the prompt?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Prompt review, compare the initial request with a repair, the feedback example and the request for a finder. Scroll through the exact proposed text. Notice what the finder learns about the proposed check. The prompts remain open for review.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   Metered driver", WindowSize -> {1020,980},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

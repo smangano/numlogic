@@ -4,6 +4,8 @@
 
 ## Available now
 
+Open [MeteredDriver.nb](MeteredDriver.nb) and choose **Evaluation → Evaluate Notebook**. Compare **Call ledger → Cut off** and **Missing usage**, then **Paired attempts → pair 2**. Click a call to see how it was charged. In **Prompt review**, switch between the instructions and input for each proposed request. The [viewer](MeteredDriver.wl) reads the two local JSON examples described in the [driver guide](../milestones/Examiner-driver.md). It has no network or spending controls. Run `WolframKernel -noinit -noprompt -script MeteredDriverTest.wls` in this folder to check it.
+
 Open [RuleExaminer.nb](RuleExaminer.nb) and choose **Evaluation → Evaluate Notebook**. The viewer reads the [saved calibration](../examples/d2/examiner/report.json) and the linked public reader archives, including [Exact.lean](../../claude/review/checks/oel-d222b/Exact.lean). Keep the full checkout together. Keep [RuleExaminer.wl](RuleExaminer.wl) beside the notebook. It executes no proposal or model.
 
 1. In **Practice** choose **Repair**, compare turns 1 and 2 and expand the submitted Lean terms. Then choose **Refuted check → 42390**. The check sees a fixed point at 1. The orbit from 2 grows without bound. Compare **Retained lead** to see what survives the two controls with zero proof credit. This viewer uses [three pinned rehearsals](../milestones/Examiner.md#practicing-a-repair) with illustrative token counts.

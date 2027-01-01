@@ -112,6 +112,11 @@ def _finish(bank, spec, result, session, source):
     return result
 
 
+def init_journal(db):
+    db.execute("""CREATE TABLE IF NOT EXISTS attempts (
+        pair INTEGER, arm TEXT, step INTEGER, spec BLOB, program BLOB, result BLOB)""")
+
+
 def _record(db, spec, result, program):
     db.execute("INSERT INTO attempts VALUES (?, ?, ?, ?, ?, ?)",
                (spec["pair"], spec["arm"], len(spec["turns"]), _encode(spec),
@@ -154,8 +159,9 @@ def attempt(path, journal, search_path=None, *, bank=None):
     spec = gate.load(path, 1 << 20)
     validate(spec, search_path is not None)
     with closing(sqlite3.connect(journal)) as db, db, ExitStack() as stack:
-        db.execute("""CREATE TABLE IF NOT EXISTS attempts (
-            pair INTEGER, arm TEXT, step INTEGER, spec BLOB, program BLOB, result BLOB)""")
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='campaign'").fetchone():
+            raise ValueError("dry-run journals are read-only after creation")
+        init_journal(db)
         # A local writer may extend a prefix, never fork or reopen a closed slot.
         db.execute("BEGIN IMMEDIATE")
         saved = _resume(db, spec)
