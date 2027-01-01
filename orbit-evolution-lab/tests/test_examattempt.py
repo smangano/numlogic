@@ -63,20 +63,41 @@ class Limits(unittest.TestCase):
                 self.assertEqual(probe.classify(row["cases"]), row["status"])
                 self.assertEqual([r["code"] for r in row["cases"]], [5022, *probe.GROWING])
 
-    def test_miss_timeout_and_missing_control_are_not_negatives(self):
+    def test_misses_are_marked_and_errors_stay_inconclusive(self):
         target = dict(code=5022, growing=False, result="true")
         left, right = [dict(code=c, growing=True, result="false") for c in probe.GROWING]
         self.assertEqual(probe.classify([target, left, right]), "review")
         self.assertEqual(probe.classify([target, left]), "inconclusive")
         for code in (0, 11502):
             self.assertEqual(probe.classify([dict(target, code=code), left, right]), "qualification")
-        for status in ("miss", "resource", "rejected"):
+        for code, label in ((5022, "review-missing"), (11502, "qualification-missing")):
+            self.assertEqual(probe.classify([dict(target, code=code), left, dict(right, result="miss")]),
+                             label)
+        for status in ("resource", "rejected"):
             self.assertEqual(probe.classify([target, left, dict(right, result=status)]), "inconclusive")
             self.assertEqual(probe.classify([dict(target, result=status), left, right]), "inconclusive")
         self.assertEqual(probe.classify([dict(left, result="true")]), "refuted")
         for code in probe.GROWING:
             with self.assertRaises(gate.ExamError):
                 gate.evidence(dict(code=code, data=[]))
+
+    def test_copy_distinct_witnesses_to_growing_tables(self):
+        cases = [dict(code=321, growing=False, result="true", data=[[1]]),
+                 dict(code=11502, growing=False, result="true", data=[[1]]),
+                 dict(code=13377, growing=False, result="true", data=[[2]]),
+                 dict(code=23649, growing=False, result="false", data=[[3]]),
+                 dict(code=21566, growing=True, result="miss"),
+                 dict(code=42390, growing=True, result="false", data=[[2]])]
+        with patch.object(probe, "_evaluate", return_value="false"):
+            copies = list(probe._cross_checks(None, cases))
+        self.assertEqual([(r["code"], r["fromCode"]) for r in copies],
+                         [(21566, 321), (21566, 13377), (42390, 321)])
+        self.assertEqual(probe.classify(cases+copies), "qualification-missing")
+        copies[0]["result"] = "resource"
+        self.assertEqual(probe.classify(cases+copies), "inconclusive")
+        copies[1]["result"] = "true"
+        self.assertEqual(probe.classify(cases+copies), "refuted")
+        self.assertEqual(probe.classify(copies+cases), "refuted")
 
     def test_digest_and_verdict_drift(self):
         a = dict(turns=[dict(status="accepted")], ruleDigest="a"*64)
@@ -149,6 +170,17 @@ class Native(unittest.TestCase):
                         self.fail("forbidden term bypassed the check gate")
             with self.assertRaisesRegex(gate.ExamError, "public calibration"):
                 probe.run(bank, "fun _ _ => true", b"", [999999])
+
+    def test_selective_finder_cannot_hide_counterexample(self):
+        # Claude's check accepts [[1]] regardless of the table. Its finder
+        # deliberately supplies [[0]] instead on both growing controls.
+        path = gate.d222tasks.ROOT / "claude/review/checks/oel-compiler-feedback"
+        with TemporaryDirectory() as tmp:
+            result = trial.attempt(path/"magic.json", Path(tmp)/"test.db", path/"Magic.lean")
+        self.assertEqual((result["status"], result["credit"]), ("refuted", False))
+        self.assertEqual([case["result"] for case in result["cases"]],
+                         ["true", "false", "false", "true", "true"])
+        self.assertEqual([case["fromCode"] for case in result["cases"][3:]], [5022,5022])
 
     def test_incremental_repair(self):
         with TemporaryDirectory() as tmp, gate.library() as bank:

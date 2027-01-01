@@ -74,7 +74,7 @@ The [attempt driver](../oel/examattempt.py) always uses the basic library. It re
 
 ### Retaining failed proofs
 
-When the last proof fails, the [diagnostic path](../oel/examprobe.py) independently elaborates **only the check**. A separate kernel replay reconstructs one expression of the required Boolean type. This path has no declaration of soundness and cannot award credit. Earlier drafts remain in the journal. The single finder belongs to the final draft. It runs separately on the assigned targets and two [explicit growing machines](../lean/ExamGrowing.lean). A diagnostic equality is checked by the kernel. If the test returns true on a growing control, Lean also proves the **negation** of the proposed universal implication for that check.
+When the last proof fails, the [diagnostic path](../oel/examprobe.py) independently elaborates **only the check**. A separate kernel replay reconstructs one expression of the required Boolean type. This path has no declaration of soundness and cannot award credit. Earlier drafts remain in the journal. The single finder belongs to the final draft. It runs separately on the assigned targets and two [explicit growing machines](../lean/ExamGrowing.lean). Following [Claude’s three counterexamples to the original labels](../../claude/review/checks/oel-compiler-feedback/README.md), the host also submits every distinct successful target witness to **both** growing controls. It skips exact duplicates. Rows with `fromCode` record which target supplied the data. A finder cannot conceal a passing witness simply by returning a different value or no value on the controls. A diagnostic equality is checked by the kernel. If the test returns true on a growing control, Lean also proves the **negation** of the proposed universal implication for that check.
 
 | Outcome | Interpretation | Proof credit |
 |---|---|---|
@@ -82,9 +82,11 @@ When the last proof fails, the [diagnostic path](../oel/examprobe.py) independen
 | `refuted` | An explicit witness on a growing control contradicts the implication | None |
 | `review` | A main target passed and both growing controls returned false on the tested witnesses | None |
 | `qualification` | The same pattern occurred on a pilot or intermediate control | None |
-| `inconclusive` | No such result, including missing control witnesses and checks that fail to elaborate | None |
+| `review-missing` | Send for review alongside `review`. A main target passed, the finder returned no witness on at least one grower and all tested control witnesses failed the check | None |
+| `qualification-missing` | The same pattern on a pilot or intermediate assignment | None |
+| `inconclusive` | No target passed or a control evaluation failed, with no verified counterexample | None |
 
-A finder returning `none`, a timeout or an error is never treated as a false evaluation. Even two genuine false evaluations concern only those two witnesses. Other data on the same growing machines could still refute the rule. The stricter direct `--rule` command continues to stop before any evidence if the generic proof fails.
+A finder returning `none`, a timeout or an error is never treated as a false evaluation. Even genuine false evaluations concern only the tested witnesses. Other data on the same growing machines could still refute the rule. The stricter direct `--rule` command continues to stop before any evidence if the generic proof fails.
 
 **Why keep the failures?** The two teaching examples ask whether a single seed has equal values at ticks 3 and 4. On 5022, seed 1 stays at 1 and seed 2 follows 2, 3, 7, 1, 1. Both tests pass. Machine 21566 adds one to every input, so both tests fail. Machine 42390 sends x to the integer part of 3x/2. Its orbit from 1 is constant but its orbit from 2 grows strictly. Lean therefore refutes the [seed-1 test](../examples/d2/examiner/refuted.json). The [seed-2 test](../examples/d2/examiner/lead.json) survives these two controls and stays available for inspection. It is deliberately weak. The rehearsal shows what the filter keeps, without suggesting that a short observation establishes an all-input result.
 

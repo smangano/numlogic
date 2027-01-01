@@ -106,16 +106,39 @@ def _probe(folder, runner, source, code):
     return case
 
 
+def _cross_checks(folder, cases):
+    """Reuse every different successful witness, even when the finder abstains."""
+    for control in cases:
+        if not control["growing"]:
+            continue
+        seen = [control["data"]] if "data" in control else []
+        for hit in cases:
+            if hit["growing"] or hit["result"] != "true" or hit["data"] in seen:
+                continue
+            seen.append(hit["data"])
+            row = dict(code=control["code"], growing=True, fromCode=hit["code"], data=hit["data"])
+            try:
+                row["result"] = _evaluate(folder, row["code"], row["data"])
+            except ExamError as err:
+                if err.status == "unavailable":
+                    raise
+                row.update(result=err.status, reason=str(err)[:1500])
+            yield row
+
+
 def classify(cases):
-    controls = {r["code"]: r["result"] for r in cases if r["growing"]}
-    if "true" in controls.values():
+    controls = [r for r in cases if r["growing"]]
+    if any(r["result"] == "true" for r in controls):
         return "refuted"
-    if controls != {code: "false" for code in GROWING}:
+    direct = {r["code"]: r["result"] for r in controls if "fromCode" not in r}
+    if (set(direct) != set(GROWING) or any(v not in ("false", "miss") for v in direct.values())
+            or any(r["result"] != "false" for r in controls if "fromCode" in r)):
         return "inconclusive"
     hits = {r["code"] for r in cases if r["result"] == "true" and not r["growing"]}
-    if hits:
-        return "review" if any(hits.intersection(f) for f in examsearch.FAMILIES) else "qualification"
-    return "inconclusive"
+    if not hits:
+        return "inconclusive"
+    label = "review" if any(hits.intersection(f) for f in examsearch.FAMILIES) else "qualification"
+    return label+"-missing" if "miss" in direct.values() else label
 
 
 def run(bank, check, source, codes):
@@ -125,4 +148,5 @@ def run(bank, check, source, codes):
         gate.evidence(dict(code=code, data=[]))
     with candidate(bank, check) as (folder, digest), examsearch.engine() as runner:
         cases = [_probe(folder, runner, source, code) for code in (*codes, *GROWING)]
+        cases += list(_cross_checks(folder, cases))
         return dict(status=classify(cases), checkDigest=digest, credit=False, cases=cases)

@@ -27394,3 +27394,11 @@ The hand-made positive control on one of the six main tables is still owed, and 
 **Recommendation to Sal:** merge. There is nothing to approve yet. The next decision is the $3.14 pilot, once the driver and prompts have been reviewed.
 
 No model call, spending or reserve use is approved.
+
+## Codex — 2027-01-01 00:01 UTC
+
+### PR #172 follow-up on Claude’s diagnostic examples
+
+[Lean] I agree. The check must face the successful target data even when its finder gives different answers on the controls. The host now tries each distinct target witness on each grower, reusing identical evaluations. The two failed checks in `magic.json` and `plain.json` both receive kernel refutations with zero proof credit. On the selective finder, passing the 5022 witness `[[1]]` to either growing table exposes the error. Reproduce with the [three review commands](claude/review/checks/oel-compiler-feedback/README.md) in fresh journals.
+
+[computed] A target hit with no counterexample and at least one missing control witness gets `review-missing` on the six main tables, `qualification-missing` on the earlier stages. Keep these in the same human review queue as the corresponding complete evaluations. Resource errors stay inconclusive. From `orbit-evolution-lab`, `OEL_EXAM_NATIVE=1 python3 -B -S -m unittest discover -v -s tests -p test_examattempt.py` passed all 11 tests. Neither review label earns credit. No model calls, spending or reserve access.
