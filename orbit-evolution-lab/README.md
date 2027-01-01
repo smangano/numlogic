@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**[Synthetic model pilot](milestones/Examiner-live.md)** · [Wolfram notebook](wolfram/ModelPilot.nb) · [Frozen manifest](examples/d2/examiner/pilot.json). Inspect the exact four-pair schedule and the $3.584 limit. The rehearsal sends scripted counts and generations through the HTTP serializer without opening a connection. Check the freeze locally with `python3 -I -B -S model_pilot.py --check`. Awaiting review before any paid run. The reserve stays sealed.
+**[Synthetic model pilot](milestones/Examiner-live.md)** · [Wolfram notebook](wolfram/ModelPilot.nb) · [Frozen manifest](examples/d2/examiner/pilot.json). Inspect the four-pair schedule, 900-second socket timeout and $3.584 limit. Compare draft and repair times in **Manifest**. HTTP refusal details stay in the private journal. The rehearsal sends scripted counts and generations through the HTTP serializer without opening a connection. Check the freeze locally with `python3 -I -B -S model_pilot.py --check`. Awaiting review before any paid run. The reserve stays sealed.
 
 **[Metered driver](milestones/Examiner-driver.md)** · [Wolfram notebook](wolfram/MeteredDriver.nb) · [Draft prompts](examples/d2/examiner/prompts.json). Replay four pairs of scripted Lean proofs, each with a failed rule and a finder typo. See the repairs, their separate token budgets and the point where the examiner freezes the code. Reproduce all six scenarios with `python3 -B -S d2.py examine --meter-audit`. This rehearsal remains offline.
 

@@ -30,6 +30,7 @@ class Pilot(unittest.TestCase):
 
     def test_freeze_and_drift(self):
         obj = json.loads(self.frozen)
+        self.assertEqual(obj["transport"]["timeoutSeconds"], 900)
         self.assertEqual((obj["limitMicros"], obj["maxCalls"], obj["table"]), (3584000, 48, 0))
         self.assertEqual((obj["model"], obj["inputRate"], obj["outputRate"]), ("gpt-6.2-sol", 2, 10))
         self.assertEqual([r["pair"] for r in obj["arms"]], [1, 1, 2, 2, 3, 3, 4, 4])
@@ -44,6 +45,7 @@ class Pilot(unittest.TestCase):
                        patch.dict(pilot.cal.BUDGET, model="other"),
                        patch.dict(pilot.cal.BUDGET, inputRate=3),
                        patch.dict(pilot.cal.BUDGET, searchFirstOutput=5000),
+                       patch.object(examhttp, "TIMEOUT", 180),
                        patch.object(examhttp, "HOST", "localhost")):
             with change, self.assertRaises(pilot.Refused):
                 pilot.verify()
@@ -121,6 +123,7 @@ class Pilot(unittest.TestCase):
 
         with patch.object(wire.client, "create", timeout):
             ledger, report = self.exercise(wire)
+        self.assertEqual(ledger["reason"], "generation timeout")
         self.assertEqual(seen, [144000])
         self.assertEqual((wire.counts, wire.generations), (1, 1))
         self.assertEqual(ledger["calls"][0]["outcome"], "transport-error")
@@ -138,7 +141,59 @@ class Pilot(unittest.TestCase):
         with patch.object(wire.client.input_tokens, "count", side_effect=TimeoutError(self.key)):
             ledger, report = self.exercise(wire)
         self.assertEqual((wire.counts, wire.generations), (1, 0))
+        self.assertEqual(ledger["reason"], "preflight timeout")
         self.assertEqual((report["status"], ledger["heldMicros"]), ("halted", 0))
+
+    def refused(self, status, fields, *, preflight=False):
+        wire = examfake.Wire()
+        normal = wire.getresponse
+        message = "free-text-canary-" + secrets.token_hex(16)
+        raw = json.dumps({"error": dict(fields, message=message)}).encode()
+
+        def response():
+            if not preflight and not wire.generations:
+                return normal()
+            return SimpleNamespace(status=status, length=len(raw), read=lambda n: raw[:n])
+
+        with patch.object(wire, "getresponse", response):
+            ledger, report = self.exercise(wire)
+        self.assertEqual((wire.counts, wire.generations), (1, 0 if preflight else 1))
+        self.assertEqual((ledger["status"], report["status"]), ("halted", "halted"))
+        self.assertEqual(ledger["chargedMicros"], 0)
+        self.assertNotIn(message.encode(), self.path.read_bytes())
+        self.assertNotIn(message, json.dumps(report))
+        for field in fields.values():
+            self.assertNotIn(field, json.dumps(report))
+        return ledger, report
+
+    def test_generation_refusal_preserves_held_amount_and_private_receipt(self):
+        fields = dict(type="invalid_request_error", code="unknown_parameter", param="prompt_cache_options")
+        ledger, report = self.refused(400, fields)
+        self.assertEqual(ledger["reason"], "generation HTTP 400 type=invalid_request_error "
+                         "code=unknown_parameter param=prompt_cache_options")
+        event, = ledger["calls"]
+        self.assertEqual(event["receipt"], dict(httpStatus=400, error=fields))
+        self.assertEqual(event["outcome"], "transport-error")
+        self.assertFalse(event["answer"])
+        self.assertEqual(event["heldMicros"], 144000)
+        self.assertEqual(report["totals"]["unknownCalls"], 1)
+        self.assertEqual(report["totals"]["heldMicros"], 144000)
+
+    def test_preflight_refusal_records_private_reason_without_dispatch(self):
+        ledger, report = self.refused(429, dict(type="tokens", code="rate_limit_exceeded",
+                                                param="untrusted field"), preflight=True)
+        self.assertEqual(ledger["reason"], "preflight HTTP 429 type=tokens code=rate_limit_exceeded")
+        self.assertNotIn(b"untrusted field", self.path.read_bytes())
+        self.assertEqual(ledger["calls"], [])
+        self.assertEqual(ledger["heldMicros"], 0)
+        self.assertEqual(report["totals"]["calls"], 0)
+        self.assertEqual(report["availableMicros"], pilot.LIMIT)
+
+    def test_generation_refusal_echoes_neither_key_nor_message(self):
+        ledger, _ = self.refused(401, dict(type="auth_error", code=self.key))
+        self.assertEqual(ledger["reason"], "generation HTTP 401")
+        self.assertEqual(ledger["calls"][0]["receipt"], dict(httpStatus=401, error={}))
+        self.assertEqual(ledger["heldMicros"], 144000)
 
     def test_dated_model_is_recorded_and_stops(self):
         wire = examfake.Wire()

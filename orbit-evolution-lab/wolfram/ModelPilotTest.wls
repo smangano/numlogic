@@ -16,7 +16,9 @@ check[AssociationQ[data] && Head[viewer]===DynamicModule && Head[ToBoxes[viewer,
   "bundled manifest, rehearsal and notebook inputs"];
 m0=data["manifest"];fake=data["example"];
 check[manifestQ[m0] && reportQ[fake,"fake"] && !reportQ[fake,"live"] &&
+  m0["transport"]["timeoutSeconds"]===900 && !manifestQ[ReplacePart[m0,{"transport","timeoutSeconds"}->180]] &&
   !manifestQ[ReplacePart[m0,"table"->1]] && !manifestQ[ReplacePart[m0,{"transport","maxRetries"}->1]] &&
+  !manifestQ[ReplacePart[m0,{"transport","cache"}->"automatic"]] &&
   !manifestQ[ReplacePart[m0,{"finder","firstOutput"}->8000]],"frozen pilot only"];
 check[read[FileNameJoin[{folder,"pilot.json"}],"wrong"]===$Failed &&
   renders[panel[$Failed]] && renders[body[$Failed,m0,"Overview",1]],
@@ -47,8 +49,14 @@ held=Join[empty["totals"],<|"calls"->1,"unknownCalls"->1,"cachedTokens"->Null,"h
 interrupted=ReplacePart[empty,{"status"->"running","availableMicros"->3440000,
   "totals"->held,{"rule","turns",1,"calls"}->1,"attempts"->{
   Join[held,<|"pair"->1,"arm"->"feedback","credit"->False,"status"->"partial","ruleTurn"->0,"finderTurn"->0|>]} }];
-check[reportQ[empty,"live"] && reportQ[interrupted,"live"] &&
+halted=Append[interrupted,"status"->"halted"];
+check[reportQ[empty,"live"] && reportQ[interrupted,"live"] && reportQ[halted,"live"] &&
   !reportQ[Append[interrupted,"status"->"completed"],"live"],"incomplete local reports"];
+receipt=<|"httpStatus"->429,"error"-><|"code"->"unused"|>|>;
+check[!reportQ[Append[empty,"reason"->"preflight HTTP 429"],"live"] &&
+  !reportQ[Append[halted,"httpStatus"->429],"live"] &&
+  !reportQ[ReplacePart[halted,{"attempts",1}->Append[First[halted["attempts"]],"receipt"->receipt]],"live"],
+  "private refusal details must stay out of summaries"];
 check[FreeQ[viewer,_Button] && FreeQ[viewer,_RunProcess] && FreeQ[viewer,_URLRead],"no launch controls"];
 handler=FirstCase[viewer,HoldPattern[SetterBar[Dynamic[_,fn_],{"fake"->_,"live"->_}]]:>HoldComplete[fn],$Failed,Infinity];
 check[handler=!=$Failed && Block[{mode="fake",local=empty,
@@ -61,10 +69,20 @@ check[content=!=$Failed,"interactive review body"];
 show[r_,t_,i_:1] := Block[{mode=r["mode"],m=m0,f=fake,local=r,tab=t,p=i},ReleaseHold[content]];
 Do[Do[check[renders[show[r,t]],{r["status"],t}],{t,tabs}];
    Do[check[renders[show[r,"Pair detail",i]],{r["status"],"pair",i}],{i,4}],
-   {r,{fake,interrupted,empty}}];
+   {r,{fake,interrupted,halted,empty}}];
+settings=show[fake,"Manifest"];
+illustration=FirstCase[settings,HoldPattern[Dynamic[z_draftTable,TrackedSymbols:>{speed}]]:>HoldComplete[z],$Failed,Infinity];
+check[!FreeQ[settings,Row[{900," s"}]] && illustration=!=$Failed,"socket timeout and draft illustration"];
+Do[Block[{speed=s},With[{grid=ReleaseHold[illustration]},
+  check[Head[grid]===Grid && Cases[grid,Row[{n_Integer," s"}]:>n,Infinity]===Ceiling[{12000,23500,4000,7500}/s],
+    {"draft and repair seconds at assumed rate",s}]]],{s,{10,20,40,72,80}}];
+amounts[r_] := Cases[show[r,"Overview"],Style[s_String,___]/;StringStartsQ[s,"$"]:>s,Infinity];
+check[amounts[empty]==={"$0.000000","$0.000000","$3.584000","$3.584000"} &&
+  amounts[halted]==={"$0.000000","$0.144000","$3.440000","$3.584000"},
+  "no generation reservation at preflight and full hold after dispatch"];
 check[Length[Cases[show[fake,"Repair rates"],_Graphics,Infinity]]===6 &&
   !FreeQ[show[interrupted,"Overview"],"$0.144000"] && !FreeQ[show[empty,"Repair rates"],"No trials"] &&
   !FreeQ[show[fake,"Manifest"],manifestSHA],"per-turn bars, unresolved hold, zero denominators and digest"];
-Print["Model pilot passed both notebook inputs, manifest and rehearsal checks, four tabs, four pairs, invalid data, incomplete runs and unresolved holds."];
+Print["Model pilot passed both notebook inputs, manifest and rehearsal checks, four tabs, four pairs, draft timing, private field rejection, incomplete runs and unresolved holds."];
 End[];
 Exit[0];

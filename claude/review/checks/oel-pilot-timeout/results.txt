@@ -1,0 +1,7 @@
+nested param | halted | generation HTTP 400 type=invalid_request_error code=unknown_parameter | held 144000 | requests 2 | next call blocked | key saved False | text saved False
+text in code | halted | generation HTTP 400 type=x | held 144000 | requests 2 | next call blocked | key saved False | text saved False
+key as code  | halted | generation HTTP 401 | held 144000 | requests 2 | next call blocked | key saved False | text saved False
+quota        | halted | generation HTTP 429 type=insufficient_quota code=insufficient_quota | held 144000 | requests 2 | next call blocked | key saved False | text saved False
+redirect     | halted | generation HTTP 302 | held 144000 | requests 2 | next call blocked | key saved False | text saved False
+stalled body | halted | generation HTTP 500 | held 144000 | requests 2 | next call blocked | key saved False | text saved False
+html         | halted | generation HTTP 502 | held 144000 | requests 2 | next call blocked | key saved False | text saved False

@@ -17,12 +17,31 @@ HOST = "api.openai.com"
 COUNT_PATH = "/v1/responses/input_tokens"
 CREATE_PATH = "/v1/responses"
 MODEL = "gpt-6.2-sol"
-TIMEOUT = 180  # Socket timeout in seconds, including connection establishment.
+TIMEOUT = 900  # Per blocking socket operation, not an end-to-end deadline.
 MAX_RESPONSE_BYTES = 4 << 20
+MAX_ERROR_BYTES = 8192
 
 
 class TransportError(RuntimeError):
     """Never include the server body, connection exception, headers or key."""
+
+
+class TransportTimeout(TransportError):
+    """A timeout before any HTTP refusal was available."""
+
+
+class HTTPRefusal(TransportError):
+    """Only a status and short ASCII identifiers may reach the private meter."""
+
+    def __init__(self, status, error=None):
+        super().__init__("pilot HTTP request refused")
+        self.status = status
+        self.identifiers = {}
+        if isinstance(error, dict):
+            for field in ("type", "code", "param"):
+                value = error.get(field)
+                if type(value) is str and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", value):
+                    self.identifiers[field] = value
 
 
 def _validate(path, data):
@@ -64,6 +83,20 @@ def _checked_json(data, key):
     return text.encode("utf-8")
 
 
+def _read_json(reply, limit, key):
+    size = getattr(reply, "length", None)
+    if type(size) is int and size > limit:
+        raise TransportError("oversized response")
+    raw = reply.read(limit + 1)
+    if len(raw) > limit or (type(size) is int and len(raw) != size):
+        raise TransportError("invalid response size")
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique)
+    if type(obj) is not dict:
+        raise TransportError("invalid response")
+    _checked_json(obj, key)
+    return obj
+
+
 def _ci():
     return "CI" in os.environ or "GITHUB_ACTIONS" in os.environ
 
@@ -97,6 +130,7 @@ class ResponsesClient:
         return self._post(CREATE_PATH, request)
 
     def _post(self, path, request):
+        failure = TransportError("pilot transport failed")
         try:
             _validate(path, request)
             body = _checked_json(request, self._key)
@@ -114,19 +148,21 @@ class ResponsesClient:
                              headers={"Content-Type": "application/json", "Accept": "application/json",
                                       "Authorization": "Bearer " + self._key})
                 reply = conn.getresponse()
-                if reply.status != 200:
-                    raise TransportError("unexpected HTTP status")
-                size = getattr(reply, "length", None)
-                raw = reply.read(MAX_RESPONSE_BYTES + 1)
-                if len(raw) > MAX_RESPONSE_BYTES or (type(size) is int and len(raw) != size):
-                    raise TransportError("invalid response size")
-            result = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique)
-            if type(result) is not dict:
-                raise TransportError("invalid response")
-            _checked_json(result, self._key)
-            return result
+                status = reply.status
+                if status == 200:
+                    return _read_json(reply, MAX_RESPONSE_BYTES, self._key)
+                if type(status) is int and 100 <= status <= 599:
+                    # Preserve the status even if reading or validating the
+                    # optional error body fails. Never follow a redirect.
+                    failure = HTTPRefusal(status)
+                    if status >= 400:
+                        data = _read_json(reply, MAX_ERROR_BYTES, self._key)
+                        failure = HTTPRefusal(status, data.get("error"))
+        except TimeoutError:
+            if not isinstance(failure, HTTPRefusal):
+                failure = TransportTimeout("pilot socket timeout")
         except Exception:
             # A socket, TLS or decoding exception can contain credential data.
             # Exit the handler before raising to discard the exception context.
             pass
-        raise TransportError("pilot transport failed")
+        raise failure

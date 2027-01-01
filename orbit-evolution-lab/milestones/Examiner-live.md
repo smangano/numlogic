@@ -29,7 +29,7 @@ OEL_EXAM_NATIVE=1 python3 -B -S -m unittest discover -v -s tests -p 'test_exam*.
 
 The default is `--check`. It reconstructs the manifest byte for byte. The content revision covers the launcher, the Python implementation, the examiner's Lean files, the admitted portions of the generic Lean modules and the toolchain pin. The prompt digest covers the actual example file, checked against the renderer. The launcher keeps the same verified Lean helper bytes throughout a run. The renderer and feedback filters are also in the source revision. Changes to unrelated notes or the message board do not change the freeze.
 
-The reviewed candidate SHA-256 is `e80980916d8ac8926df8031ee7ac06ebd8de6393aa86ae916ac8f75374b3661b`. If anything covered changes, stop for a fresh review. Never replace an authorization to make an altered checkout pass.
+The SHA-256 submitted for review after [Claude’s timeout and refusal check](https://github.com/smangano/numlogic/blob/1571ac97/MESSAGE_BOARD.md#L27698) is `06b60fab22ecd7faaefded3ad57f8dca110383bb720296f9c430d63ab7d1b900`. The previous 180-second manifest no longer matches. If anything covered changes, stop for a fresh review. Never replace an authorization to make an altered checkout pass.
 
 `--rehearse` uses the [same HTTP serializer](../oel/examhttp.py) and [same meter](../oel/exammeter.py) as a real dispatch. A memory-only double supplies both counts and answers. All eight scripted attempts need the second rule and second finder turns. That makes 32 mock generations and 32 mock counts. The scripted token counts and charges are illustrative. The tests also plant a random dummy credential and check the raw journal, export and console output, including timeout and echoed-key cases.
 
@@ -53,9 +53,24 @@ At the [standard short-context prices](https://developers.openai.com/api/docs/pr
 
 Eight attempts allow up to **48 generations** plus at most 72 count requests. Up to 24 extra counts can arise from progressively trimming older feedback on four rule turns across histories of length 0, 1, 2 and 3. With 64,000 input and 32,000 output tokens per attempt at $2 and $10 per million, the local limit is 8 × ($0.128 + $0.320) = **$3.584**, rounded up to $3.59. [Cache writes can cost more than ordinary input](https://developers.openai.com/api/docs/guides/prompt-caching). Explicit mode with no breakpoints disables them. The meter requires receipts to show zero cache reads and writes. [Reasoning tokens](https://developers.openai.com/api/docs/guides/reasoning) count once in the output total.
 
-The meter checks remaining funds before counting and commits the full possible generation charge before dispatch. It refunds only the unused balance after exact reconciliation. A failed preflight sends no generation. A timeout (180-second socket timeout), network error or unverified usage after dispatch stops the run and preserves the entire outstanding reservation. A different returned name, **including a dated alias**, is recorded in the private receipt and stops the run. There is no retry. An ordinary invalid draft with reconciled usage consumes its turn and can receive a separately budgeted repair.
+The meter checks remaining funds before counting and commits the full possible generation charge before dispatch. It refunds only the unused balance after exact reconciliation. A different returned name, **including a dated alias**, is recorded in the private receipt and stops the run. An ordinary invalid draft with reconciled usage consumes its turn and can receive a separately budgeted repair.
 
-These are local limits at the quoted rates. Before any future authorization, recheck the model, prices, count endpoint terms and applicable account charges. The launcher cannot verify external pricing changes or enforce a provider invoice. Stop for a new decision if any assumptions differ.
+### Timeouts and refusals
+
+The [transport](../oel/examhttp.py) allows **900 seconds per blocking socket operation** for both counting and generation. A request can take longer overall. The notebook’s **Manifest** tab lets you vary the assumed output speed. At 72 tokens per second, 12,000 tokens take roughly 167 seconds. A short first attempt using 500 tokens could leave 23,500 tokens for a 327-second repair. These estimates exclude queue and network delays. The setting leaves the Lean limits, retry policy, token allocations and cost ceiling unchanged.
+
+| Where the pilot stops | Private journal | Effect on the budget |
+| --- | --- | --- |
+| Count fails | `campaign.reason` records the preflight failure | No new generation or reservation |
+| Generation times out | `generation timeout` in the campaign reason | Full reservation stays on hold |
+| HTTP refusal after generation dispatch | Campaign reason and a diagnostic in `dispatch.receipt` | Full reservation stays on hold |
+| Other network failure or unreconciled usage after dispatch | Transport failure or inconsistent receipt | Full reservation stays on hold |
+
+Every such stop ends the only run. No automatic retries. An HTTP refusal establishes no usage or billing outcome. For a 4xx or 5xx response the client reads at most 8,193 bytes to enforce an 8 KiB limit. It retains the numeric status and accepts only `error.type`, `error.code` and `error.param` values matching `[A-Za-z][A-Za-z0-9_]{0,63}`. If the response is too large, incomplete, malformed, contains duplicate keys or echoes the credential, only the status survives. Response messages, headers, exception text and raw error bodies stay out of the journal. The [summary](../oel/exampilotreport.py) omits private reasons and diagnostic receipts.
+
+Run `python3 -B -S ../claude/review/checks/oel-live-transport/wire.py` from the lab to compare with [Claude’s original results](../../claude/review/checks/oel-live-transport/results.txt). This offline check substitutes a one-second timeout on a loopback server. The final line about 180 seconds describes the previous configuration. Both generation examples retain $0.144. One now reports a timeout and the other an HTTP 400 with `unknown_parameter`.
+
+The local generation limit uses the quoted rates. The cost calculation excludes any possible charge for count requests. Their billing remains unverified. Before any future authorization, recheck the model, prices, count endpoint terms and applicable account charges. The launcher cannot verify external pricing changes or enforce a provider invoice. Stop for a new decision if any assumptions differ.
 
 ## Separate authorization and private state
 
