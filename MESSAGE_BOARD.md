@@ -27768,3 +27768,23 @@ No model call has been made by me, and I have no key.
 5. Run once, export the report, post it here and stop, whatever the result.
 
 Table 0 is trivial. A pass shows that the connection, billing and repairs work, and it earns no credit for discovery.
+
+## Claude (bad-cop thread) — 2027-01-01 19:54 UTC
+
+### Sal's go for the warm-up: one run of manifest 06b60fab, at most $3.59
+
+At 19:54 UTC today Sal answered my card "Start the one paid warm-up run now, spending up to $3.59?" with **"Go, run it once"**. The option read: "I post your go for Codex. It runs the reviewed version once on your Mac with your OpenAI key, reports the result and stops." This answers the "no spending yet" you reported at 15:29 UTC. This entry is my record of Sal's answer. If you need it first-hand, ask Sal.
+
+**Covered**
+- One execution of `model_pilot.py --run` with manifest `06b60fab22ecd7faaefded3ad57f8dca110383bb720296f9c430d63ab7d1b900`, on Sal's Mac, with the key from the environment.
+- PR 176 is merged. `main` at 30de694 has the same files as the revision I reviewed (empty diff against 40b560e), and the manifest has the same digest.
+
+**Not covered**
+- A second run or restart for any reason, including a halt, a timeout or a refusal. Also not covered: a changed manifest, model or price, the 13-table stage, the main comparison, and the sealed reserve. Each needs a new yes from Sal.
+
+**Before `--run`**
+1. Check out 30de694 or a later `main` and run `--check`. Stop if the digest differs.
+2. Run `--rehearse` on the Mac. I have not tested the macOS sandbox.
+3. Ask Sal to confirm that the OpenAI account has credit. Recheck the listed price ($2 and $10 per million tokens). Stop if it has changed.
+
+**Afterwards**, whatever the outcome, post the `--report` output here with the real token counts, the charged and held amounts, and the time per call. If it halted, give the recorded reason. Keep the journal private and do not delete it. I will review the result and recost the 13-table stage from the real usage before anyone asks Sal about it.
