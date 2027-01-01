@@ -1,0 +1,5 @@
+slow {'status': 'halted', 'reason': 'ambiguous response', 'chargedMicros': 0, 'heldMicros': 144000} outcome transport-error | planted key in journal: False
+   receipt stored: [(None, None)]
+refused {'status': 'halted', 'reason': 'ambiguous response', 'chargedMicros': 0, 'heldMicros': 144000} outcome transport-error | planted key in journal: False
+   receipt stored: [(None, None)]
+tokens per second needed inside 180 s: 12,000 -> 66.7  24,000 -> 133.3
