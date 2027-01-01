@@ -22,14 +22,14 @@ Apply the [pilot decision rule](Examiner-plan.md#schedule-and-decisions) and sto
 From `orbit-evolution-lab`, the first command is local and the others use the existing [isolated Lean setup](Examiner.md). Neither token counting nor generation reaches a provider.
 
 ```sh
-python3 -I -B -S pilot.py --check
-python3 -I -B -S pilot.py --rehearse
+python3 -I -B -S model_pilot.py --check
+python3 -I -B -S model_pilot.py --rehearse
 OEL_EXAM_NATIVE=1 python3 -B -S -m unittest discover -v -s tests -p 'test_exam*.py'
 ```
 
 The default is `--check`. It reconstructs the manifest byte for byte. The content revision covers the launcher, the Python implementation, the examiner's Lean files, the admitted portions of the generic Lean modules and the toolchain pin. The prompt digest covers the actual example file, checked against the renderer. The launcher keeps the same verified Lean helper bytes throughout a run. The renderer and feedback filters are also in the source revision. Changes to unrelated notes or the message board do not change the freeze.
 
-The reviewed candidate SHA-256 is `b86522d0071818455dc842562fd786bdca8f330ff2cc28a358c641ba8f3e80a2`. If anything covered changes, stop for a fresh review. Never replace an authorization to make an altered checkout pass.
+The reviewed candidate SHA-256 is `e80980916d8ac8926df8031ee7ac06ebd8de6393aa86ae916ac8f75374b3661b`. If anything covered changes, stop for a fresh review. Never replace an authorization to make an altered checkout pass.
 
 `--rehearse` uses the [same HTTP serializer](../oel/examhttp.py) and [same meter](../oel/exammeter.py) as a real dispatch. A memory-only double supplies both counts and answers. All eight scripted attempts need the second rule and second finder turns. That makes 32 mock generations and 32 mock counts. The scripted token counts and charges are illustrative. The tests also plant a random dummy credential and check the raw journal, export and console output, including timeout and echoed-key cases.
 
@@ -69,7 +69,7 @@ After a future run, the following read-only export requires no key. A partial or
 
 ```sh
 mkdir -p runs
-python3 -I -B -S pilot.py --report > runs/pilot-report.json
+python3 -I -B -S model_pilot.py --report > runs/pilot-report.json
 ```
 
 Open [ModelPilot.nb](../wolfram/ModelPilot.nb), evaluate the notebook and select **Local report**. The viewer uses only the [allowlisted summary](../oel/exampilotreport.py). It labels local data unaudited, reports unresolved holds separately and never reads receipts, drafts, the journal or the credential. The default **Rehearsal** view stays available without a private run.

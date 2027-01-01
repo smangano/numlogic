@@ -5,7 +5,7 @@ import sys
 
 if __name__ == "__main__":
     if not (sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode):
-        sys.exit("Use python3 -I -B -S pilot.py with one explicit mode.")
+        sys.exit("Use python3 -I -B -S model_pilot.py with one explicit mode.")
     # -B prevents writes but still reads stale project bytecode. Always load
     # the source being checked, even after switching branches in this checkout.
     from tempfile import TemporaryDirectory

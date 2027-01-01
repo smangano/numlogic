@@ -56,7 +56,7 @@ if __name__ == "__main__":
         public_files(LAB)
         run("protocol/freeze.py")
         run("d2.py", "--help")
-        run("-I", "pilot.py", "--check")
+        run("-I", "model_pilot.py", "--check")
         run("-m", "unittest", "-v", "test_discovery.DiscoveryTests.test_protocol",
             "test_d25c.Houdini.test_coverage_and_first_closed_set",
             "test_d218.Credit.test_public_archive_and_types",

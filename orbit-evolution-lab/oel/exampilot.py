@@ -38,7 +38,7 @@ def _encode(obj):
 
 def _revision():
     """Content revision survives merges that only touch the board or docs."""
-    names = ["pilot.py", "../lean-toolchain",
+    names = ["model_pilot.py", "../lean-toolchain",
              *("oel/"+name+".py" for name in _MODULES),
              *("lean/"+name+".lean" for name in _LEAN)]
     parts = {name: _digest((LAB / name).read_bytes()) for name in names}
