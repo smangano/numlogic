@@ -46,7 +46,7 @@ run_elab ExamReplay.replayCheck
         # No proof of a growing control is available during elaboration or to a finder.
         # The host introduces these two theorems only for diagnostic replay.
         try:
-            log = gate._build(runner, "ExamGrowing", (gate.LEAN / "ExamGrowing.lean").read_bytes())
+            log = gate._build(runner, "ExamGrowing", gate.helper("ExamGrowing"))
             gate._audit(log, [f"ExamGrowing.unbounded{c}" for c in GROWING])
             gate._replay(runner, ["ExamGrowing"])
         except ExamError as err:

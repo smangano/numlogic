@@ -56,6 +56,7 @@ if __name__ == "__main__":
         public_files(LAB)
         run("protocol/freeze.py")
         run("d2.py", "--help")
+        run("-I", "pilot.py", "--check")
         run("-m", "unittest", "-v", "test_discovery.DiscoveryTests.test_protocol",
             "test_d25c.Houdini.test_coverage_and_first_closed_set",
             "test_d218.Credit.test_public_archive_and_types",
@@ -66,4 +67,5 @@ if __name__ == "__main__":
             "test_examiner.Boundary", "test_examsandbox.Policy",
             "test_examprices", "test_examsearch.Protocol", "test_examwarnings.Boundaries",
             "test_examattempt.Limits", "test_exammeter.Metering", "test_examprompts.Prompts",
-            "test_examdriver.Driver")
+            "test_examdriver.Driver", "test_examhttp.Transport",
+            "test_exampilotreport.PilotReport", "test_exampilot.Pilot")

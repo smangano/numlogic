@@ -2,7 +2,7 @@
 
 [Wolfram notebook](../wolfram/MeteredDriver.nb) · [Draft prompts](../examples/d2/examiner/prompts.json) · [Simulated ledger](../examples/d2/examiner/meter.json) · [Experiment design](Examiner-plan.md)
 
-**Actual spend $0.** This driver only connects to a [scripted client](../oel/examfake.py). It reads no credentials, imports no provider SDK and has no live switch. The four pairs all use the same public synthetic scanner. The reserve stays sealed. Neither the intermediate panel nor the main comparison can be selected.
+**Actual spend $0.** This rehearsal only connects to a [scripted client](../oel/examfake.py). It reads no credentials, imports no provider SDK and has no live switch. The four pairs all use the same public synthetic scanner. The reserve stays sealed. Neither the intermediate panel nor the main comparison can be selected.
 
 ## Try it
 
@@ -55,7 +55,7 @@ The [meter](../oel/exammeter.py) uses integer microdollars at the [proposal rate
 3. Stop rule turns on acceptance, exhaustion or the fourth turn. The finder has two turns with 8,000 input tokens each and 8,000 generated tokens shared. Cap its first draft at 4,000. The scripted typo consumes 120, leaving 7,880 and a second hold of 94,800 microdollars. A failed proof with a usable check can still reach the [diagnostic procedure](Examiner.md#retaining-failed-proofs). It earns zero proof credit.
 4. Fail closed on a transport error, unexpected model or tier, absent or inconsistent usage, or an unavailable sandbox. An uncertain dispatch keeps its hold. A hard crash can leave a running journal with a reservation. Never resume it automatically.
 
-Eight attempts cost at most $3.584 in this simulation, or $3.59 rounded up. The test suite exercises the full 48-call ceiling. [The proposed model](https://developers.openai.com/api/docs/models/gpt-6.2-sol) and [standard short-context rates](https://developers.openai.com/api/docs/pricing) were checked for the design on 1 January 2027. A live trial would still require a final prompt freeze, a separately authorized transport, fresh confirmation of the model identifier and prices, a frozen revision and Sal’s explicit spending approval. The fake client cannot test actual provider metering, credentials or model behavior.
+Eight attempts cost at most $3.584 in this simulation, or $3.59 rounded up. The test suite exercises the full 48-call ceiling. [The proposed model](https://developers.openai.com/api/docs/models/gpt-6.2-sol) and [standard short-context rates](https://developers.openai.com/api/docs/pricing) were checked for the design on 1 January 2027. The [single-use transport](Examiner-live.md) freezes the implementation, prompts and schedule separately. It awaits independent review, fresh confirmation of the model and prices, and Sal’s instruction to run. The fake client cannot test actual provider metering, credentials or model behavior.
 
 ## Replay
 

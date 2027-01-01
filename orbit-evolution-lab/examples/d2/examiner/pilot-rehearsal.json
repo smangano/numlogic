@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "manifestSHA256": "b86522d0071818455dc842562fd786bdca8f330ff2cc28a358c641ba8f3e80a2",
+  "mode": "fake",
+  "status": "completed",
+  "limitMicros": 3584000,
+  "availableMicros": 3308408,
+  "totals": {
+    "calls": 32,
+    "unknownCalls": 0,
+    "cachedTokens": 0,
+    "inputTokens": 44196,
+    "outputTokens": 18720,
+    "reasoningTokens": 14240,
+    "chargedMicros": 275592,
+    "heldMicros": 0
+  },
+  "rule": {
+    "turns": [
+      {
+        "turn": 1,
+        "calls": 8,
+        "successes": 0
+      },
+      {
+        "turn": 2,
+        "calls": 8,
+        "successes": 8
+      },
+      {
+        "turn": 3,
+        "calls": 0,
+        "successes": 0
+      },
+      {
+        "turn": 4,
+        "calls": 0,
+        "successes": 0
+      }
+    ],
+    "repairAttempts": 8,
+    "repairSuccesses": 8
+  },
+  "finder": {
+    "turns": [
+      {
+        "turn": 1,
+        "calls": 8,
+        "successes": 0
+      },
+      {
+        "turn": 2,
+        "calls": 8,
+        "successes": 8
+      }
+    ],
+    "repairAttempts": 8,
+    "repairSuccesses": 8
+  },
+  "proofs": 8,
+  "attempts": [
+    {
+      "pair": 1,
+      "arm": "feedback",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 5214,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 33828,
+      "heldMicros": 0
+    },
+    {
+      "pair": 1,
+      "arm": "retry",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 5214,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 33828,
+      "heldMicros": 0
+    },
+    {
+      "pair": 2,
+      "arm": "retry",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 5214,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 33828,
+      "heldMicros": 0
+    },
+    {
+      "pair": 2,
+      "arm": "feedback",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 5628,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 34656,
+      "heldMicros": 0
+    },
+    {
+      "pair": 3,
+      "arm": "feedback",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 6042,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 35484,
+      "heldMicros": 0
+    },
+    {
+      "pair": 3,
+      "arm": "retry",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 5214,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 33828,
+      "heldMicros": 0
+    },
+    {
+      "pair": 4,
+      "arm": "retry",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 5214,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 33828,
+      "heldMicros": 0
+    },
+    {
+      "pair": 4,
+      "arm": "feedback",
+      "status": "proved",
+      "credit": true,
+      "ruleTurn": 2,
+      "finderTurn": 2,
+      "calls": 4,
+      "unknownCalls": 0,
+      "cachedTokens": 0,
+      "inputTokens": 6456,
+      "outputTokens": 2340,
+      "reasoningTokens": 1780,
+      "chargedMicros": 36312,
+      "heldMicros": 0
+    }
+  ]
+}

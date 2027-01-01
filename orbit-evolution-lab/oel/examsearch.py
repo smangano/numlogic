@@ -47,7 +47,7 @@ def engine():
     with TemporaryDirectory(prefix="exam-search-") as temp:
         runner = Runner(temp, timeout=SECONDS, memory_mb=2048)
         try:
-            examiner._build(runner, "ExamLP", (examiner.LEAN / "ExamLP.lean").read_bytes())
+            examiner._build(runner, "ExamLP", examiner.helper("ExamLP"))
         except ExamError as err:
             raise ExamError("unavailable", f"search helper failed: {err}") from err
         yield runner

@@ -1,0 +1,75 @@
+# A single synthetic model pilot
+
+[Wolfram viewer](../wolfram/ModelPilot.nb) · [Frozen manifest](../examples/d2/examiner/pilot.json) · [Prompt examples](../examples/d2/examiner/prompts.json) · [Scripted result](../examples/d2/examiner/pilot-rehearsal.json) · [Trial design](Examiner-plan.md) · [Offline driver](Examiner-driver.md)
+
+**Awaiting independent review and a separate instruction from Sal to run.** Only the offline rehearsal has run. No credential, approval file or live journal ships with this code. The reserve remains sealed. Neither merging this change nor evaluating the notebook can launch the pilot.
+
+## What a run could tell us
+
+The only target is the public synthetic scanner whose output is always zero. Four pairs compare feedback and independent retries. The starting arm alternates. The check, the proof of its soundness and a program that finds evidence must all work together. Success here earns **zero discovery credit**. We want to know whether the interface works before risking more time or money.
+
+Record these observations even on a partial run.
+
+1. Did the count, dispatch, usage receipt and local reservations agree? Reconcile estimated charges with the provider’s own billing records separately. Report missing receipts and held amounts explicitly.
+2. For each rule turn, how many drafts were submitted and how many did Lean accept? For each finder turn, how many programs first became usable? A usable finder may return `none`. Only an accepted proof and verified application earn proof credit.
+3. Of the attempts that actually reached a second turn in a stage, how many first succeeded on a later turn? Count each such attempt once. This describes repairs among failures that received another chance. Four pairs cannot establish a causal advantage for either arm.
+4. Compare input, output, reasoning and total estimated cost by pair and arm. Reasoning is included in output. Recalculate the prospective 13-table cost using actual usage and the worst-case caps before requesting any further work.
+
+Apply the [pilot decision rule](Examiner-plan.md#schedule-and-decisions) and stop. Require at least one complete kernel proof, clean controls, isolation and reconciled accounting. There is no switch for another model, table, stage or restart.
+
+## Review without a key
+
+From `orbit-evolution-lab`, the first command is local and the others use the existing [isolated Lean setup](Examiner.md). Neither token counting nor generation reaches a provider.
+
+```sh
+python3 -I -B -S pilot.py --check
+python3 -I -B -S pilot.py --rehearse
+OEL_EXAM_NATIVE=1 python3 -B -S -m unittest discover -v -s tests -p 'test_exam*.py'
+```
+
+The default is `--check`. It reconstructs the manifest byte for byte. The content revision covers the launcher, the Python implementation, the examiner's Lean files, the admitted portions of the generic Lean modules and the toolchain pin. The prompt digest covers the actual example file, checked against the renderer. The launcher keeps the same verified Lean helper bytes throughout a run. The renderer and feedback filters are also in the source revision. Changes to unrelated notes or the message board do not change the freeze.
+
+The reviewed candidate SHA-256 is `b86522d0071818455dc842562fd786bdca8f330ff2cc28a358c641ba8f3e80a2`. If anything covered changes, stop for a fresh review. Never replace an authorization to make an altered checkout pass.
+
+`--rehearse` uses the [same HTTP serializer](../oel/examhttp.py) and [same meter](../oel/exammeter.py) as a real dispatch. A memory-only double supplies both counts and answers. All eight scripted attempts need the second rule and second finder turns. That makes 32 mock generations and 32 mock counts. The scripted token counts and charges are illustrative. The tests also plant a random dummy credential and check the raw journal, export and console output, including timeout and echoed-key cases.
+
+## What can leave the machine
+
+The [launcher](../oel/exampilot.py) uses one verified HTTPS connection per POST to `api.openai.com`. It follows no redirects and performs no automatic retries. There are two request types.
+
+- [Count](https://developers.openai.com/api/docs/guides/token-counting) sends the model, instructions, input and an empty tools list to `/v1/responses/input_tokens`. Older feedback may be dropped and the shorter input recounted. An oversized required prompt loses its turn.
+- [Generation](https://developers.openai.com/api/reference/resources/responses/methods/create) sends those same fields to `/v1/responses` with the current output cap, medium reasoning, default service tier, no truncation, no streaming, `store=false` and explicit caching with no breakpoints. Output is text. No provider-side schema or external tool is supplied.
+
+The [prompt renderer](../oel/examprompts.py) supplies the common interface, budget, the proposer's own permitted draft excerpts and filtered diagnostics. A feedback proposal can see prior feedback rules and outcome labels. A retry cannot. No host-supplied machine identifiers, table rows, repository locations, personal names, credentials or raw application logs enter the prompt. Finder source never passes into rule history. The credential is used only for the authorization header. Malformed replies and exceptions are never printed verbatim. Treat every private database as sensitive.
+
+## Accounting and stops
+
+At the [standard short-context prices](https://developers.openai.com/api/docs/pricing) checked on 1 January 2027 for [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), each attempt has these maximum allowances.
+
+| Stage | Turns | Input per turn | First output | Output shared by all turns |
+| --- | ---: | ---: | ---: | ---: |
+| Rule | 4 | 12,000 | 12,000 | 24,000 |
+| Finder | 2 | 8,000 | 4,000 | 8,000 |
+
+Eight attempts allow up to **48 generations** plus at most 72 count requests. Up to 24 extra counts can arise from progressively trimming older feedback on four rule turns across histories of length 0, 1, 2 and 3. With 64,000 input and 32,000 output tokens per attempt at $2 and $10 per million, the local limit is 8 × ($0.128 + $0.320) = **$3.584**, rounded up to $3.59. [Cache writes can cost more than ordinary input](https://developers.openai.com/api/docs/guides/prompt-caching). Explicit mode with no breakpoints disables them. The meter requires receipts to show zero cache reads and writes. [Reasoning tokens](https://developers.openai.com/api/docs/guides/reasoning) count once in the output total.
+
+The meter checks remaining funds before counting and commits the full possible generation charge before dispatch. It refunds only the unused balance after exact reconciliation. A failed preflight sends no generation. A timeout (180-second socket timeout), network error or unverified usage after dispatch stops the run and preserves the entire outstanding reservation. A different returned name, **including a dated alias**, is recorded in the private receipt and stops the run. There is no retry. An ordinary invalid draft with reconciled usage consumes its turn and can receive a separately budgeted repair.
+
+These are local limits at the quoted rates. Before any future authorization, recheck the model, prices, count endpoint terms and applicable account charges. The launcher cannot verify external pricing changes or enforce a provider invoice. Stop for a new decision if any assumptions differ.
+
+## Separate authorization and private state
+
+The only paid entry point is the explicit `--run` mode of the isolated launcher. It is disabled in CI. The standard `d2.py` commands remain offline. Do not run the paid mode during review.
+
+After Claude reviews the specific freeze and Sal authorizes execution, the launcher would require a private copy of the exact reviewed bytes in `approved.json` under `.numlogic-oel` in the OS account's home directory. It checks ownership, modes 0700 and 0600 respectively, and rejects symlinks. The launcher never writes that approval. It takes no key on the command line and removes `OPENAI_API_KEY` from its runtime environment before any Lean work.
+
+Require a successful native rehearsal on the frozen checkout immediately before any launch and keep that checkout unchanged. A missing local prerequisite could otherwise use up the only run with zero generations. The journal `synthetic-pilot-v1.sqlite` is created exclusively in that same directory before preparing Lean. Even a failed, empty, interrupted or halted journal blocks another launch. Changing directories, worktrees or the `HOME` environment variable does not change that path. Keep the journal in place. This safeguard is local to one OS account and cannot prevent manual deletion, a different user or a different host from bypassing it.
+
+After a future run, the following read-only export requires no key. A partial or halted report returns a nonzero status. Keep any such report and reconcile the private ledger before drawing conclusions. A crash during a database write may prevent read-only export. If that happens, preserve the file and any SQLite sidecars for inspection on a private copy. Never retry an interrupted run.
+
+```sh
+mkdir -p runs
+python3 -I -B -S pilot.py --report > runs/pilot-report.json
+```
+
+Open [ModelPilot.nb](../wolfram/ModelPilot.nb), evaluate the notebook and select **Local report**. The viewer uses only the [allowlisted summary](../oel/exampilotreport.py). It labels local data unaudited, reports unresolved holds separately and never reads receipts, drafts, the journal or the credential. The default **Rehearsal** view stays available without a private run.
