@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from oel import examattempt as trial, examdriver as driver, examiner as gate
-from oel import examfake, exammeter, examprompts
+from oel import examfake, exammeter, examprompts, examsearch
 
 
 class Driver(unittest.TestCase):
@@ -32,16 +32,16 @@ class Driver(unittest.TestCase):
                 available -= c["chargedMicros"] + c["heldMicros"]
                 self.assertEqual(c["availableMicros"], available)
             self.assertEqual(available, r["limitMicros"]-r["chargedMicros"]-r["heldMicros"])
-        self.assertEqual((r["scenario"], r["limitMicros"], len(r["calls"])), ("pilot", 3136000, 24))
+        self.assertEqual((r["scenario"], r["limitMicros"], len(r["calls"])), ("pilot", 3584000, 32))
         for start, arm in enumerate(("feedback", "retry", "retry", "feedback") * 2):
             pair = start//2 + 1
-            calls = r["calls"][3*start:3*start+3]
-            self.assertEqual([(c["pair"], c["arm"]) for c in calls], [(pair, arm)] * 3)
-            self.assertEqual([c["maxOutput"] for c in calls], [24000, 23500, 4000])
-            self.assertEqual([c["reservedMicros"] for c in calls], [264000, 259000, 56000])
-            self.assertEqual([c["outcome"] for c in calls], ["rejected", "accepted", "proved"])
+            calls = r["calls"][4*start:4*start+4]
+            self.assertEqual([(c["pair"], c["arm"]) for c in calls], [(pair, arm)] * 4)
+            self.assertEqual([c["maxOutput"] for c in calls], [12000, 23500, 4000, 7880])
+            self.assertEqual([c["reservedMicros"] for c in calls], [144000, 259000, 56000, 94800])
+            self.assertEqual([c["outcome"] for c in calls], ["rejected", "accepted", "rejected", "proved"])
             self.assertEqual([c["history"] for c in calls],
-                             [pair-1, pair-1, 0] if arm == "feedback" else [0, 0, 0])
+                             [pair-1, pair-1, 0, 0] if arm == "feedback" else [0, 0, 0, 0])
 
     def test_strict_rule_object(self):
         raw = (gate.HERE/"erase.json").read_text()
@@ -55,8 +55,7 @@ class Driver(unittest.TestCase):
     def test_no_dispatch_or_credit_on_failure(self):
         with patch("socket.socket") as sock, patch.object(gate, "admit") as admit:
             for scenario, status, held, count in (("cap", "halted", 0, 0),
-                                                  ("missing-usage", "halted", 264000, 1),
-                                                  ("cutoff", "completed", 0, 1)):
+                                                  ("missing-usage", "halted", 144000, 1)):
                 path = self.path.with_name(scenario)
                 r = driver.simulate(path, scenario)
                 self.assertEqual((r["status"], r["heldMicros"], len(r["calls"])), (status, held, count))
@@ -74,9 +73,65 @@ class Driver(unittest.TestCase):
                 patch.object(examfake, "FakeClient", return_value=client):
             r = driver.simulate(self.path, "bad-json", bank=object())
         self.assertEqual([c["outcome"] for c in r["calls"]], ["malformed"]*4)
-        self.assertEqual([c["maxOutput"] for c in r["calls"]], [24000, 23920, 23840, 23760])
+        self.assertEqual([c["maxOutput"] for c in r["calls"]], [12000, 23920, 23840, 23760])
         self.assertIn("Previous draft", client.requests[-1]["input"])
         self.assertEqual(trial.history(self.path)[0]["outcome"]["status"], "unproved")
+
+    def test_finder_repair_gets_only_synthetic_error_before_freeze(self):
+        # The target would reject even the revised program. That outcome
+        # cannot trigger a further repair or supply a target hint.
+        client = examfake.FakeClient("normal")
+        err = gate.ExamError("rejected", "submission.finder:101:27: error: Unknown identifier missingData")
+        with patch.dict(examfake._SCRIPTS, {"normal": ("valid", "invalid-finder", "finder")}), \
+                patch.object(examfake, "FakeClient", return_value=client), \
+                patch.object(gate, "admit") as admit, \
+                patch.object(examsearch, "smoke", side_effect=[err, None]) as smoke, \
+                patch.object(examsearch, "run") as evaluate:
+            admit.return_value.__enter__.return_value = (None, "a"*64)
+
+            def target(session, program, codes):
+                self.assertEqual(smoke.call_count, 2)
+                self.assertEqual(len(client.requests), 3)
+                self.assertEqual(exammeter.inspect(self.path)["calls"][-1]["outcome"], "frozen")
+                self.assertEqual(program, smoke.call_args.args[0])
+                return [dict(status="miss", reason="target-only diagnostic")]
+
+            evaluate.side_effect = target
+            r = driver.simulate(self.path, "normal", bank=object())
+        evaluate.assert_called_once()
+        self.assertEqual([c["outcome"] for c in r["calls"]], ["accepted", "rejected", "miss"])
+        repair = client.requests[-1]["input"]
+        self.assertIn("submission.finder:101:27: error:", repair)
+        self.assertNotIn("target-only diagnostic", repair)
+        row = trial.history(self.path)[0]["outcome"]
+        self.assertEqual([n["status"] for n in row["finderTurns"]], ["rejected", "frozen"])
+        self.assertEqual(row["calls"], 3)
+        self.assertEqual(row["estimatedMicros"], r["chargedMicros"])
+        self.assertFalse(row["credit"])
+
+    def test_target_miss_does_not_unlock_a_finder_repair(self):
+        with patch.object(gate, "admit") as admit, patch.object(examsearch, "smoke"), \
+                patch.object(examsearch, "run", return_value=[dict(status="miss")]):
+            admit.return_value.__enter__.return_value = (None, "a"*64)
+            r = driver.simulate(self.path, "normal", bank=object())
+        self.assertEqual(r["status"], "completed")
+        self.assertEqual([c["outcome"] for c in r["calls"]], ["accepted", "miss"])
+
+    def test_failed_smoke_never_opens_target_or_retries_infrastructure_error(self):
+        for state, expected, count in (("rejected", "completed", 3), ("unavailable", "halted", 2)):
+            path = self.path.with_name(state)
+            with patch.dict(examfake._SCRIPTS, {"normal": ("valid", "invalid-finder", "invalid-finder")}), \
+                    patch.object(gate, "admit") as admit, \
+                    patch.object(examsearch, "smoke", side_effect=gate.ExamError(state, "broken")), \
+                    patch.object(trial, "_finish") as evaluate:
+                admit.return_value.__enter__.return_value = (None, "a"*64)
+                r = driver.simulate(path, "normal", bank=object())
+            evaluate.assert_not_called()
+            self.assertEqual((r["status"], len(r["calls"])), (expected, count))
+            if state == "rejected":
+                saved = trial.history(path)[0]
+                self.assertIsNone(saved["program"])
+                self.assertFalse(saved["outcome"]["credit"])
 
     def test_feedback_never_inherits_the_other_arm(self):
         client = examfake.FakeClient("pilot")

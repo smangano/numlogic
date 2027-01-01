@@ -35,11 +35,11 @@ def validate(spec, search):
         raise ValueError("expected one to four compilation turns")
     source_fields = {"inputTokens", "outputTokens"}
     left = b["ruleOutput"]
-    for turn in turns:
+    for i, turn in enumerate(turns):
         if type(turn) is not dict or set(turn) != source_fields | {"rule"}:
             raise ValueError("expected rule, inputTokens, outputTokens")
         _usage(turn, "inputTokens", b["ruleInput"])
-        left -= _usage(turn, "outputTokens", left)
+        left -= _usage(turn, "outputTokens", left if i else b["ruleFirstOutput"])
         if len(_encode(turn["rule"])) > 65536:
             raise ValueError("rule exceeds 64 KiB")
     if search:
@@ -47,13 +47,15 @@ def validate(spec, search):
         if type(finder) is not dict or set(finder) != source_fields:
             raise ValueError("expected finder inputTokens and outputTokens")
         _usage(finder, "inputTokens", b["searchInput"])
-        _usage(finder, "outputTokens", b["searchOutput"])
+        _usage(finder, "outputTokens", b["searchFirstOutput"])
 
 
 def _ledger(spec):
     rows = spec["turns"]
     used = sum(r["outputTokens"] for r in rows)
-    calls = [*rows, spec["finder"]] if "finder" in spec else rows
+    # A manual --attempt attaches one final program. Metered journals
+    # also charge every unsuccessful finder draft before that freeze.
+    calls = [*rows, spec["finder"]] if "finder" in spec else rows + spec.get("finderTurns", [])
     total = sum(r["inputTokens"] * cal.BUDGET["inputRate"] +
                 r["outputTokens"] * cal.BUDGET["outputRate"] for r in calls)
     return dict(pair=spec["pair"], arm=spec["arm"], turns=[], credit=False, cases=[],

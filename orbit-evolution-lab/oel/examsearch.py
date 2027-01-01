@@ -7,6 +7,7 @@ one list of integer rows. No compiled object ever reaches the proof bank.
 from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from . import d222tasks, examiner
@@ -19,6 +20,7 @@ CLAUDE_RULE = d222tasks.ROOT / "claude/review/checks/oel-examiner/rule.json"
 CLAUDE_DIGEST = "8b897fd6770bd4793b42103be7a702cc8acf07e34d86b350eb7c9f1d0164f5c0"
 MAX_SOURCE = 32768
 SECONDS = 30
+_IMPORTS = b"import ExamLP\nimport Lean.Data.Json\n"
 
 
 def read_program(path):
@@ -66,7 +68,7 @@ def _find(runner, source, code):
   IO.FS.writeFile "export.terms" (Lean.toJson (f {table})).compress
 """
     path = runner.cwd / "Search.lean"
-    path.write_bytes(b"import ExamLP\nimport Lean.Data.Json\n" + source + b"\n" + wrapper.encode())
+    path.write_bytes(_IMPORTS + source + b"\n" + wrapper.encode())
     output = runner.cwd / "export.terms"
     try:
         # The only useful output is a list of integers. A harmless warning
@@ -80,6 +82,40 @@ def _find(runner, source, code):
     # Apply the same integer bounds to both proof targets and synthetic
     # diagnostic controls. Only the former pass the proof path's allowlist.
     return dict(code=code, data=examiner.validate_data(data))
+
+
+def _diagnosis(source, error):
+    """Only report error headers in the submitted source, never the wrapper or stdout."""
+    start = _IMPORTS.count(b"\n")
+    last = start + source.count(b"\n") + 1
+    headers = []
+    for line in str(error).splitlines():
+        match = re.fullmatch(r"Search\.lean:(\d{1,8}):(\d{1,8}): error(?:\([\w.]+\))?: (.*)", line)
+        if match and start < int(match[1]) <= last:
+            headers.append(f"submission.finder:{int(match[1])-start}:{match[2]}: error: {match[3]}")
+    if headers:
+        return "\n".join(headers)[:2000]
+    if error.status == "resource":
+        return "The finder exceeded a resource limit."
+    return ("The synthetic check failed. Verify the name and type of search and "
+            "return none or a bounded list of integer rows.")
+
+
+def smoke(source):
+    """Try a candidate only on synthetic code zero. No rule, target or proof session.
+
+    Any well-formed return, including none, freezes the program. The dummy
+    output is discarded. There is no test of the proposed mathematical claim.
+    """
+    with engine() as runner:
+        try:
+            find(runner, source, 0)
+        except ExamError as err:
+            if err.status == "miss":
+                return
+            if err.status not in ("rejected", "resource"):
+                raise
+            raise ExamError(err.status, _diagnosis(source, err)) from None
 
 
 def run(session, source, codes):

@@ -5,20 +5,25 @@ from . import d222d, d222tasks, examiner as gate, examsearch
 from .examsandbox import ExamError
 
 
-BUDGET = dict(model="gpt-6.2-sol", inputRate=2, outputRate=10, calls=5, ruleTurns=4, inputTokens=56000,
-              outputTokens=28000, pilot=4, full=32, arms=2, spent=0, ruleOutput=24000,
-              searchOutput=4000, intermediate=8, ruleInput=12000, searchInput=8000)
+BUDGET = dict(model="gpt-6.2-sol", inputRate=2, outputRate=10, calls=6, ruleTurns=4, inputTokens=64000,
+              outputTokens=32000, pilot=4, full=32, arms=2, spent=0, ruleOutput=24000,
+              searchOutput=8000, intermediate=8, ruleInput=12000, searchInput=8000,
+              ruleFirstOutput=12000, searchFirstOutput=4000, searchTurns=2)
 
 
-def estimate(attempts, turns=BUDGET['ruleTurns']):
+def estimate(attempts, turns=BUDGET["ruleTurns"], finder_turns=BUDGET["searchTurns"]):
     """Microdollars at the proposed uncached rates, all arms together."""
     if type(attempts) is not int or not 1 <= attempts <= BUDGET["full"]:
         raise ValueError("expected 1 to 32 pairs")
     if type(turns) is not int or not 1 <= turns <= BUDGET["ruleTurns"]:
         raise ValueError("expected 1 to 4 rule turns")
-    inputs = BUDGET["ruleInput"] * turns + BUDGET["searchInput"]
+    if type(finder_turns) is not int or not 1 <= finder_turns <= BUDGET["searchTurns"]:
+        raise ValueError("expected 1 or 2 finder turns")
+    inputs = BUDGET["ruleInput"] * turns + BUDGET["searchInput"] * finder_turns
+    outputs = (BUDGET["ruleFirstOutput" if turns == 1 else "ruleOutput"] +
+               BUDGET["searchFirstOutput" if finder_turns == 1 else "searchOutput"])
     return attempts * BUDGET["arms"] * (inputs * BUDGET["inputRate"]
-                                        + BUDGET["outputTokens"] * BUDGET["outputRate"])
+                                        + outputs * BUDGET["outputRate"])
 
 
 def ceiling(micros):

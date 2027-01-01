@@ -17,14 +17,29 @@ def sample(name):
 class Limits(unittest.TestCase):
     def test_cost(self):
         self.assertEqual([cal.ceiling(cal.estimate(n)) for n in (4, 8, 32)],
-                         ["$3.14", "$6.28", "$25.09"])
+                         ["$3.59", "$7.17", "$28.68"])
         self.assertEqual([cal.estimate(4, turns=i) for i in range(1, 5)],
-                         [2_560_000, 2_752_000, 2_944_000, 3_136_000])
+                         [2_048_000, 3_200_000, 3_392_000, 3_584_000])
+        self.assertEqual([cal.estimate(4, turns=i, finder_turns=1) for i in range(1, 5)],
+                         [1_600_000, 2_752_000, 2_944_000, 3_136_000])
+        for turns in (0, 3, True):
+            with self.assertRaises(ValueError):
+                cal.estimate(4, finder_turns=turns)
         for turns in (0, 5, False):
             with self.assertRaises(ValueError):
                 cal.estimate(4, turns)
 
-    def test_maximum_on_both_arms(self):
+    def test_first_turn_caps_in_manual_transcripts(self):
+        for part, limit in (("rule", 12000), ("finder", 4000)):
+            spec = sample("lead")
+            row = spec["turns"][0] if part == "rule" else spec["finder"]
+            row["outputTokens"] = limit
+            trial.validate(spec, True)
+            row["outputTokens"] += 1
+            with self.assertRaises(ValueError):
+                trial.validate(spec, True)
+
+    def test_manual_maximum_on_both_arms(self):
         for arm in ("feedback", "retry"):
             spec = sample("lead")
             spec["arm"] = arm
