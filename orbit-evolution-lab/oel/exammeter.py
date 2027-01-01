@@ -1,6 +1,6 @@
 """One-shot Responses metering. No credentials, transport or automatic retry.
 
-One simulation per new SQLite file. Commit the maximum debit *before*
+One campaign per new SQLite file. Commit the maximum debit *before*
 dispatch. An ambiguous request is never retried or silently refunded.
 All monetary amounts are integer microdollars at the quoted uncached rates.
 """
@@ -44,6 +44,10 @@ def _usage(reply, counted, maximum):
     if not isinstance(usage, dict):
         raise Halt("missing usage")
     inp, out = usage.get("input_tokens"), usage.get("output_tokens")
+    cache = usage.get("input_tokens_details")
+    if not isinstance(cache, dict) or any(not _integer(cache.get(k), 0, 0)
+                                          for k in ("cached_tokens", "cache_write_tokens")):
+        raise Halt("unexpected or missing cache accounting")
     details = usage.get("output_tokens_details")
     reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
     total = usage.get("total_tokens")
@@ -92,11 +96,11 @@ def _report(db, detailed=False):
     held = sum(c["heldMicros"] for c in calls)
     return dict(scenario=scenario, status=status, reason=reason, limitMicros=limit,
                 chargedMicros=charged, heldMicros=held, availableMicros=limit-charged-held,
-                calls=calls, spent=0)
+                calls=calls, spent=None if scenario == "live-pilot" else 0)
 
 
 def inspect(path):
-    """Read an offline journal, including reservations left by an interruption."""
+    """Read a pilot or rehearsal journal, including reservations left by an interruption."""
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True)) as db:
         return _report(db, detailed=True)
 
@@ -104,7 +108,7 @@ def inspect(path):
 @contextmanager
 def journal(path, scenario, limit):
     if not _integer(limit, 1, 2**63-1):
-        raise ValueError("invalid simulation limit")
+        raise ValueError("invalid campaign limit")
     # No continuation after a crash. In particular, never repeat a request
     # just because its receipt was not durably written.
     fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -128,10 +132,11 @@ def journal(path, scenario, limit):
 
 
 class Meter:
-    """Injected Responses interface. Only the offline fake is wired into the driver."""
+    """Shared accounting for rehearsals and the one-shot launcher."""
 
     def __init__(self, db, client):
         self.db = db
+        self.live = db.execute("SELECT scenario FROM campaign").fetchone()[0] == "live-pilot"
         self.api = client.with_options(max_retries=0).responses
 
     def finish(self, status, reason):
@@ -222,7 +227,9 @@ class Meter:
             if not history:
                 return None, ""
             history = history[1:]
+        # Explicit mode without breakpoints prevents implicit paid cache writes.
         request = dict(**base, max_output_tokens=max_output, store=False, stream=False,
+                       prompt_cache_options={"mode": "explicit"},
                        truncation="disabled", reasoning={"effort": "medium"}, service_tier="default")
         row.update(history=len(history), countedInput=counted)
         ident = self._reserve(row, request)

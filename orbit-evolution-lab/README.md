@@ -2,7 +2,9 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**[Metered driver](milestones/Examiner-driver.md)** · [Wolfram notebook](wolfram/MeteredDriver.nb) · [Draft prompts](examples/d2/examiner/prompts.json). Replay four pairs of scripted Lean proofs, each with a failed rule and a finder typo. See the repairs, their separate token budgets and the point where the examiner freezes the code. Reproduce all six scenarios with `python3 -B -S d2.py examine --meter-audit`. No live transport or spending.
+**[Synthetic model pilot](milestones/Examiner-live.md)** · [Wolfram notebook](wolfram/ModelPilot.nb) · [Frozen manifest](examples/d2/examiner/pilot.json). Inspect the exact four-pair schedule and the $3.584 limit. The rehearsal sends scripted counts and generations through the HTTP serializer without opening a connection. Check the freeze locally with `python3 -I -B -S model_pilot.py --check`. Awaiting review before any paid run. The reserve stays sealed.
+
+**[Metered driver](milestones/Examiner-driver.md)** · [Wolfram notebook](wolfram/MeteredDriver.nb) · [Draft prompts](examples/d2/examiner/prompts.json). Replay four pairs of scripted Lean proofs, each with a failed rule and a finder typo. See the repairs, their separate token budgets and the point where the examiner freezes the code. Reproduce all six scenarios with `python3 -B -S d2.py examine --meter-audit`. This rehearsal remains offline.
 
 **[Offline rule examiner](milestones/Examiner.md)** · [Interactive notebook](wolfram/RuleExaminer.nb) · [Proposed model experiment and cost](milestones/Examiner-plan.md). Lean verified 23 price bounds and the fourteen-tick block proof for 14247. A single search program independently supplied data for 13 of the 23 price proofs. Try **Practice → Refuted check → 42390** to see why seed 1 can mislead us. [Offline transcripts](milestones/Examiner.md#practicing-a-repair) now support four compiler turns and keep failed tests for independent review without awarding credit. Replay with `python3 -B -S d2.py examine --audit`. No paid trial or reserve access.
 

@@ -5,6 +5,7 @@ elaborator to the fresh kernel environment. Phase 2 supplies only integers,
 either directly or from a separate search process.
 """
 from contextlib import contextmanager
+from functools import cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -146,6 +147,18 @@ def _graph(graph, *, count=2):
     return json.dumps(graph, separators=(",", ":"), ensure_ascii=False).encode()
 
 
+@cache
+def helper(name):
+    """Use the same immutable Lean bytes throughout one examiner process.
+
+    The pilot primes these entries while verifying its content revision.
+    Later finder and diagnostic builds must use those exact bytes.
+    """
+    if name not in ("ExamExport", "ExamReplay", "ExamLP", "ExamGrowing"):
+        raise ValueError("unknown examiner helper")
+    return (LEAN / (name+".lean")).read_bytes()
+
+
 def _build(runner, name, raw):
     path = runner.cwd / (name + ".lean")
     path.write_bytes(raw if isinstance(raw, bytes) else raw.encode())
@@ -188,7 +201,7 @@ def library(controls=False):
                 modules.extend(CONTROLS)
             _build(runner, "ExamBank", f"import {modules[-1]}\n")
             for name in ("ExamExport", "ExamReplay"):
-                _build(runner, name, (LEAN / (name+".lean")).read_bytes())
+                _build(runner, name, helper(name))
             _replay(runner, [*modules, "ExamBank", "ExamExport", "ExamReplay"])
         except ExamError as err:
             raise ExamError("unavailable", f"library build failed: {err}") from err
@@ -222,7 +235,9 @@ def evidence(case):
     if type(case) is not dict or set(case) != {"code", "data"}:
         raise ExamError("rejected", "expected exactly code and data")
     c, rows = case["code"], case["data"]
-    if type(c) is not int or c not in {0, 27736, *(t["code"] for t in d222tasks.check()["tasks"])}:
+    # Synthetic controls never need the public archive or its task list.
+    if type(c) is not int or (c not in (0, 27736) and
+                             c not in {t["code"] for t in d222tasks.check()["tasks"]}):
         raise ExamError("rejected", "use a public calibration table or a synthetic control")
     return c, validate_data(rows)
 

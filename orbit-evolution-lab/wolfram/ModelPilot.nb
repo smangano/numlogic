@@ -1,0 +1,14 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["Model pilot    •    What survives a repair?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. The viewer starts with a scripted rehearsal of four paired attempts. It can read a local summary if you later export one. It cannot contact a provider, approve spending or launch a run.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"ModelPilot.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`ModelPilot`ModelPilotView","[","]"}]],"Input"],
+ Cell["Follow a pair", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose Pair detail and switch between pairs 1 and 2. The arms trade places in the schedule. Both see the compiler’s messages during repairs. Only Feedback can remember earlier rule drafts. Compare the first accepted rule with the first usable finder, the program that searches for a certificate.", "Text"],
+ Cell["Separate repair from proof", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["In Repair rates, compare attempts that needed another draft with those that succeeded on a later turn. A finder may compile and return no witness. Only the examiner can give proof credit. The synthetic scanner outputs zero everywhere. Success here checks the procedure and provides no evidence of invention.", "Text"],
+ Cell["Read an exported summary", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Local report reads runs/pilot-report.json under orbit-evolution-lab. It expects a sanitized export for this manifest. Reevaluate the notebook after replacing the file. The Manifest view shows the limits and digests for review. The displayed estimates use full rates. Compare them with provider records separately before drawing billing conclusions.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   Model pilot", WindowSize -> {1020,980},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

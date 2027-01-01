@@ -4,6 +4,8 @@
 
 ## Available now
 
+Open [ModelPilot.nb](ModelPilot.nb) and choose **Evaluation → Evaluate Notebook**. Start with **Rehearsal**. Select **Pair detail → 2** to see how the retry and feedback order changes. Compare draft acceptance with actual proof credit under **Repair rates** and check the schedule, rates and digests under **Manifest**. **Local report** reads only an optional [sanitized export](../milestones/Examiner-live.md#separate-authorization-and-private-state). The [viewer](ModelPilot.wl) has no key, network client or launch control. Run `WolframKernel -noinit -noprompt -script ModelPilotTest.wls` in this folder for the kernel checks.
+
 Open [MeteredDriver.nb](MeteredDriver.nb) and choose **Evaluation → Evaluate Notebook**. Compare **Call ledger → Cut off** and **Missing usage**, then **Paired attempts → pair 2**. Click either finder turn to see the charge and the remaining allowance. In **Prompt review**, switch between the instructions and input for each proposed request. The [viewer](MeteredDriver.wl) reads the two local JSON examples described in the [driver guide](../milestones/Examiner-driver.md). It has no network or spending controls. Run `WolframKernel -noinit -noprompt -script MeteredDriverTest.wls` in this folder to check it.
 
 Open [RuleExaminer.nb](RuleExaminer.nb) and choose **Evaluation → Evaluate Notebook**. The viewer reads the [saved calibration](../examples/d2/examiner/report.json) and the linked public reader archives, including [Exact.lean](../../claude/review/checks/oel-d222b/Exact.lean). Keep the full checkout together. Keep [RuleExaminer.wl](RuleExaminer.wl) beside the notebook. It executes no proposal or model.

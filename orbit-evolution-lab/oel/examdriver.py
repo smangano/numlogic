@@ -1,4 +1,4 @@
-"""Run the proposed pilot locally. The only wired transport is FakeClient."""
+"""The shared pilot loop. The d2 CLI and simulations use only FakeClient."""
 from contextlib import ExitStack
 from hashlib import sha256
 import json
@@ -133,6 +133,8 @@ def _attempt(bank, meter, pair, arm, history):
 
         result = trial._ledger(spec)
         result.update(turns=turns, finderTurns=finder_notes, status=status)
+        if meter.live:
+            result["spent"] = None  # Provider billing must be checked separately.
         if session is not None:
             result["ruleDigest"] = session[1]
         if program is not None:
@@ -158,9 +160,10 @@ def _schedule(scenario):
         yield item["pair"], ("feedback" if first == "retry" else "retry")
 
 
-def _run(db, scenario, bank):
-    # There is no dynamic provider selection, SDK import or credential access.
-    meter = exammeter.Meter(db, examfake.FakeClient(scenario))
+def _drive(db, scenario, bank, client):
+    meter = exammeter.Meter(db, client)
+    if meter.live and scenario != "pilot":
+        raise ValueError("only the synthetic pilot may run live")
     history = []
     try:
         for pair, arm in _schedule(scenario):
@@ -169,11 +172,11 @@ def _run(db, scenario, bank):
                 history.append(outcome)
     except (exammeter.Halt, ExamError) as err:
         return meter.finish("halted", str(err)[:500])
-    return meter.finish("completed", "end of simulated schedule")
+    return meter.finish("completed", "end of pilot" if meter.live else "end of simulated schedule")
 
 
 def simulate(path, scenario, *, bank=None):
-    """Create one exclusive simulation journal. No paid mode exists."""
+    """Create one exclusive simulation journal. No paid mode here."""
     if scenario not in SCENARIOS:
         raise ValueError("unknown rehearsal")
     limit = cal.estimate(B["pilot"]) if scenario == "pilot" else cal.estimate(1)//B["arms"]
@@ -181,11 +184,12 @@ def simulate(path, scenario, *, bank=None):
         limit = B["ruleInput"]*B["inputRate"] + B["ruleFirstOutput"]*B["outputRate"] - 1
     with exammeter.journal(path, scenario, limit) as db:
         trial.init_journal(db)
+        client = examfake.FakeClient(scenario)
         if bank is not None or scenario in ("cap", "missing-usage"):
             # These scripted cases never return a complete, metered answer.
-            return _run(db, scenario, bank)
+            return _drive(db, scenario, bank, client)
         with gate.library() as library:
-            return _run(db, scenario, library)
+            return _drive(db, scenario, library, client)
 
 
 def controls():

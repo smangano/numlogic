@@ -82,6 +82,42 @@ class FakeClient:
         if step != "missing":
             inputs = _inputs(request)
             reply["usage"] = dict(input_tokens=inputs, output_tokens=used, total_tokens=inputs+used,
-                                  input_tokens_details=dict(cached_tokens=0),
+                                  input_tokens_details=dict(cached_tokens=0, cache_write_tokens=0),
                                   output_tokens_details=dict(reasoning_tokens=reasoning))
         return reply
+
+
+class Wire:
+    """A memory-only HTTP boundary. No socket, key, or headers are retained."""
+
+    def __init__(self):
+        self.client = FakeClient("pilot")
+        self.counts = self.generations = 0
+
+    def __call__(self, host, **options):
+        from . import examhttp
+        if host != examhttp.HOST or options.get("timeout") != examhttp.TIMEOUT:
+            raise ValueError("unexpected rehearsal endpoint")
+        return self
+
+    def request(self, method, path, *, body, headers):
+        from . import examhttp
+        if method != "POST" or not headers["Authorization"].startswith("Bearer "):
+            raise ValueError("unexpected rehearsal request")
+        payload = json.loads(body)
+        if path == examhttp.COUNT_PATH:
+            self.counts += 1
+            result = self.client.input_tokens.count(**payload)
+        elif path == examhttp.CREATE_PATH:
+            self.generations += 1
+            result = self.client.create(**payload)
+        else:
+            raise ValueError("unexpected rehearsal route")
+        self.content = json.dumps(result).encode()
+
+    def getresponse(self):
+        return SimpleNamespace(status=200, length=len(self.content),
+                               read=lambda n: self.content[:n])
+
+    def close(self):
+        self.content = b""
