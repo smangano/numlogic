@@ -76,13 +76,14 @@ def main():
     from oel.examdriver import SCENARIOS
     mode.add_argument("--dry-run", choices=SCENARIOS, help="exercise the fake Responses client offline")
     mode.add_argument("--ledger", type=Path, help="inspect a dry-run ledger and request journal")
-    mode.add_argument("--prompts", action="store_true", help="print the four draft prompt examples")
+    mode.add_argument("--prompts", action="store_true", help="print the five draft prompt examples")
     mode.add_argument("--meter-calibrate", action="store_true", help="print a fresh synthetic meter report")
     mode.add_argument("--meter-audit", action="store_true", help="recheck prompts and all six client scenarios")
     mode.add_argument("--attempt", type=Path, help="replay a local transcript of up to four Lean turns")
     mode.add_argument("--history", type=Path, help="inspect a local attempt journal without running Lean")
     exam.add_argument("--journal", type=Path, help="local SQLite journal required for --attempt or --dry-run")
-    exam.add_argument("--turns", type=int, help="compilation turns for --budget (default 4)")
+    exam.add_argument("--turns", type=int, help="rule turns for --budget (default 4)")
+    exam.add_argument("--finder-turns", type=int, help="finder turns for --budget (default 2)")
     exam.add_argument("--bare", action="store_true", help="always use the basic proof library, even for fixtures")
     exam.add_argument("--search", type=Path, help="run an isolated Lean witness finder with the basic rule library")
     target = exam.add_mutually_exclusive_group()
@@ -255,8 +256,8 @@ def main():
     try:
         if args.action == "examine":
             from oel import examcalibration as calibration, examiner
-            if args.turns is not None and args.budget is None:
-                parser.error("--turns requires --budget")
+            if (args.turns is not None or args.finder_turns is not None) and args.budget is None:
+                parser.error("--turns and --finder-turns require --budget")
             if bool(args.attempt or args.dry_run) != bool(args.journal):
                 parser.error("use --journal with --attempt or --dry-run")
             if args.search and not (args.rule or args.attempt):
@@ -303,8 +304,10 @@ def main():
                 print(encode(calibration.plan()), end="")
             elif args.budget is not None:
                 turns = calibration.BUDGET["ruleTurns"] if args.turns is None else args.turns
-                amount = calibration.estimate(args.budget, turns)
-                print(f"Pairs {args.budget}, rule turn limit {turns}, at most {calibration.ceiling(amount)}. "
+                finders = calibration.BUDGET["searchTurns"] if args.finder_turns is None else args.finder_turns
+                amount = calibration.estimate(args.budget, turns, finders)
+                print(f"Pairs {args.budget}, rule turn limit {turns}, finder turn limit {finders}, "
+                      f"at most {calibration.ceiling(amount)}. "
                       "Estimate only. No model calls or spending.")
             else:
                 result = calibration.run()

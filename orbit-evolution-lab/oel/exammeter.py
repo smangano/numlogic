@@ -140,28 +140,38 @@ class Meter:
                             (status, reason))
         return _report(self.db)
 
+    def _check(self, row):
+        """Check before preflight, then repeat inside the reservation transaction."""
+        report = _report(self.db)
+        if report["status"] != "running" or report["heldMicros"]:
+            raise Halt("campaign stopped or unreconciled")
+        available = report["availableMicros"] - row["reservedMicros"]
+        if available < 0:
+            raise Halt("insufficient budget")
+        # The two stages have independent, nontransferable output balances.
+        old = [c for c in report["calls"]
+               if (c["pair"], c["arm"]) == (row["pair"], row["arm"])]
+        kind = row["kind"]
+        if kind == "rule":
+            if any(c["kind"] == "finder" or c["outcome"] == "accepted" for c in old):
+                raise Halt("rule stage is closed")
+        elif not old:
+            raise Halt("finder requires an earlier rule")
+        stage = [c for c in old if c["kind"] == kind]
+        if row["turn"] != len(stage)+1:
+            raise Halt(f"{kind} turns must be consecutive")
+        if (kind == "finder" and stage and
+                stage[-1]["outcome"] not in ("rejected", "resource", "malformed", "incomplete")):
+            raise Halt("finder repair requires a failed draft")
+        prefix = "rule" if kind == "rule" else "search"
+        if row["maxOutput"] + sum(c["outputTokens"] for c in stage) > BUDGET[prefix+"Output"]:
+            raise Halt("shared output allowance exceeded")
+        return available
+
     def _reserve(self, row, request):
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            report = _report(self.db)
-            if report["status"] != "running" or report["heldMicros"]:
-                raise Halt("campaign stopped or unreconciled")
-            # Enforce the per-attempt caps here too, even if the caller
-            # supplies a stale token balance or tries to reopen a finder.
-            old = [c for c in report["calls"]
-                   if (c["pair"], c["arm"]) == (row["pair"], row["arm"])]
-            if any(c["kind"] == "finder" for c in old):
-                raise Halt("attempt already used its finder")
-            if row["kind"] == "rule":
-                if row["turn"] != len(old)+1:
-                    raise Halt("rule turns must be consecutive")
-                if row["maxOutput"] + sum(c["outputTokens"] for c in old) > BUDGET["ruleOutput"]:
-                    raise Halt("shared output allowance exceeded")
-            elif not old:
-                raise Halt("finder requires an earlier rule")
-            available = report["availableMicros"]-row["reservedMicros"]
-            if available < 0:
-                raise Halt("insufficient budget")
+            available = self._check(row)
             row.update(availableMicros=available, heldMicros=row["reservedMicros"],
                        chargedMicros=0, inputTokens=None, outputTokens=None,
                        reasoningTokens=None, outcome="reserved")
@@ -182,20 +192,19 @@ class Meter:
 
     def request(self, pair, arm, kind, turn, max_output, render, history=()):
         """Count complete inputs, trimming only the oldest cross-attempt history."""
+        prefix = "rule" if kind == "rule" else "search"
         if (kind not in ("rule", "finder") or arm not in ("feedback", "retry")
                 or not _integer(pair, 1, BUDGET["pilot"])
-                or not _integer(turn, 1, BUDGET["ruleTurns"] if kind == "rule" else 1)):
+                or not _integer(turn, 1, BUDGET[prefix+"Turns"])):
             raise Halt("invalid pilot slot")
-        prefix = "rule" if kind == "rule" else "search"
-        if not _integer(max_output, 1, BUDGET[prefix+"Output"]):
+        cap = BUDGET[prefix + ("FirstOutput" if turn == 1 else "Output")]
+        if not _integer(max_output, 1, cap):
             raise Halt("invalid output allowance")
         limit = BUDGET[prefix+"Input"]
         reserve = _cost(limit, max_output)
-        report = _report(self.db)
-        if report["status"] != "running" or report["heldMicros"]:
-            raise Halt("campaign stopped or unreconciled")
-        if report["availableMicros"] < reserve:
-            raise Halt("insufficient budget")
+        row = dict(pair=pair, arm=arm, kind=kind, turn=turn, maxOutput=max_output,
+                   reservedMicros=reserve)
+        self._check(row)
         if kind != "rule" or arm != "feedback":
             history = ()
         while True:
@@ -215,8 +224,7 @@ class Meter:
             history = history[1:]
         request = dict(**base, max_output_tokens=max_output, store=False, stream=False,
                        truncation="disabled", reasoning={"effort": "medium"}, service_tier="default")
-        row = dict(pair=pair, arm=arm, kind=kind, turn=turn, history=len(history),
-                   countedInput=counted, maxOutput=max_output, reservedMicros=reserve)
+        row.update(history=len(history), countedInput=counted)
         ident = self._reserve(row, request)
         start = monotonic_ns()
         try:

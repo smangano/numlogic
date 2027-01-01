@@ -6,10 +6,11 @@ Notebook[{
  Cell[BoxData[RowBox[{"OrbitEvolutionLab`MeteredDriver`MeteredDriverView","[","]"}]],"Input"],
  Cell["What happens to a reservation?", "Section", FontColor -> RGBColor["#19364B"]],
  Cell["In Call ledger choose Normal. Before sending the request, the driver must have enough money for the full input allowance and the maximum allowed output. It holds this amount, then uses the response’s token counts to calculate the charge. The rest becomes available again. Output tokens already include reasoning.", "Text"],
- Cell["Compare Invalid JSON and Cut off with Missing usage. An unusable response can still consume tokens. If usage is missing, the driver cannot safely release the reservation. Choose Insufficient funds to see a stop before the first call.", "Text"],
- Cell["Can both arms repair a proof?", "Section", FontColor -> RGBColor["#19364B"]],
- Cell["Choose Paired attempts. Both arms may revise a proof after compiler feedback, sharing 24,000 generated tokens across at most four rule turns. Only the feedback arm may remember earlier attempts. Click a call to inspect its ledger. The outcomes were scripted, so these examples cannot tell us which strategy works better.", "Text"],
+ Cell["Compare Invalid JSON and Cut off with Missing usage. In Cut off, advance one call to see the second draft succeed. The first rule turn can use at most 12,000 of the shared 24,000 output tokens. If usage is missing, the driver cannot safely release the reservation. Choose Insufficient funds to see a stop before the first call.", "Text"],
+ Cell["Can both arms repair a proof and its finder?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose Paired attempts. Both arms can revise a proof after compiler feedback, with up to four rule turns. Lean’s first acceptance freezes the rule. Only the feedback arm sees earlier rule attempts. Neither arm gets old finder code in a rule prompt.", "Text"],
+ Cell["Click the first rejected finder call, then advance one call. The finder failed a test on synthetic table 0. A second turn can repair it before the frozen program faces a target. The two finder turns share 8,000 output tokens, with a limit of 4,000 on the first. These scripted examples cannot tell us which strategy works better.", "Text"],
  Cell["Is there a hint in the prompt?", "Section", FontColor -> RGBColor["#19364B"]],
- Cell["In Prompt review, compare the initial request with a repair, the feedback example and the request for a finder. Scroll through the exact proposed text. Notice what the finder learns about the proposed check. The prompts remain open for review.", "Text"]
+ Cell["In Prompt review, inspect the initial rule, a rule repair and the feedback from earlier attempts. Compare Initial finder with Finder repair to see which diagnostics the program author receives. Scroll through the exact proposed text. The prompts remain open for review.", "Text"]
 },WindowTitle -> "Orbit Evolution Lab   |   Metered driver", WindowSize -> {1020,980},
  CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

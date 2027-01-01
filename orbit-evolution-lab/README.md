@@ -2,7 +2,7 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
-**[Metered driver](milestones/Examiner-driver.md)** · [Wolfram notebook](wolfram/MeteredDriver.nb) · [Draft prompts](examples/d2/examiner/prompts.json). Inspect four pairs of scripted attempts through Lean, compare a cut-off answer with a missing receipt and check every simulated charge. Reproduce all six scenarios with `python3 -B -S d2.py examine --meter-audit`. No live transport or spending.
+**[Metered driver](milestones/Examiner-driver.md)** · [Wolfram notebook](wolfram/MeteredDriver.nb) · [Draft prompts](examples/d2/examiner/prompts.json). Replay four pairs of scripted Lean proofs, each with a failed rule and a finder typo. See the repairs, their separate token budgets and the point where the examiner freezes the code. Reproduce all six scenarios with `python3 -B -S d2.py examine --meter-audit`. No live transport or spending.
 
 **[Offline rule examiner](milestones/Examiner.md)** · [Interactive notebook](wolfram/RuleExaminer.nb) · [Proposed model experiment and cost](milestones/Examiner-plan.md). Lean verified 23 price bounds and the fourteen-tick block proof for 14247. A single search program independently supplied data for 13 of the 23 price proofs. Try **Practice → Refuted check → 42390** to see why seed 1 can mislead us. [Offline transcripts](milestones/Examiner.md#practicing-a-repair) now support four compiler turns and keep failed tests for independent review without awarding credit. Replay with `python3 -B -S d2.py examine --audit`. No paid trial or reserve access.
 

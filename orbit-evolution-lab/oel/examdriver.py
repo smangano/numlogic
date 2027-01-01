@@ -1,5 +1,6 @@
 """Run the proposed pilot locally. The only wired transport is FakeClient."""
 from contextlib import ExitStack
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,29 +13,76 @@ SCENARIOS = ("normal", "bad-json", "cutoff", "missing-usage", "cap", "pilot")
 B = cal.BUDGET
 
 
-def _rule(text):
-    """Keep malformed completions out of Lean, even when partially parseable."""
+def _parse_rule(text):
+    """Return a complete rule or a local parser diagnostic, never a partial rule."""
     try:
         if len(text.encode()) > 65536:
-            return None
+            return None, "Rule JSON exceeds 64 KiB."
         obj = json.loads(text, object_pairs_hook=gate._object)
-        if (type(obj) is dict and set(obj) == {"check", "proof", "obligations"}
+        if not (type(obj) is dict and set(obj) == {"check", "proof", "obligations"}
                 and isinstance(obj["check"], str) and isinstance(obj["proof"], str)
                 and type(obj["obligations"]) is list
-                and all(isinstance(x, str) for x in obj["obligations"])
-                and len(trial._encode(obj)) <= 65536):
-            return obj
-    except (ValueError, RecursionError):
-        pass
-    return None
+                and all(isinstance(x, str) for x in obj["obligations"])):
+            return None, "Expected check and proof strings and an obligations array of strings."
+        if len(trial._encode(obj)) > 65536:
+            return None, "Encoded rule exceeds 64 KiB."
+        return obj, ""
+    except json.JSONDecodeError as err:
+        return None, f"JSON line {err.lineno}, column {err.colno}: {err.msg}"
+    except UnicodeError:
+        return None, "Rule contains invalid Unicode."
+    except RecursionError:
+        return None, "JSON nesting is too deep."
+    except ValueError as err:
+        return None, "Duplicate JSON key." if str(err) == "duplicate key" else "Invalid JSON value."
+
+
+def _rule(text):
+    return _parse_rule(text)[0]
 
 
 def _tokens(call):
     return {key: call[key] for key in ("inputTokens", "outputTokens")}
 
 
+def _finder(meter, spec, check):
+    """Offer one repair for a failed synthetic run. No target evaluation here."""
+    notes = []
+    previous = None
+    left = B["searchOutput"]
+    for turn in range(1, B["searchTurns"]+1):
+        def render(_):
+            return examprompts.finder(check, turn, left, previous)
+        cap = B["searchFirstOutput"] if turn == 1 else left
+        call, text = meter.request(spec["pair"], spec["arm"], "finder", turn, cap, render)
+        if call is None:
+            return notes, "context", None, None
+        left -= call["outputTokens"]
+        spec.setdefault("finderTurns", []).append(_tokens(call))
+        note = dict(**_tokens(call), status="malformed", reason="No complete finder program.")
+        notes.append(note)
+        if call["outcome"] == "incomplete":
+            note["status"] = "incomplete"
+        elif call["outcome"] == "received":
+            try:
+                program = examsearch.program(text.encode())
+                note["sourceDigest"] = sha256(program).hexdigest()
+                examsearch.smoke(program)
+            except ExamError as err:
+                if err.status not in ("rejected", "resource"):
+                    raise
+                note.update(status=err.status, reason=str(err))
+            else:
+                note.update(status="frozen", reason="")
+                meter.verdict(call, "frozen")
+                return notes, "frozen", program, call
+        meter.verdict(call, note["status"])
+        previous = dict(source=text, status=note["status"], reason=note["reason"])
+    return notes, notes[-1]["status"], None, None
+
+
 def _attempt(bank, meter, pair, arm, history):
-    """Keep one generic proof alive until the only finder finishes."""
+    """Keep one generic proof alive until the first usable finder is frozen."""
     spec = dict(pair=pair, arm=arm, turns=[])
     turns = []
     previous, session, obj, program = None, None, None, None
@@ -45,29 +93,35 @@ def _attempt(bank, meter, pair, arm, history):
                 break
             def render(older):
                 return examprompts.rule(turn, left, previous=previous, history=older)
-            call, text = meter.request(pair, arm, "rule", turn, left, render, history)
+            cap = B["ruleFirstOutput"] if turn == 1 else left
+            call, text = meter.request(pair, arm, "rule", turn, cap, render, history)
             if call is None:
                 status = "context"
                 break
             left -= call["outputTokens"]  # Includes the provider's reasoning tokens.
-            obj = _rule(text) if call["outcome"] == "received" else None
+            obj, reason = (_parse_rule(text) if call["outcome"] == "received"
+                           else (None, "No complete rule object."))
             draft = dict(**_tokens(call), rule=obj)
             spec["turns"].append(draft)
             if obj is None:
                 state = "incomplete" if call["outcome"] == "incomplete" else "malformed"
-                note = dict(**_tokens(call), status=state, reason="No complete rule object.")
+                note = dict(**_tokens(call), status=state, reason=reason)
             else:
                 single = dict(pair=pair, arm=arm, turns=[draft])
                 compiled, session = trial._compile(bank, single, stack)
                 note = compiled["turns"][0]
             turns.append(note)
-            meter.verdict(call, note["status"])
             previous = dict(rule=obj, status=note["status"], reason=note["reason"])
+            if call["outcome"] == "received" and obj is None:
+                # Only expose this attempt's own complete but unparseable reply.
+                previous["raw"] = text
+            meter.verdict(call, note["status"])
             if session is not None:
                 status = "accepted"
                 break
 
-        # No raw evidence or evaluation diagnostic can flow into a prompt.
+        # No evaluation results may influence which program is frozen.
+        finder_notes = []
         check = obj["check"] if obj else ""
         if status != "context":
             try:
@@ -75,32 +129,19 @@ def _attempt(bank, meter, pair, arm, history):
             except ExamError:
                 status = "unproved"
             else:
-                call, text = meter.request(pair, arm, "finder", 1, B["searchOutput"],
-                                           lambda _: examprompts.finder(check))
-                if call is None:
-                    status = "context"
-                else:
-                    spec["finder"] = _tokens(call)
-                    if call["outcome"] != "received":
-                        status = call["outcome"]
-                    else:
-                        try:
-                            program = examsearch.program(text.encode())
-                        except (ExamError, UnicodeError):
-                            status = "malformed"
+                finder_notes, status, program, last_call = _finder(meter, spec, check)
 
         result = trial._ledger(spec)
-        result.update(turns=turns, status=status)
+        result.update(turns=turns, finderTurns=finder_notes, status=status)
         if session is not None:
             result["ruleDigest"] = session[1]
         if program is not None:
             trial._finish(bank, spec, result, session, program)
-        if "finder" in spec:
-            meter.verdict(call, result["status"])
+            meter.verdict(last_call, result["status"])
         with meter.db:
             trial._record(meter.db, spec, result, program)
-        return dict(rule=obj, status=result["status"],
-                    finder=None if program is None else program.decode())
+        # Do not let the solver contract or a program leak into later rule drafts.
+        return dict(rule=obj, status=result["status"])
 
 
 def _schedule(scenario):
@@ -137,10 +178,10 @@ def simulate(path, scenario, *, bank=None):
         raise ValueError("unknown rehearsal")
     limit = cal.estimate(B["pilot"]) if scenario == "pilot" else cal.estimate(1)//B["arms"]
     if scenario == "cap":
-        limit = B["ruleInput"]*B["inputRate"] + B["ruleOutput"]*B["outputRate"] - 1
+        limit = B["ruleInput"]*B["inputRate"] + B["ruleFirstOutput"]*B["outputRate"] - 1
     with exammeter.journal(path, scenario, limit) as db:
         trial.init_journal(db)
-        if bank is not None or scenario in ("cap", "cutoff", "missing-usage"):
+        if bank is not None or scenario in ("cap", "missing-usage"):
             # These scripted cases never return a complete, metered answer.
             return _run(db, scenario, bank)
         with gate.library() as library:
@@ -155,8 +196,29 @@ def controls():
             path = Path(tmp)/(scenario+".sqlite")
             report = simulate(path, scenario, bank=bank)
             _check(report, trial.history(path))
+            if scenario == "pilot":
+                _check_prompts(exammeter.inspect(path)["calls"])
+            elif scenario == "bad-json":
+                request = exammeter.inspect(path)["calls"][1]["request"]
+                repair = json.loads(request["input"].split("Previous draft in this attempt\n")[-1])
+                if repair.get("raw") != '{"check":' or "JSON line 1" not in repair.get("parser", ""):
+                    raise RuntimeError("missing JSON repair details")
             runs.append(report)
-    return dict(version=1, model=B["model"], spent=0, approvedPairs=0, runs=runs)
+    return dict(version=2, model=B["model"], spent=0, approvedPairs=0, runs=runs)
+
+
+def _check_prompts(calls):
+    """Scripted success alone cannot show that a proposer saw a useful diagnostic."""
+    for c in calls:
+        text = c["request"]["input"]
+        if c["kind"] == "rule":
+            expected = c["pair"]-1 if c["arm"] == "feedback" else 0
+            if (text.count("Earlier attempt") != expected or
+                    any(s in text for s in ("missingData", "def search", "ExamLP"))):
+                raise RuntimeError("unexpected cross-attempt information")
+        elif c["turn"] == 2:
+            if "submission.finder:1:68: error:" not in text or "Unknown identifier" not in text:
+                raise RuntimeError("missing synthetic finder diagnostic")
 
 
 def _check(report, rows):
@@ -164,10 +226,10 @@ def _check(report, rows):
     expected = {
         "normal": ["accepted", "proved"],
         "bad-json": ["malformed", "accepted", "proved"],
-        "cutoff": ["incomplete"],
+        "cutoff": ["incomplete", "accepted", "proved"],
         "missing-usage": ["unreconciled"],
         "cap": [],
-        "pilot": ["rejected", "accepted", "proved"] * 8,
+        "pilot": ["rejected", "accepted", "rejected", "proved"] * 8,
     }
     status = "halted" if scenario in ("cap", "missing-usage") else "completed"
     outcomes = [c["outcome"] for c in report["calls"]]

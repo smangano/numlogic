@@ -14,10 +14,10 @@ _EXAMPLES = Path(__file__).resolve().parents[1] / "examples/d2/examiner"
 _SCRIPTS = {
     "normal": ("valid", "finder"),
     "bad-json": ("malformed", "valid", "finder"),
-    "cutoff": ("cutoff",),
+    "cutoff": ("cutoff", "valid", "finder"),
     "missing-usage": ("missing",),
     "cap": (),
-    "pilot": ("invalid-proof", "valid", "finder") * 8,
+    "pilot": ("invalid-proof", "valid", "invalid-finder", "finder") * 8,
 }
 
 
@@ -60,6 +60,9 @@ class FakeClient:
             sample = json.loads((_EXAMPLES / "repair.json").read_text(encoding="utf-8"))
             text = json.dumps(sample["turns"][0]["rule"], ensure_ascii=False)
             used, reasoning = 500, 400
+        elif step == "invalid-finder":
+            text = "def search (_ : List (List Nat)) : Option (List (List Int)) := some missingData"
+            used, reasoning = 120, 40
         elif step == "finder":
             text = (_EXAMPLES / "EraseSearch.lean").read_text(encoding="utf-8")
             used, reasoning = 120, 40
@@ -67,7 +70,7 @@ class FakeClient:
             # Even incomplete or unmetered replies contain a valid-looking
             # proposal. A driver that ignores the envelope would accept it.
             text = (_EXAMPLES / "erase.json").read_text(encoding="utf-8")
-            used, reasoning = (24000, 23700) if step == "cutoff" else (1600, 1300)
+            used, reasoning = (12000, 11700) if step == "cutoff" else (1600, 1300)
 
         status = "incomplete" if step == "cutoff" else "completed"
         ident = f"fake-{self.scenario}-{index+1}"

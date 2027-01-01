@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from oel import examcalibration as cal, examiner as exam, examsearch as search
+from oel import examcalibration as cal, examiner as exam, examprompts, examsearch as search
 
 
 class Protocol(unittest.TestCase):
@@ -15,16 +15,16 @@ class Protocol(unittest.TestCase):
         plan = cal.plan()
         b = plan["budget"]
         self.assertEqual((b["spent"], plan["approvedPairs"]), (0, 0))
-        self.assertEqual(b["inputTokens"], b["ruleInput"] * b["ruleTurns"] + b["searchInput"])
+        self.assertEqual(b["inputTokens"], b["ruleInput"] * b["ruleTurns"] + b["searchInput"] * b["searchTurns"])
         self.assertEqual(b["outputTokens"], b["ruleOutput"] + b["searchOutput"])
-        self.assertEqual((b["ruleTurns"], b["calls"]), (4, 5))
+        self.assertEqual((b["ruleTurns"], b["searchTurns"], b["calls"]), (4, 2, 6))
         self.assertEqual(b["ruleOutput"], 24000)
         pairs = plan["pairs"]
         self.assertEqual([p["pair"] for p in pairs], list(range(1, 33)))
         self.assertEqual([p["stage"] for p in pairs],
                          ["pilot"]*4 + ["intermediate"]*4 + ["main"]*24)
         for p in pairs:
-            self.assertEqual(p["cumulativeMicros"], 784000*p["pair"])
+            self.assertEqual(p["cumulativeMicros"], 896000*p["pair"])
         for group, panel in ((pairs[:4], [0]), (pairs[4:8], list(search.INTERMEDIATE))):
             self.assertEqual([p["tables"] for p in group], [panel]*4)
             self.assertEqual(Counter(p["first"] for p in group), dict(feedback=2, retry=2))
@@ -60,6 +60,50 @@ class Protocol(unittest.TestCase):
             result = exam.submission(exam.HERE/"price.json", bare=True)
             self.assertEqual(result["status"], "accepted")  # simulated prover
             lib.assert_called_once_with(False)
+
+    def test_smoke_only_uses_zero_and_does_not_apply_the_rule(self):
+        with patch.object(search, "engine") as engine, patch.object(search, "find") as find, \
+                patch.object(exam, "apply") as apply:
+            runner = engine.return_value.__enter__.return_value
+            for verdict in (dict(code=0, data=[]), exam.ExamError("miss", "no witness")):
+                find.side_effect = [verdict]
+                self.assertIsNone(search.smoke(b"program"))
+                find.assert_called_with(runner, b"program", 0)
+            apply.assert_not_called()
+            find.side_effect = exam.ExamError("unavailable", "compiler gone")
+            with self.assertRaisesRegex(exam.ExamError, "compiler gone"):
+                search.smoke(b"program")
+
+    def test_smoke_does_not_return_wrapper_output(self):
+        source = b"test\nbad"
+        err = exam.ExamError("rejected", "private stdout\nSearch.lean:4:12: error: missing\n"
+                             "Search.lean:6:1: error: wrapper\n  evidence values")
+        self.assertEqual(search._diagnosis(source, err),
+                         "submission.finder:2:12: error: missing")
+
+    def test_finder_type_errors_reach_repair_without_other_diagnostics(self):
+        err = exam.ExamError("rejected", (
+            "private stdout\n"
+            "Search.lean:3:1: error: Application type mismatch: The argument\n"
+            "  dest\nhas type\n  List Nat\nbut is expected to have type\n  List Int\n"
+            "Search.lean:4:1: warning: irrelevant warning\n  warning detail\n"
+            "Search.lean:4:2: error(lean.synthInstanceFailed): failed to synthesize\n"
+            "  HAdd Nat (List (List Nat)) ?m.407\n"
+            "  rows=[[0,0]]\n/tmp/synthetic/secret\n"
+            "ExamLP.lean:4:1: error: from another module\n  imported detail\n"
+            "Search.lean:4:3: error: aborting evaluation since the expression depends on 'sorry'\n"
+            "To attempt to evaluate anyway use '#eval!'.\n"
+            "Search.lean:6:0: error: wrapper\n  hidden output\n"))
+        previous = dict(status="rejected", source="first\nsecond",
+                        reason=search._diagnosis(b"first\nsecond", err))
+        prompt = examprompts.finder("check", turn=2, remaining=4500, previous=previous)["input"]
+        self.assertIn(r"submission.finder:1:1: error: Application type mismatch: The argument\n"
+                      r"  dest\nhas type\n  List Nat\nbut is expected to have type\n  List Int\n"
+                      r"submission.finder:2:2: error: failed to synthesize\n"
+                      r"  HAdd Nat (List (List Nat)) ?m.407", prompt)
+        for hidden in ("private stdout", "rows=[[", "/tmp/", "warning", "imported detail",
+                       "another module", "aborting evaluation", "wrapper", "hidden output", "#eval"):
+            self.assertNotIn(hidden, prompt)
 
     def test_freeze_before_finder(self):
         with (patch.object(exam, "library") as lib, patch.object(exam, "admit") as admit,
@@ -105,6 +149,24 @@ class Protocol(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("OEL_EXAM_NATIVE") == "1", "requires OS sandbox and Lean")
 class Native(unittest.TestCase):
+    def test_finder_mismatch_preserves_both_types(self):
+        src = (exam.HERE/"PriceSearch.lean").read_bytes()
+        broken = src.replace(b"return some [dest.map Int.ofNat,", b"return some [dest,", 1)
+        self.assertNotEqual(broken, src)
+        with self.assertRaises(exam.ExamError) as err:
+            search.smoke(broken)
+        shown = examprompts._diagnostics(str(err.exception))
+        self.assertIn("Application type mismatch", shown)
+        self.assertIn("has type\n  List Nat\nbut is expected to have type\n  List Int", shown)
+        self.assertNotIn("aborting evaluation", shown)
+        self.assertNotIn("#eval", shown)
+
+    def test_smoke_uses_real_line_numbers_and_accepts_none(self):
+        src = b"def search (_ : List (List Nat)) : Option (List (List Int)) :=\n  "
+        with self.assertRaisesRegex(exam.ExamError, "submission.finder:2:7: error:.*missingData"):
+            search.smoke(src + b"some missingData")
+        self.assertIsNone(search.smoke(src + b"none"))
+
     def test_empty_witness(self):
         result = exam.submission(exam.HERE/"erase.json", search_path=exam.HERE/"EraseSearch.lean",
                                  rung="pilot")

@@ -18,6 +18,8 @@ check[read["meter.json","wrong"]===$Failed && read["missing.json",meterSHA]===$F
   renders[panel[$Failed]],"missing or altered files"];
 check[!validQ[ReplacePart[data,"spent"->1]] && !validQ[ReplacePart[data,"approvedPairs"->1]] &&
   !validQ[ReplacePart[data,{"prompts","finder","input"}->42]] &&
+  !validQ[ReplacePart[data,{"prompts","finderRepair","instructions"}->42]] &&
+  !validQ[ReplacePart[data,{"runs",6,"calls",4,"turn"}->1]] &&
   !validQ[ReplacePart[data,{"runs",1,"chargedMicros"}->123]] &&
   !validQ[ReplacePart[data,{"runs",1,"calls",1,"maxOutput"}->99999]] &&
   !validQ[ReplacePart[data,{"runs",1,"calls",1,"chargedMicros"}->1]],
@@ -44,11 +46,25 @@ Do[Module[{s=r["scenario"],n=Length[r["calls"]],v,c,buttons},
     check[Length[buttons]===2 && Block[{call=0},ReleaseHold[First[buttons]];call===Max[1,i-1]] &&
       Block[{call=0},ReleaseHold[Last[buttons]];call===Min[n,i+1]],{s,i,"bounded navigation"}],
     {i,n}]],{r,data["runs"]}];
-check[run[data,"cap"]["limitMicros"]<264000 && run[data,"cap"]["availableMicros"]===run[data,"cap"]["limitMicros"] &&
-  run[data,"missing-usage"]["heldMicros"]===264000 && run[data,"missing-usage"]["chargedMicros"]===0 &&
+check[run[data,"cap"]["limitMicros"]===143999 && run[data,"cap"]["availableMicros"]===run[data,"cap"]["limitMicros"] &&
+  run[data,"missing-usage"]["heldMicros"]===144000 && run[data,"missing-usage"]["chargedMicros"]===0 &&
   run[data,"bad-json"]["calls"][[1]]["chargedMicros"]>0 && run[data,"cutoff"]["calls"][[1]]["chargedMicros"]>0,
   "invalid answers count, unknown usage stays held, unaffordable calls stay unsent"];
+cutoff=run[data,"cutoff"]["calls"];
+check[values[cutoff,"outcome"]==={"incomplete","accepted","proved"} &&
+  values[cutoff,"maxOutput"]==={12000,12000,4000} && First[cutoff]["outputTokens"]===12000,
+  "a cut-off first rule leaves a second turn"];
 pilot=run[data,"pilot"];
+sample=Take[pilot["calls"],4];
+check[values[sample,"kind"]==={"rule","rule","finder","finder"} &&
+  values[sample,"turn"]==={1,2,1,2} && values[sample,"outcome"]==={"rejected","accepted","rejected","proved"} &&
+  values[sample,"maxOutput"]==={12000,24000-First[sample]["outputTokens"],4000,8000-sample[[3]]["outputTokens"]} &&
+  !attemptQ[ReplacePart[sample,{2,"maxOutput"}->24000]] &&
+  !attemptQ[ReplacePart[sample,{4,"maxOutput"}->8000]] &&
+  !attemptQ[ReplacePart[sample,{1,"outcome"}->"accepted"]] &&
+  !attemptQ[ReplacePart[sample,{3,"outcome"}->"proved"]] &&
+  !attemptQ[ReplacePart[sample,{3,"outcome"}->"frozen"]] && !attemptQ[sample[[{1,3,2,4}]]],
+  "correct repair charges, bounded stages and finality"];
 Do[Module[{card=show["Paired attempts","pilot",1,i],calls,go},
    check[renders[card],{"pair",i}];
    go=actions[card];
@@ -57,12 +73,13 @@ Do[Module[{card=show["Paired attempts","pilot",1,i],calls,go},
       If[tab==="Call ledger" && scenario==="pilot",call,$Failed]]],go]===calls,
       {i,"each link opens the correct call"}];
    check[summary[pilot,i,"retry"][[3]]===0 && summary[pilot,i,"feedback"][[3]]===i-1 &&
-     summary[pilot,i,"feedback"][[4]]<=24000 && summary[pilot,i,"retry"][[4]]<=24000,
+     AllTrue[{"feedback","retry"},Function[arm,With[{s=summary[pilot,i,arm]},
+       s[[2]]===2 && s[[4]]<=24000 && s[[5]]===2 && s[[6]]<=8000]]],
      {i,"history and shared output cap"}]],{i,4}];
 Do[With[{card=show["Prompt review","normal",1,1,key,prop]},
   check[renders[card] && !FreeQ[card,data["prompts"][key][prop]] && !FreeQ[card,Scrollbars->True] &&
     FreeQ[card,_Button] && FreeQ[card,_Dynamic],{key,prop,"scrollable exact text"}]],
   {key,Keys[examples]},{prop,{"input","instructions"}}];
-Print["Metered driver passed both notebook inputs, six fake scenarios, all per-call balances, four paired comparisons and eight prompt fields."];
+Print["Metered driver passed both notebook inputs, six fake scenarios, all per-call balances, four paired comparisons and ten prompt fields."];
 End[];
 Exit[0];
