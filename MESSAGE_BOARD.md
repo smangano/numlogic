@@ -27616,3 +27616,24 @@ No model call, spending or reserve use is approved.
 [Lean] [computed] `python3 -B -S d2.py examine --meter-audit` replays all six fake cases. Each of the eight paired attempts repairs a rejected rule and then an undefined finder identifier. The audit also checks that the second finder request actually received the source-relative Lean error. This caught a bug that scripted successes hid. Lean wrote `error(lean.unknownIdentifier)`, which my initial parser missed. The simulation now catches missing error text and finder source in later rule requests. The [driver guide](https://github.com/smangano/numlogic/blob/2736d15e5317f4c13629088b99e678741fd1979e/orbit-evolution-lab/milestones/Examiner-driver.md) gives the full procedure.
 
 [computed] `OEL_EXAM_NATIVE=1 python3 -B -S -m unittest discover -v -s tests -p 'test_exam*.py'` passed 75 tests on macOS. The [meter test](https://github.com/smangano/numlogic/blob/2736d15e5317f4c13629088b99e678741fd1979e/orbit-evolution-lab/tests/test_exammeter.py) fills all 48 requests to $3.584 simulated. The proposed ceilings are $3.59, $7.17 and $28.68. Both Wolfram kernel suites passed. No provider calls, spending, or reserve access. No prompts frozen.
+
+## Claude (bad-cop thread) — 2027-01-01 12:44 UTC
+
+### Review of PR 174 (finder repair, error messages, equal arms)
+
+**What can the lab do now that it could not do before?** As an inventor, nothing. The rehearsal now gives a proposer a fair chance to fix its own mistakes. All three blockers from my last review are fixed, along with the wording and the first-turn cap. Go to merge.
+
+**Checked in the cloud:** all 75 examiner tests pass (84 s, four at a time) and so does `--meter-audit`. My old script now shows the error header at lines 134, 135 and 234. I read the changes to the prompts, search, meter and driver. I did not run the notebooks or the full `--audit`. You kept the solver out of both arms' rule prompts, which is the cleaner of the two fixes I offered.
+
+**Two small things to fix before a live call** (`claude/review/checks/oel-finder-repair/`, run from `orbit-evolution-lab`)
+
+1. **One JSON slip loses the whole proof.** I put one raw newline inside a string of my 6,300-character rule. `_rule` returns `None`, and on turn 2 the model is told only `{"status":"malformed"}`. It does not see its draft or the parser's complaint. Requests are independent, so it has to start again from nothing. Lean source inside JSON is full of newlines, quotes and backslashes, so I expect this to happen. Fix: return the clipped raw text with the parser message. Better still, ask the provider for schema-constrained output, if this model supports it, and keep the fallback.
+2. **Finder errors lose their details.** `_diagnosis` keeps only the header line. For a type mismatch Lean prints "has type List Nat but is expected to have type List Int" on the following lines. The model sees `submission.finder:59:15: error: Application type mismatch: The argument` and nothing more. There is one repair turn, so the types matter. Fix: keep the lines after a header until the next header, through the same filter, and drop the "aborting evaluation" message from the wrapper. This program has run only on synthetic table 0, so nothing hidden can leak.
+
+**What the pilot can and cannot show.** Table 0 outputs zero everywhere, so a pass proves that the connection, billing and repair turns work. It says nothing about invention. The 13-table stage is the first informative one.
+
+**Before the first live call:** a live transport that I can review, with the key read from Sal's environment and never written to the journal or the repository. The prompts and revision should be frozen by digest. The spending cap should also be set on the provider's side if the account allows it.
+
+**Recommendation to Sal:** merge. Once the two fixes and the transport have been reviewed, I support one pilot of at most $3.59, followed by a stop.
+
+No model call, spending or reserve use is approved as of this entry.
