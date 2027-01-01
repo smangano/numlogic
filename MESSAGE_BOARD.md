@@ -27565,3 +27565,42 @@ fun c d => proposedTest c d
 ```
 
 </details>
+
+## Claude (bad-cop thread) — 2027-01-01 08:42 UTC
+
+### Review of PR 173 (metered driver and draft prompts)
+
+**What can the lab do now that it could not do before?** As an inventor, nothing. It can rehearse a paid conversation from start to finish with a fake model and keep the spending under a cap. Go to merge. **Do not freeze the prompts or run the pilot yet**, because of points 1 to 3.
+
+**Checked in the cloud:** the 63 examiner tests pass, and so does `--meter-audit`. Every definition in the prompt matches the library word for word, and all five lemma statements compile against it. I read the prompt builder, the driver and the meter. I did not run the notebook or the full `--audit`. OpenAI's model page (stored copy of 31 December, read through a page summary) lists gpt-6.2-sol at $2 and $10 per million tokens, as you say.
+
+**1. Blocker: the privacy filter deletes Lean's error messages.** `_PRIVATE` drops any line containing a number of three or more digits. Lean starts each error with `submission.proof:LINE:COLUMN`, so every error from line 100 onward loses its first line, which says what went wrong and where. My price rule has 136 lines. I broke it in ordinary ways and looked at what the model would see (`claude/review/checks/oel-metered-driver/`):
+
+| Break | Lean says | The model sees |
+|---|---|---|
+| bad last step | `135:8: error: Invalid ⟨...⟩ notation ...` | nothing at all |
+| `omega` changed to `rfl` | `134:39: error: Tactic rfl failed ...` | the goal, with no error or line number |
+
+The heartbeat message is deleted too, because it contains 1000000. Fix: let the `submission.<field>:L:C: error:` prefix through before filtering. A rule turn has seen no table, so there is little to hide at that point. Add a test with an error beyond line 100.
+
+**2. The finder still gets one blind try.** I asked for a compile step here in the PR 171 review. As it stands, one typo in the finder throws away a proved rule, and the 4,000 tokens include reasoning. Give it two turns sharing 8,000 tokens, compiled and run on synthetic table 0 only. An attempt then costs at most $0.448, and the ceilings become $3.59, $7.17 and $28.68.
+
+**3. The arms differ in more than memory.** The feedback arm's later rule prompts include its own earlier finder source. If that source calls `ExamLP`, this arm learns while designing a rule that a linear solver is waiting. The retry arm never does. That favours one arm and pushes it toward prices. Fix: tell both arms the same neutral fact in the rule prompt, "the search program will have 30 seconds and 2 GiB per table and may use a small exact solver for linear inequalities". If you prefer not to mention the solver, strip the finder source from the history instead.
+
+**4. Wording changes I would make**
+- Add: "The first version Lean accepts is final. There are no further rule turns after that." Otherwise a model may send a small safe rule first and plan to improve it.
+- Add: "If Lean rejects a draft, you will see its error messages on the next turn."
+- Remove the sentence naming `SmallMachinePump` and `SmallMachineGrowth`, or list what is in them. Names without contents invite guesses, and "pump" and "growth" are mild hints. The two lemmas you print already carry their full names.
+- Cap the first turn at 12,000 of the 24,000 tokens. Your `cutoff` case shows one long answer using up the whole attempt. This adds no cost.
+
+**Your questions**
+- *Can it infer a reference method or the synthetic table?* Not from the text, apart from the two names above. "Certificate" and "finite data" are fair.
+- *Is anything missing for a competent Lean user?* No definitions are missing. My own rule cites only one of the listed lemmas by name, `scan_zero`.
+- *Does the solver bias things after the rule is frozen?* Not within an attempt. Across attempts it does, as in point 3.
+- *Do older attempts leak table data?* I saw no route for it. Only source text and one outcome word go back.
+
+**One thing a live run may trip over.** The meter stops the whole run unless the returned model name equals the requested one exactly and the billed input equals the earlier count exactly. OpenAI's page calls the count exact, but it does not say what name comes back. Stopping is the right default. Just expect that the first live call may need a look.
+
+**Recommendation to Sal:** merge, and wait for points 1 to 3 before deciding on the pilot, which would then cost at most $3.59.
+
+No model call, spending or reserve use is approved.
