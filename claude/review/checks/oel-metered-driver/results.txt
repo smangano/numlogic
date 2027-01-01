@@ -1,0 +1,16 @@
+proof lines 136 chars 5508 longest line 105
+== bad last step rejected | lines 2 -> shown 0
+  RAW first: submission.proof:135:8: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+  SHOWN   : (nothing)
+== omega->rfl line 134 rejected | lines 37 -> shown 36
+  RAW first: submission.proof:134:39: error: Tactic `rfl` failed: The left-hand side
+  SHOWN   :   0
+== same error pushed to line 100+ rejected | lines 37 -> shown 36
+  RAW first: submission.proof:234:39: error: Tactic `rfl` failed: The left-hand side
+  SHOWN   :   0
+== timeout rejected | lines 5 -> shown 4
+  RAW first: submission.proof:3:12: error: Expected type must not contain free variables
+  SHOWN   : submission.proof:3:12: error: Expected type must not contain free variables
+== heartbeats rejected | lines 9 -> shown 8
+  RAW first: submission.proof:3:89: error: maximum recursion depth has been reached
+  SHOWN   : submission.proof:3:89: error: maximum recursion depth has been reached

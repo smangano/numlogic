@@ -65,4 +65,5 @@ if __name__ == "__main__":
             "test_d222c_archive.Archive.test_lean_sources", "test_d222d",
             "test_examiner.Boundary", "test_examsandbox.Policy",
             "test_examprices", "test_examsearch.Protocol", "test_examwarnings.Boundaries",
-            "test_examattempt.Limits")
+            "test_examattempt.Limits", "test_exammeter.Metering", "test_examprompts.Prompts",
+            "test_examdriver.Driver")

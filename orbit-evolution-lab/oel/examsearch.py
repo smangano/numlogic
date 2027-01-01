@@ -23,7 +23,10 @@ SECONDS = 30
 
 def read_program(path):
     with Path(path).open("rb") as stream:
-        source = stream.read(MAX_SOURCE+1)
+        return program(stream.read(MAX_SOURCE+1))
+
+
+def program(source):
     if len(source) > MAX_SOURCE:
         raise ExamError("resource", "search program exceeds 32 KiB")
     try:

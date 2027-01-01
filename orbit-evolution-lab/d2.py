@@ -73,9 +73,15 @@ def main():
     mode.add_argument("--audit", action="store_true", help="compare fresh calibration with saved results")
     mode.add_argument("--budget", type=int, metavar="PAIRS", help="quote 1 to 32 pairs offline")
     mode.add_argument("--plan", action="store_true", help="print the unfunded paired schedule")
+    from oel.examdriver import SCENARIOS
+    mode.add_argument("--dry-run", choices=SCENARIOS, help="exercise the fake Responses client offline")
+    mode.add_argument("--ledger", type=Path, help="inspect a dry-run ledger and request journal")
+    mode.add_argument("--prompts", action="store_true", help="print the four draft prompt examples")
+    mode.add_argument("--meter-calibrate", action="store_true", help="print a fresh synthetic meter report")
+    mode.add_argument("--meter-audit", action="store_true", help="recheck prompts and all six client scenarios")
     mode.add_argument("--attempt", type=Path, help="replay a local transcript of up to four Lean turns")
     mode.add_argument("--history", type=Path, help="inspect a local attempt journal without running Lean")
-    exam.add_argument("--journal", type=Path, help="SQLite journal required for --attempt")
+    exam.add_argument("--journal", type=Path, help="local SQLite journal required for --attempt or --dry-run")
     exam.add_argument("--turns", type=int, help="compilation turns for --budget (default 4)")
     exam.add_argument("--bare", action="store_true", help="always use the basic proof library, even for fixtures")
     exam.add_argument("--search", type=Path, help="run an isolated Lean witness finder with the basic rule library")
@@ -251,14 +257,33 @@ def main():
             from oel import examcalibration as calibration, examiner
             if args.turns is not None and args.budget is None:
                 parser.error("--turns requires --budget")
-            if bool(args.attempt) != bool(args.journal):
-                parser.error("--attempt and --journal must be used together")
+            if bool(args.attempt or args.dry_run) != bool(args.journal):
+                parser.error("use --journal with --attempt or --dry-run")
             if args.search and not (args.rule or args.attempt):
                 parser.error("--search requires --rule or --attempt")
             if (args.bare or args.expect_digest is not None or args.evidence or
                     args.table is not None or args.rung) and not args.rule:
                 parser.error("submission options require --rule")
-            if args.attempt or args.history:
+            if args.dry_run or args.ledger or args.prompts or args.meter_calibrate or args.meter_audit:
+                from oel import examdriver, exammeter, examprompts
+                if args.dry_run:
+                    report = examdriver.simulate(args.journal, args.dry_run)
+                    print(encode(report), end="")
+                    if report["status"] == "halted":
+                        sys.exit(1)
+                elif args.ledger:
+                    print(encode(exammeter.inspect(args.ledger)), end="")
+                elif args.prompts:
+                    print(encode(examprompts.examples()), end="")
+                elif args.meter_calibrate:
+                    print(encode(examdriver.controls()), end="")
+                else:
+                    if examprompts.examples() != examiner.load(examiner.HERE/"prompts.json"):
+                        raise ValueError("draft prompts changed")
+                    if examdriver.controls() != examiner.load(examiner.HERE/"meter.json"):
+                        raise ValueError("dry-run ledger changed")
+                    print("Six fake-client scenarios and all draft prompts matched. No model calls or spending.")
+            elif args.attempt or args.history:
                 from oel import examattempt
                 if args.history:
                     print(encode(examattempt.history(args.history)), end="")

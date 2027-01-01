@@ -1,0 +1,182 @@
+(* Inspect local fake-client records and proposed prompt text as inert data.
+   The viewer never calls a provider, starts a process or evaluates prompt text. *)
+BeginPackage["OrbitEvolutionLab`MeteredDriver`"];
+MeteredDriverData::usage="MeteredDriverData[] validates the local fake-client run and proposed prompts.";
+MeteredDriverView::usage="MeteredDriverView[] opens the call ledger, paired attempts and exact prompt examples.";
+Begin["`Private`"];
+
+folder=ExpandFileName[FileNameJoin[{DirectoryName[$InputFileName],"..","examples","d2","examiner"}]];
+meterSHA="e83ebd3d7ad1ab5eeef0641defb846ab9d812f5d9df38896fd8893672e1cc5fe";
+promptsSHA="ecd0043667ea9342caafa4aa50750023c64852696df036cb41bd434c1cb1d6be";
+tabs={"Call ledger","Paired attempts","Prompt review"};
+scenarios={"normal"->"Normal","bad-json"->"Invalid JSON","cutoff"->"Cut off",
+  "missing-usage"->"Missing usage","cap"->"Insufficient funds","pilot"->"All four pairs"};
+examples={"initial"->"Initial rule","repair"->"Within an attempt",
+  "feedback"->"Earlier attempts","finder"->"Finder"};
+navy=RGBColor["#19364B"];teal=RGBColor["#006F6D"];violet=RGBColor["#58529A"];
+muted=RGBColor["#506675"];rust=RGBColor["#A34318"];mint=RGBColor["#DAF0EA"];
+sky=RGBColor["#EAF1F6"];apricot=RGBColor["#FCEBD9"];
+title[s_] := Style[s,Bold,navy,15];
+hint[s_] := Style[s,muted,12];
+mono[s_] := Style[s,FontFamily->"Menlo",12,navy];
+line[s_,w_:736] := Pane[s,ImageSize->w];
+note[s_,color_:sky] := Framed[line[s],FrameStyle->None,Background->color,FrameMargins->9];
+table[head_,rows_] := Grid[Prepend[rows,Style[#,Bold,navy,12]& /@ head],Alignment->{Left,Center},
+  Spacings->{1.5,.55},Background->{None,{sky,{White,GrayLevel[.97]}}}];
+
+(* Integer millionths of a dollar throughout. The input hold uses the whole
+   allowance, even if the local preflight count is much smaller. *)
+inputLimit["rule"]=12000;inputLimit["finder"]=8000;
+reserve[c_] := 2 inputLimit[c["kind"]]+10 c["maxOutput"];
+price[c_] := 2 c["inputTokens"]+10 c["outputTokens"];
+usd[v_Integer] := "$"<>ToString[Quotient[v,10^6]]<>"."<>IntegerString[Mod[v,10^6],10,6];
+showCount[Null] := "unknown";
+showCount[n_Integer] := n;
+values[{},_] := {};
+values[cs_,key_] := Lookup[cs,key];
+naturalQ[x_] := IntegerQ[x] && x>=0;
+usageQ[c_] := With[{u=Lookup[c,{"inputTokens","outputTokens","reasoningTokens"}]},
+  If[u==={Null,Null,Null},c["heldMicros"]===reserve[c] && c["chargedMicros"]===0,
+    AllTrue[u,naturalQ] && u[[3]]<=u[[2]] &&
+    u[[1]]===c["countedInput"] && u[[2]]<=c["maxOutput"] &&
+    c["chargedMicros"]===price[c] && c["heldMicros"]===0]];
+callQ[c_] := AssociationQ[c] && MemberQ[{"feedback","retry"},c["arm"]] &&
+  MemberQ[{"finder","rule"},c["kind"]] && StringQ[c["outcome"]] &&
+  AllTrue[Lookup[c,{"pair","turn","history","countedInput","maxOutput","reservedMicros",
+    "chargedMicros","heldMicros","availableMicros"}],naturalQ] &&
+  1<=c["pair"]<=4 && 1<=c["turn"]<=If[c["kind"]==="rule",4,1] &&
+  0<c["countedInput"]<=inputLimit[c["kind"]] && 0<c["maxOutput"]<=If[c["kind"]==="rule",24000,4000] &&
+  c["history"]<=If[c["kind"]==="rule" && c["arm"]==="feedback",c["pair"]-1,0] &&
+  c["reservedMicros"]===reserve[c] && usageQ[c];
+runQ[r_] := Module[{cs,free},
+  If[!AssociationQ[r] || !MemberQ[{"completed","halted"},r["status"]] ||
+    !StringQ[r["reason"]] || !AllTrue[Lookup[r,{"limitMicros","chargedMicros","heldMicros","availableMicros"}],naturalQ],
+    Return[False]];
+  cs=r["calls"];free=r["limitMicros"];
+  ListQ[cs] && AllTrue[cs,callQ] &&
+    AllTrue[cs,Function[c,free>=c["reservedMicros"] &&
+      (free=free-c["chargedMicros"]-c["heldMicros"])===c["availableMicros"]]] &&
+    free===r["availableMicros"] && Total[values[cs,"chargedMicros"]]===r["chargedMicros"] &&
+    Total[values[cs,"heldMicros"]]===r["heldMicros"] &&
+    (r["heldMicros"]===0 || (r["status"]==="halted" && Last[cs]["heldMicros"]===r["heldMicros"]))];
+attemptQ[cs_] := Module[{rules=Select[cs,#["kind"]==="rule"&],used},
+  used=values[rules,"outputTokens"];
+  Length[rules]>0 && values[rules,"turn"]===Range[Length[rules]] &&
+    Length[cs]<=Length[rules]+1 && Take[cs,Length[rules]]===rules &&
+    AllTrue[used,naturalQ] && values[rules,"maxOutput"]===24000-Most[Prepend[Accumulate[used],0]] &&
+    If[Length[cs]>Length[rules],Last[cs]["maxOutput"]===4000,True]];
+pilotQ[r_] := With[{cs=r["calls"]},
+  r["status"]==="completed" && r["limitMicros"]===3136000 && r["heldMicros"]===0 &&
+  And@@Flatten[Table[attemptQ[Select[cs,#["pair"]===p && #["arm"]===a&]],
+    {p,4},{a,{"feedback","retry"}}]]];
+validQ[d_] := AssociationQ[d] && d["version"]===1 && d["model"]==="gpt-6.2-sol" &&
+  d["spent"]===0 && d["approvedPairs"]===0 && MatchQ[d["runs"],{__Association}] &&
+  Sort[Lookup[d["runs"],"scenario"]]===Sort[Keys[scenarios]] && AllTrue[d["runs"],runQ] &&
+  pilotQ[run[d,"pilot"]] && run[d,"cap"]["calls"]==={} &&
+  AssociationQ[d["prompts"]] && AllTrue[Lookup[d["prompts"],Keys[examples]],
+    Function[p,AssociationQ[p] && AllTrue[Lookup[p,{"instructions","input"}],StringQ]]];
+read[file_,digest_] := With[{p=FileNameJoin[{folder,file}]},
+  If[FileType[p]===File && FileByteCount[p]<=2^22 && FileHash[p,"SHA256","HexString"]===digest,
+    Import[p,"RawJSON"],$Failed]];
+MeteredDriverData[] := Quiet@Check[Module[{d=read["meter.json",meterSHA],p=read["prompts.json",promptsSHA]},
+  If[!AssociationQ[d] || !AssociationQ[p],Return[$Failed]];
+  d=Append[d,"prompts"->p];If[TrueQ[validQ[d]],d,$Failed]],$Failed];
+
+run[d_,s_] := SelectFirst[d["runs"],#["scenario"]===s&];
+balances[r_,n_] := Module[{c=r["calls"][[n]],charged,held,free,v},
+  charged=Total[values[Take[r["calls"],n-1],"chargedMicros"]];
+  held=Total[values[Take[r["calls"],n-1],"heldMicros"]];
+  free=r["limitMicros"]-charged-held;v=c["reservedMicros"];
+  {{charged,held,free},{charged,held+v,free-v},
+   {charged+c["chargedMicros"],held+c["heldMicros"],c["availableMicros"]}}];
+bar[values_,cap_] := With[{ends=Prepend[Accumulate[values],0]/Max[1,cap]},
+  Graphics[Table[{{violet,rust,mint}[[k]],Rectangle[{ends[[k]],0},{ends[[k+1]],1}]},
+    {k,3}],PlotRange->{{0,1},{0,1}},PlotRangePadding->None,AspectRatio->0.058,ImageSize->245]];
+outcome[r_,c_] := Which[
+  c["heldMicros"]>0,note["The client did not report usage. Keep the whole amount on hold and stop. A zero charge here means the amount is unknown.",apricot],
+  r["scenario"]==="bad-json" && c["turn"]===1 && c["kind"]==="rule",note["The response was invalid JSON. The reported tokens still count against the budget.",apricot],
+  r["scenario"]==="cutoff",note["Generation stopped before the response was complete. The reported tokens still count.",apricot],
+  True,note[Row[{"After accounting for this call, ",Style[usd[c["reservedMicros"]-c["chargedMicros"]],Bold,teal],
+    " returns to the available balance. The fake client spent no money."}],mint]];
+ledger[r_,n_] := Module[{c,rows},
+  If[r["calls"]==={},Return[Column[{
+    title["The request stopped before dispatch"],
+    note[Row[{"The initial rule request needs a hold of ",mono[usd[264000]],". The balance falls short by ",mono[usd[264000-r["limitMicros"]]],". No call was made."}],apricot],
+    table[{"Limit","Calls","Charged","Held","Available"},
+      {{usd[r["limitMicros"]],0,usd[r["chargedMicros"]],usd[r["heldMicros"]],usd[r["availableMicros"]]}}],
+    line[hint[r["reason"]]]},Spacings->.9]]];
+  c=r["calls"][[n]];rows=balances[r,n];
+  Column[{
+    title[Row[{"Pair ",c["pair"],"    ·    ",Capitalize[c["arm"]],"    ·    ",Capitalize[c["kind"]]," ",c["turn"],
+      "    ·    ",Style[c["outcome"],If[c["heldMicros"]>0,rust,teal]]}]],
+    line[Row[{"Simulated limit   ",mono[usd[r["limitMicros"]]],Spacer[28],"Charged and held amounts below include earlier calls."}]],
+    table[{"Balance","Charged","Held","Available","Share of limit"},
+      MapThread[Function[{name,v},{name,Style[usd[v[[1]]],violet],Style[usd[v[[2]]],rust],
+        Style[usd[v[[3]]],teal],bar[v,r["limitMicros"]]}],{{"Before","Reserved","After"},rows}]],
+    table[{"This call","Input tokens","Output tokens","Of which reasoning","Simulated USD"},
+      {{"Preflight count",c["countedInput"],"—","—","—"},
+       {"Reservation",inputLimit[c["kind"]],c["maxOutput"],"included",usd[c["reservedMicros"]]},
+       {"Usage",showCount[c["inputTokens"]],showCount[c["outputTokens"]],showCount[c["reasoningTokens"]],
+         If[c["heldMicros"]>0,"unknown",usd[c["chargedMicros"]]]}}],
+    line[hint["The hold uses the full input allowance. Each million input tokens costs $2 in this simulation. Each million generated tokens costs $10, including reasoning."]],
+    outcome[r,c]
+  },Spacings->.78]];
+
+armCalls[r_,pair_,arm_] := Select[Range[Length[r["calls"]]],
+  Function[i,With[{c=r["calls"][[i]]},c["pair"]===pair && c["arm"]===arm]]];
+summary[r_,pair_,arm_] := With[{calls=r["calls"][[armCalls[r,pair,arm]]]},
+  With[{rules=Select[calls,#["kind"]==="rule"&]},
+    {Capitalize[arm],Length[rules],Max[Prepend[values[rules,"history"],0]],
+      Total[values[rules,"outputTokens"]],Length[calls]-Length[rules],usd[Total[values[calls,"chargedMicros"]]]}]];
+paired[r_,pair_,visit_] := Module[{selected},
+  selected=Sort[Join[armCalls[r,pair,"feedback"],armCalls[r,pair,"retry"]]];
+  Column[{
+    title[Row[{"Pair ",pair," of 4    ·    Scripted attempts"}]],
+    line["Both arms can use the compiler’s diagnostics during an attempt. The feedback arm can also see earlier attempts. A finder gets only its own rule’s check and the search instructions."],
+    table[{"Arm","Rule turns","Prior attempts","Rule output","Finders","Charged"},
+      summary[r,pair,#]& /@ {"feedback","retry"}],
+    line[hint["Prior attempts is the largest history count shown to any rule turn in this attempt. The rule turns share 24,000 output tokens. The finder has a separate 4,000."]],
+    table[{"Call","Arm","Stage","History","Max output","Used","Outcome"},
+      Table[With[{c=r["calls"][[k]],i=k},
+        {Button[Style[ToString[i],Bold,violet],visit[i],ImageSize->44],Capitalize[c["arm"]],
+          Row[{Capitalize[c["kind"]]," ",c["turn"]}],c["history"],c["maxOutput"],showCount[c["outputTokens"]],c["outcome"]}],
+        {k,selected}]],
+    note["Click a call number for its balance. The fake client supplies the answers, so a difference between arms here says nothing about the value of feedback."]
+  },Spacings->.78]];
+review[p_,example_,field_] := With[{s=p[example][field]},
+  Column[{
+    title[Row[{example/.examples,"    ·    ",Capitalize[field],"    ·    ",StringLength[s]," characters"}]],
+    line[Switch[example,
+      "initial","Read the starting request. Does any wording suggest a particular proof method?",
+      "repair","Look for the earlier draft and compiler feedback. Can the author locate the error?",
+      "feedback","Inspect the information from a prior attempt. Does it reveal a hidden table or hint?",
+      "finder","Check which parts of the proposed rule reach the finder. Does the request reveal a target?"]],
+    Framed[Pane[Style[s,FontFamily->"Menlo",FontSize->12,FontColor->navy,LineBreakWithin->False],
+      {734,290},Scrollbars->True,ImageSizeAction->"Scrollable"],FrameStyle->None,FrameMargins->10,Background->sky],
+    line[hint["Exact proposed text for review. Scroll to read it. The notebook never evaluates the text."]]
+  },Spacings->.7]];
+navigate[r_,i_,move_] := With[{n=Length[r["calls"]]},
+  If[n==0,hint["No calls"],Row[{Button["‹",move[Max[1,i-1]],ImageSize->32],
+    Slider[Dynamic[i,move],{1,Max[2,n],1},ImageSize->156,ContinuousAction->False,Enabled->(n>1)],
+    Button["›",move[Min[n,i+1]],ImageSize->32],hint[Row[{"Call ",i," of ",n}]]},Spacer[8]]]];
+panel[$Failed] := Column[{title["The saved rehearsal could not be verified."],
+  line["Use a complete checkout with matching metering and prompt files. No data have been evaluated."],mono[folder]}];
+panel[data_] := DynamicModule[{d=data,tab="Call ledger",scenario="normal",call=1,pair=1,ex="initial",field="input"},
+  Column[{
+    Row[{Style["FAKE CLIENT",Bold,teal],Spacer[16],hint["Paid calls   0     ·     Spent   $0.00     ·     Approved pairs   0"],Spacer[20],hint[data["model"]]}],
+    SetterBar[Dynamic[tab],tabs],
+    Dynamic[Switch[tab,
+      "Call ledger",Row[{PopupMenu[Dynamic[scenario,(scenario=#;call=1)&],scenarios],
+         navigate[run[d,scenario],call,(call=#)&]},Spacer[14]],
+      "Paired attempts",Row[{hint["Pair"],SetterBar[Dynamic[pair],Range[4]]},Spacer[9]],
+      "Prompt review",Row[{PopupMenu[Dynamic[ex],examples],SetterBar[Dynamic[field],{"instructions"->"Instructions","input"->"Input"}]},Spacer[12]]],
+      TrackedSymbols:>{tab,scenario,call}],
+    Dynamic[Switch[tab,
+      "Call ledger",ledger[run[d,scenario],call],
+      "Paired attempts",paired[run[d,"pilot"],pair,(scenario="pilot";call=#;tab="Call ledger")&],
+      "Prompt review",review[d["prompts"],ex,field]],TrackedSymbols:>{tab,scenario,call,pair,ex,field}],
+    Tooltip[hint["Local replay     ·     No external requests     ·     No approval or reserve access"],folder]
+  },Spacings->.8],UnsavedVariables:>{d}];
+MeteredDriverView[] := panel[MeteredDriverData[]];
+End[];
+EndPackage[];
