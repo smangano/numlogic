@@ -6,7 +6,7 @@ MeteredDriverView::usage="MeteredDriverView[] opens the call ledger, paired atte
 Begin["`Private`"];
 
 folder=ExpandFileName[FileNameJoin[{DirectoryName[$InputFileName],"..","examples","d2","examiner"}]];
-meterSHA="4ef97ba53785e0c2ae0a131c7ab9ff08b7e10cf95809914e41112a490bdf3270";
+meterSHA="8d497b84774716b5ee8e238026f90d1232e44a9f3325a2d39e5cae7c5cb9f8e1";
 promptsSHA="0fd6cfebe64be64d9f33b9516de2708367a89b6e4bc5ddfba6c6ab69c0b889fc";
 tabs={"Call ledger","Paired attempts","Prompt review"};
 scenarios={"normal"->"Normal","bad-json"->"Invalid JSON","cutoff"->"Cut off",
@@ -104,7 +104,7 @@ bar[values_,cap_] := With[{ends=Prepend[Accumulate[values],0]/Max[1,cap]},
     {k,3}],PlotRange->{{0,1},{0,1}},PlotRangePadding->None,AspectRatio->0.058,ImageSize->245]];
 outcome[r_,c_] := Which[
   c["heldMicros"]>0,note["The client did not report usage. Keep the whole amount on hold and stop. A zero charge here means the amount is unknown.",apricot],
-  r["scenario"]==="bad-json" && c["turn"]===1 && c["kind"]==="rule",note["The response was invalid JSON. The reported tokens still count against the budget.",apricot],
+  r["scenario"]==="bad-json" && c["turn"]===1 && c["kind"]==="rule",note["The next draft gets the malformed JSON and the parser error. This call still uses its reported tokens.",apricot],
   c["outcome"]==="incomplete",note["The draft ran out of tokens. The first rule turn used 12,000, leaving another 12,000 for repair. Advance one call to see the new draft.",apricot],
   c["kind"]==="finder" && c["outcome"]==="rejected",note[Row[{
     "The program failed the synthetic test. The next finder turn can use ",sharedOutput["finder"]-c["outputTokens"],

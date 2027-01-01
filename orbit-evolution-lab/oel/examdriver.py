@@ -13,21 +13,32 @@ SCENARIOS = ("normal", "bad-json", "cutoff", "missing-usage", "cap", "pilot")
 B = cal.BUDGET
 
 
-def _rule(text):
-    """Keep malformed completions out of Lean, even when partially parseable."""
+def _parse_rule(text):
+    """Return a complete rule or a local parser diagnostic, never a partial rule."""
     try:
         if len(text.encode()) > 65536:
-            return None
+            return None, "Rule JSON exceeds 64 KiB."
         obj = json.loads(text, object_pairs_hook=gate._object)
-        if (type(obj) is dict and set(obj) == {"check", "proof", "obligations"}
+        if not (type(obj) is dict and set(obj) == {"check", "proof", "obligations"}
                 and isinstance(obj["check"], str) and isinstance(obj["proof"], str)
                 and type(obj["obligations"]) is list
-                and all(isinstance(x, str) for x in obj["obligations"])
-                and len(trial._encode(obj)) <= 65536):
-            return obj
-    except (ValueError, RecursionError):
-        pass
-    return None
+                and all(isinstance(x, str) for x in obj["obligations"])):
+            return None, "Expected check and proof strings and an obligations array of strings."
+        if len(trial._encode(obj)) > 65536:
+            return None, "Encoded rule exceeds 64 KiB."
+        return obj, ""
+    except json.JSONDecodeError as err:
+        return None, f"JSON line {err.lineno}, column {err.colno}: {err.msg}"
+    except UnicodeError:
+        return None, "Rule contains invalid Unicode."
+    except RecursionError:
+        return None, "JSON nesting is too deep."
+    except ValueError as err:
+        return None, "Duplicate JSON key." if str(err) == "duplicate key" else "Invalid JSON value."
+
+
+def _rule(text):
+    return _parse_rule(text)[0]
 
 
 def _tokens(call):
@@ -88,19 +99,23 @@ def _attempt(bank, meter, pair, arm, history):
                 status = "context"
                 break
             left -= call["outputTokens"]  # Includes the provider's reasoning tokens.
-            obj = _rule(text) if call["outcome"] == "received" else None
+            obj, reason = (_parse_rule(text) if call["outcome"] == "received"
+                           else (None, "No complete rule object."))
             draft = dict(**_tokens(call), rule=obj)
             spec["turns"].append(draft)
             if obj is None:
                 state = "incomplete" if call["outcome"] == "incomplete" else "malformed"
-                note = dict(**_tokens(call), status=state, reason="No complete rule object.")
+                note = dict(**_tokens(call), status=state, reason=reason)
             else:
                 single = dict(pair=pair, arm=arm, turns=[draft])
                 compiled, session = trial._compile(bank, single, stack)
                 note = compiled["turns"][0]
             turns.append(note)
-            meter.verdict(call, note["status"])
             previous = dict(rule=obj, status=note["status"], reason=note["reason"])
+            if call["outcome"] == "received" and obj is None:
+                # Only expose this attempt's own complete but unparseable reply.
+                previous["raw"] = text
+            meter.verdict(call, note["status"])
             if session is not None:
                 status = "accepted"
                 break
@@ -183,6 +198,11 @@ def controls():
             _check(report, trial.history(path))
             if scenario == "pilot":
                 _check_prompts(exammeter.inspect(path)["calls"])
+            elif scenario == "bad-json":
+                request = exammeter.inspect(path)["calls"][1]["request"]
+                repair = json.loads(request["input"].split("Previous draft in this attempt\n")[-1])
+                if repair.get("raw") != '{"check":' or "JSON line 1" not in repair.get("parser", ""):
+                    raise RuntimeError("missing JSON repair details")
             runs.append(report)
     return dict(version=2, model=B["model"], spent=0, approvedPairs=0, runs=runs)
 

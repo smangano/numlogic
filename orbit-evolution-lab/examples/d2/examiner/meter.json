@@ -55,9 +55,9 @@
       "status": "completed",
       "reason": "end of simulated schedule",
       "limitMicros": 448000,
-      "chargedMicros": 25780,
+      "chargedMicros": 25826,
       "heldMicros": 0,
-      "availableMicros": 422220,
+      "availableMicros": 422174,
       "calls": [
         {
           "arm": "feedback",
@@ -78,12 +78,12 @@
         },
         {
           "arm": "feedback",
-          "availableMicros": 425686,
-          "chargedMicros": 18776,
-          "countedInput": 1388,
+          "availableMicros": 425640,
+          "chargedMicros": 18822,
+          "countedInput": 1411,
           "heldMicros": 0,
           "history": 0,
-          "inputTokens": 1388,
+          "inputTokens": 1411,
           "kind": "rule",
           "maxOutput": 23920,
           "outcome": "accepted",
@@ -95,7 +95,7 @@
         },
         {
           "arm": "feedback",
-          "availableMicros": 422220,
+          "availableMicros": 422174,
           "chargedMicros": 3466,
           "countedInput": 1133,
           "heldMicros": 0,

@@ -74,8 +74,28 @@ class Driver(unittest.TestCase):
             r = driver.simulate(self.path, "bad-json", bank=object())
         self.assertEqual([c["outcome"] for c in r["calls"]], ["malformed"]*4)
         self.assertEqual([c["maxOutput"] for c in r["calls"]], [12000, 23920, 23840, 23760])
-        self.assertIn("Previous draft", client.requests[-1]["input"])
+        repair = json.loads(client.requests[-1]["input"].split("Previous draft in this attempt\n")[1])
+        self.assertEqual(repair["raw"], '{"check":')
+        self.assertIn("JSON line 1, column 10", repair["parser"])
         self.assertEqual(trial.history(self.path)[0]["outcome"]["status"], "unproved")
+
+    def test_newline_in_rule_preserves_own_draft_only_for_repair(self):
+        rule = gate.load(examsearch.CLAUDE_RULE)
+        good = json.dumps(rule, ensure_ascii=False)
+        bad = good.replace("\\n", "\n", 1)
+        self.assertEqual(driver._rule(good), rule)
+        obj, reason = driver._parse_rule(bad)
+        self.assertIsNone(obj)
+        self.assertIn("Invalid control character", reason)
+        prev = dict(rule=obj, status="malformed", raw=bad, reason=reason)
+        repair = examprompts.rule(2, 15000, previous=prev)["input"]
+        data = json.loads(repair.split("Previous draft in this attempt\n")[1])
+        self.assertEqual((data["raw"], data["parser"]), (bad, reason))
+        self.assertEqual(examprompts._draft(prev, current=False), {"status": "malformed"})
+        prev["raw"] = "λ"*32000
+        clipped = examprompts._draft(prev, current=True)["raw"]
+        self.assertIn("[omitted]", clipped)
+        self.assertLess(len(clipped.encode()), 9600)
 
     def test_finder_repair_gets_only_synthetic_error_before_freeze(self):
         # The target would reject even the revised program. That outcome

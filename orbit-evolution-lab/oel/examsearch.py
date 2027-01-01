@@ -85,16 +85,26 @@ def _find(runner, source, code):
 
 
 def _diagnosis(source, error):
-    """Only report error headers in the submitted source, never the wrapper or stdout."""
+    """Keep each submitted error and its continuation lines up to the next diagnostic."""
     start = _IMPORTS.count(b"\n")
     last = start + source.count(b"\n") + 1
-    headers = []
+    lines = []
+    active = False
     for line in str(error).splitlines():
-        match = re.fullmatch(r"Search\.lean:(\d{1,8}):(\d{1,8}): error(?:\([\w.]+\))?: (.*)", line)
-        if match and start < int(match[1]) <= last:
-            headers.append(f"submission.finder:{int(match[1])-start}:{match[2]}: error: {match[3]}")
-    if headers:
-        return "\n".join(headers)[:2000]
+        # Stop even at a warning, an imported module's message or the
+        # synthetic wrapper. None of their continuation lines belongs here.
+        if re.match(r"^(?:.*\.lean:\d+:\d+:|(?:error|warning|info)(?:\([\w.]+\))?:)", line):
+            header = re.fullmatch(r"Search\.lean:(\d{1,8}):(\d{1,8}): error(?:\([\w.]+\))?: ?(.*)", line)
+            active = header is not None and start < int(header[1]) <= last
+            if active:
+                line = f"submission.finder:{int(header[1])-start}:{header[2]}: error: {header[3]}"
+        if any(token in line for token in ("aborting evaluation", "#eval", "export.terms", "IO.FS.writeFile")):
+            active = False
+        if active and line.strip():
+            lines.append(line)
+    if lines:
+        # The prompt builder also filters each line for paths and data.
+        return "\n".join(lines)[:2000]
     if error.status == "resource":
         return "The finder exceeded a resource limit."
     return ("The synthetic check failed. Verify the name and type of search and "

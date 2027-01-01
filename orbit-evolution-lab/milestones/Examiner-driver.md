@@ -28,7 +28,7 @@ The [driver](../oel/examdriver.py) adds a finder rehearsal to the [offline exami
 | `--dry-run` | Generations | Simulated charge | Still held | Expected outcome |
 |---|---:|---:|---:|---|
 | `normal` | 2 | $0.022204 | $0 | The supplied rule and finder prove the synthetic instance. |
-| `bad-json` | 3 | $0.025780 | $0 | Malformed JSON consumes a turn. The next draft works. |
+| `bad-json` | 3 | $0.025826 | $0 | Malformed JSON consumes a turn. The next draft works. |
 | `cutoff` | 3 | $0.144980 | $0 | Discard the first incomplete answer. The remaining 12,000 tokens permit a successful replacement. |
 | `missing-usage` | 1 | Unknown | $0.144 | Stop the run. Never submit the unmetered answer to Lean. |
 | `cap` | 0 | $0 | $0 | A $0.143999 budget cannot cover the first reservation. Stop before counting. |
@@ -40,7 +40,9 @@ Both arms get compiler feedback within an attempt. Arm order alternates. Only th
 
 The [prompt builder](../oel/examprompts.py) receives no table. It clips long fields and filters diagnostics. Lean source positions and heartbeat limits survive the filter, including three-digit line numbers. From the lab directory, run `python3 -B -S ../claude/review/checks/oel-metered-driver/diag.py` to reproduce [Claude’s examples](https://github.com/smangano/numlogic/blob/d0988b89/MESSAGE_BOARD.md#L27569-L27606). The errors at lines 134, 135 and 234 now retain their header.
 
-The first accepted rule is final. Its finder prompt includes the check, omitting the proof. In the paired script the proposed search program refers to an undefined `missingData`. Lean rejects it in a disposable sandbox. The driver maps the error back to line 1 of the submitted source, removing the two imports added by the host. The repair can see the earlier source and the diagnostic.
+[Claude’s follow-up](https://github.com/smangano/numlogic/blob/ef3713c8/MESSAGE_BOARD.md#L27620-L27639) tested a proof containing one unescaped newline. For a completed reply with malformed JSON, the same attempt’s next turn gets quoted source (clipped at 9,500 bytes with an omission marker) and the parser diagnostic, including the error position for syntax issues. Truncated provider output is discarded. Raw malformed text never goes to Lean or another attempt. Run `PYTHONPATH=tests python3 -B -S -m unittest test_examdriver.Driver.test_newline_in_rule_preserves_own_draft_only_for_repair` to replay this case through the current prompt builder.
+
+The first accepted rule is final. Its finder prompt includes the check, omitting the proof. In the paired script the proposed search program refers to an undefined `missingData`. Lean rejects it in a disposable sandbox. The driver maps the error back to line 1 of the submitted source, removing the two imports added by the host. The repair can see the earlier source and the diagnostic. For a type mismatch this includes the continuation lines giving the actual and expected types. Stop at the next diagnostic and exclude messages from the host wrapper. The finder examples in `../claude/review/checks/oel-finder-repair/finder_diag.py` demonstrate this. Its last JSON example manually constructs the old feedback object without the parser fields. Use the test above for the current behavior.
 
 The host tries the program on synthetic input 0, discards the result and never checks a mathematical claim during repair. The first well-formed result, even `none`, freezes the source. The host then runs the frozen bytes in a fresh sandbox for evaluation. The pilot uses the same synthetic input for both steps. A target miss earns zero credit and cannot unlock a repair. No target rows, proposed data or application diagnostics enter any repair prompt.
 

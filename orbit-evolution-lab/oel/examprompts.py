@@ -119,6 +119,7 @@ def _diagnostics(reason):
         if not line.isprintable() or _PRIVATE.search(line):
             continue
         body = _HEARTBEATS.sub("", _POSITION.sub("", line))
+        body = re.sub(r"\?m\.\d+\b", "", body)  # Lean metavariable identifier
         if not re.search(r"\d{3,}", body):
             lines.append(line)
     return _clip("\n".join(lines), 2000)
@@ -137,6 +138,9 @@ def _draft(item, *, current):
         obligations = obj.get("obligations")
         if type(obligations) is list:
             out["obligations"] = [_clip(s, 400) for s in obligations[:4] if type(s) is str]
+    if current and status == "malformed" and type(item.get("raw")) is str:
+        # The last raw reply is quoted as data and never enters older history.
+        out.update(raw=_clip(item["raw"], 9500), parser=_clip(item.get("reason"), 300))
     if current and status in ("rejected", "resource"):
         # Only the latest rule turn can contribute diagnostics. No evidence
         # errors, data, search logs, counts or target names are forwarded.

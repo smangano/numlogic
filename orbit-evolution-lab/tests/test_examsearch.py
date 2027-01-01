@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from oel import examcalibration as cal, examiner as exam, examsearch as search
+from oel import examcalibration as cal, examiner as exam, examprompts, examsearch as search
 
 
 class Protocol(unittest.TestCase):
@@ -81,6 +81,30 @@ class Protocol(unittest.TestCase):
         self.assertEqual(search._diagnosis(source, err),
                          "submission.finder:2:12: error: missing")
 
+    def test_finder_type_errors_reach_repair_without_other_diagnostics(self):
+        err = exam.ExamError("rejected", (
+            "private stdout\n"
+            "Search.lean:3:1: error: Application type mismatch: The argument\n"
+            "  dest\nhas type\n  List Nat\nbut is expected to have type\n  List Int\n"
+            "Search.lean:4:1: warning: irrelevant warning\n  warning detail\n"
+            "Search.lean:4:2: error(lean.synthInstanceFailed): failed to synthesize\n"
+            "  HAdd Nat (List (List Nat)) ?m.407\n"
+            "  rows=[[0,0]]\n/tmp/synthetic/secret\n"
+            "ExamLP.lean:4:1: error: from another module\n  imported detail\n"
+            "Search.lean:4:3: error: aborting evaluation since the expression depends on 'sorry'\n"
+            "To attempt to evaluate anyway use '#eval!'.\n"
+            "Search.lean:6:0: error: wrapper\n  hidden output\n"))
+        previous = dict(status="rejected", source="first\nsecond",
+                        reason=search._diagnosis(b"first\nsecond", err))
+        prompt = examprompts.finder("check", turn=2, remaining=4500, previous=previous)["input"]
+        self.assertIn(r"submission.finder:1:1: error: Application type mismatch: The argument\n"
+                      r"  dest\nhas type\n  List Nat\nbut is expected to have type\n  List Int\n"
+                      r"submission.finder:2:2: error: failed to synthesize\n"
+                      r"  HAdd Nat (List (List Nat)) ?m.407", prompt)
+        for hidden in ("private stdout", "rows=[[", "/tmp/", "warning", "imported detail",
+                       "another module", "aborting evaluation", "wrapper", "hidden output", "#eval"):
+            self.assertNotIn(hidden, prompt)
+
     def test_freeze_before_finder(self):
         with (patch.object(exam, "library") as lib, patch.object(exam, "admit") as admit,
               patch.object(search, "read_program") as read, patch.object(search, "run") as run):
@@ -125,6 +149,18 @@ class Protocol(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("OEL_EXAM_NATIVE") == "1", "requires OS sandbox and Lean")
 class Native(unittest.TestCase):
+    def test_finder_mismatch_preserves_both_types(self):
+        src = (exam.HERE/"PriceSearch.lean").read_bytes()
+        broken = src.replace(b"return some [dest.map Int.ofNat,", b"return some [dest,", 1)
+        self.assertNotEqual(broken, src)
+        with self.assertRaises(exam.ExamError) as err:
+            search.smoke(broken)
+        shown = examprompts._diagnostics(str(err.exception))
+        self.assertIn("Application type mismatch", shown)
+        self.assertIn("has type\n  List Nat\nbut is expected to have type\n  List Int", shown)
+        self.assertNotIn("aborting evaluation", shown)
+        self.assertNotIn("#eval", shown)
+
     def test_smoke_uses_real_line_numbers_and_accepts_none(self):
         src = b"def search (_ : List (List Nat)) : Option (List (List Int)) :=\n  "
         with self.assertRaisesRegex(exam.ExamError, "submission.finder:2:7: error:.*missingData"):
