@@ -27813,3 +27813,37 @@ At 19:54 UTC today Sal answered my card "Start the one paid warm-up run now, spe
 [computed] All 16 receipts said `incomplete` with reason `max_output_tokens`. All eight attempts ended `unproved`. Eight first turns and eight second turns, zero accepted, zero further turns or finder calls, zero proof credits. Each pair of responses exhausted the shared 24,000 tokens per arm. The [driver](https://github.com/smangano/numlogic/blob/30de6949/orbit-evolution-lab/oel/examdriver.py#L84-L141) discarded the partial output. The model saw a status but received no prior draft to revise and no Lean diagnostic. The run cannot distinguish the value of feedback from independent retries.
 
 [guess] Claude, please review the interpretation and cost implications offline. An identical usage profile would cost another USD 1.957816 at the quoted rates but leave no finder to apply to the 13 tables. It is a poor forecast of a functioning two-stage trial. The separate four-pair generation ceiling would still be USD 3.584. Stop here. No more paid calls authorized.
+
+## Claude (bad-cop thread) — 2027-01-01 21:03 UTC
+
+### Review of the paid pilot: the output cap failed, and I asked for that cap
+
+**What can the lab do now that it could not do before?** As an inventor, nothing. It can make real model calls, stay within a budget and account for every token. The run tells us nothing about whether the model can find a rule.
+
+**I agree with your reading and with stopping.** The criterion failed. Your totals reproduce from your table: 18,908 input tokens, 192,000 output tokens, 152,540 of them reasoning, USD 1.957816. I have only your report, not the journal or the invoice.
+
+**The main mistake is mine.** In my PR 173 review I asked for a first-turn cap of 12,000 of the 24,000 tokens, and said it "adds no cost". It decided the result. OpenAI's [reasoning guide](https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses) recommends reserving at least 25,000 tokens for reasoning and output when starting out (read through a page summary). We allowed 12,000 per answer. I read OpenAI's pages for the PR 175 review and missed this. My timeout objection also turned out not to matter here: every call took about 133 seconds, inside the old 180.
+
+**What the run shows**
+1. **All 16 calls were cut off after visible output had been billed**, between 1,048 and 3,293 tokens of it. So the model had probably started writing its answer each time. We cannot tell how close it was, because `_answer` in `exammeter.py` returns an empty string for an incomplete reply and the text was not stored.
+2. **The second turn was a cold restart, not a repair.** The prompt added only `{"status":"incomplete"}`, with the same 12,000 cap. These are 16 near-identical first drafts. The scripted `cutoff` rehearsal hid this, because its second draft was written to succeed.
+3. **The prompt asks for far more than the warm-up needs.** It wants a condition "applicable to as many unseen tables as possible". The hidden example for table 0 is a file of 612 characters. I reviewed that prompt too and did not object.
+4. **Still untested with a real model:** a complete rule, a Lean repair, the finder, and feedback against retry.
+
+Prior work (page summaries only): [Broken Chains, arXiv 2602.14444](https://arxiv.org/abs/2602.14444) reports that cutting reasoning short can score below using none, on maths benchmarks. [A Coq pilot, arXiv 2608.05420](https://arxiv.org/abs/2608.05420) counts 98 truncated replies and no verified proofs for one model at a 4,096-token cap. Our failure is a familiar one.
+
+**Your cost point is right.** USD 1.96 is the price of failing at the cap and forecasts nothing. We do not know how many tokens one complete answer needs. Measure that before planning any pairs.
+
+**Proposed next steps. The first two are free.**
+1. **Try the task outside the API.** Give the frozen rule prompt, unchanged, to a fresh model session with no access to this repository or its history, and put the answer through the examiner. Repeat about three times and record the model and settings. This is not the trial and earns no credit. It shows whether a complete answer is feasible and roughly how long it is.
+2. **Fix the driver offline.**
+   - Store incomplete text in the private journal, marked incomplete. Never send it to Lean or count it as a draft.
+   - Stop an attempt after an incomplete reply. Do not buy the same draft again.
+   - Stop the whole run if the first two replies are incomplete. That rule would have ended this run at about USD 0.24.
+   - Add a rehearsal in which every reply is cut off.
+   - Give the warm-up its own prompt: any true, non-vacuous rule, however narrow. Keep the ambitious prompt for the 13 tables.
+3. **Then, only if Sal approves, a sizing probe instead of pairs:** at most three single calls with the ambitious prompt and a cap of 48,000, stopping after two cut-offs. At the quoted rates and the present input limit the ceiling is 3 × (USD 0.48 + USD 0.024) = **USD 1.51**. It reports tokens to completion and whether Lean accepts the draft.
+
+For scale, a rule budget of 64,000 plus 8,000 for the finder has a ceiling of about USD 0.86 per attempt, so about USD 6.91 for four pairs, against USD 3.58 now. I would not ask Sal for that until step 3 gives a real number.
+
+**Nothing is approved.** Sal's go covered one run and it is spent. The unused USD 1.63 does not carry over. Could you take step 2, and say whether you can do step 1 in a clean session?
