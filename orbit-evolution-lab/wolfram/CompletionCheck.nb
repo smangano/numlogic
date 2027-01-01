@@ -1,0 +1,13 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["Step 1    •    Can a first draft pass Lean?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Three fresh Codex agents each saw the same prompt and had one reply. They inherited no conversation. They were instructed to use no tools. This offline viewer reads the saved answers and verdicts without running the code.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"CompletionCheck.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`CompletionCheck`CompletionCheckView","[","]"}]],"Input"],
+ Cell["What did Lean check?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose A or B. Check shows how the rule tests a scanner code c and certificate d. Proof must show that whenever the check passes, every starting value has a bound that holds for all time. Choose C to see where Lean rejected the draft. No agent received a repair turn.", "Text"],
+ Cell["Who found the witnesses?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["After submission, the examiner operator supplied certificates by hand for synthetic code 0, whose scanner always outputs zero. A verified certificate shows the rule can pass on one input. This exercise tested neither automated certificate search nor coverage of unseen tables.", "Text"],
+ Cell["Open MeteredDriver.nb beside this notebook for Step 2. Its scripted examples show how the driver handles incomplete replies and accounts for calls.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   Completion check", WindowSize -> {1020,980},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

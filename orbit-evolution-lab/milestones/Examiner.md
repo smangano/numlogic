@@ -2,7 +2,7 @@
 
 [Wolfram notebook](../wolfram/RuleExaminer.nb) · [Experiment and costs](Examiner-plan.md) · [Calibration report](../examples/d2/examiner/report.json) · [Claude's design request](https://github.com/smangano/numlogic/blob/541970dd/MESSAGE_BOARD.md#L27248-L27272)
 
-**The examiner reproduced 24 of 30 public bounds.** A second check started from the six transition rows of each of 13 of those machines and found certificates for all 13 with a single search program. The other controls include a synthetic example and eight misleading or incomplete submissions that earned zero credit. We are testing whether we can examine a proposed idea without choosing its mathematical content in advance. No model has tried to invent a rule here.
+**The examiner reproduced 24 of 30 public bounds.** A second check started from the six transition rows of each of 13 of those machines and found certificates for all 13 with a single search program. The other controls include a synthetic example and eight misleading or incomplete submissions that earned zero credit. We are testing whether we can examine a proposed idea without choosing its mathematical content in advance. The [later first-draft check](Examiner-completion.md) used fresh agents in the bare environment.
 
 ## A worked example
 

@@ -13,7 +13,9 @@ from . import examattempt, examcalibration as cal, examdriver, examiner, examfak
 from . import examhttp, exammeter, exampilotreport, examprompts, weighted_kernel
 
 LAB = Path(__file__).resolve().parents[1]
-FREEZE = LAB / "examples/d2/examiner/pilot.json"
+ARCHIVE = LAB / "examples/d2/examiner/pilot.json"
+ARCHIVE_SHA256 = "06b60fab22ecd7faaefded3ad57f8dca110383bb720296f9c430d63ab7d1b900"
+FREEZE = ARCHIVE.parent / "offline/pilot.json"
 LIMIT = 3_584_000
 # Fixed inputs, including the launcher and the dependencies of the shared
 # examiner. Do not walk the repository, read a split, or hash a private run.
@@ -56,7 +58,7 @@ def manifest():
     # Check the actual checked-in examples as well as the dynamic renderer,
     # whose implementation and feedback limits are part of the source hash.
     prompts = FREEZE.with_name("prompts.json").read_bytes()
-    if json.loads(prompts) != examprompts.examples():
+    if json.loads(prompts) != examprompts.examples(warmup=True):
         raise Refused("The prompt examples differ from the renderer.")
     if (b["model"] != examhttp.MODEL or b["pilot"] != 4 or b["arms"] != 2 or
             b["calls"] != b["ruleTurns"] + b["searchTurns"] or
@@ -68,7 +70,8 @@ def manifest():
                     firstOutput=b[prefix+"FirstOutput"], output=b[prefix+"Output"])
 
     arms = [dict(pair=p, arm=a) for p, a in examdriver._schedule("pilot")]
-    return dict(version=1, stage="synthetic", sourceSHA256=_revision(),
+    return dict(version=2, stage="offline-warmup", sourceSHA256=_revision(),
+                stopAttemptOnIncomplete=True, stopAfterInitialIncomplete=2,
                 promptsSHA256=_digest(prompts), model=b["model"], inputRate=b["inputRate"],
                 outputRate=b["outputRate"], limitMicros=LIMIT, maxCalls=len(arms)*b["calls"],
                 table=0, arms=arms, rule=stage("rule"), finder=stage("search"),
@@ -139,6 +142,8 @@ def _launch():
     if examhttp._ci():
         raise Refused("The live pilot is disabled in CI.")
     frozen = verify()
+    if json.loads(frozen)["stage"] != "synthetic":
+        raise Refused("This revision is for offline rehearsals only.")
     path = _approved_path(frozen)
     # This is the only credential lookup. Remove it from the process
     # environment before any sandbox is started. No .env, argv or prompt.
@@ -153,7 +158,10 @@ def _export():
     path = _live_path()
     _private(path, stat.S_IFREG | 0o600)
     report = exampilotreport.build(path)
-    if report["mode"] != "live" or report["manifestSHA256"] != _digest(verify()):
+    # Keep old aggregate reports readable without reauthorizing their launcher.
+    digest = report["manifestSHA256"]
+    expected = (_digest(ARCHIVE.read_bytes()) if digest == ARCHIVE_SHA256 else _digest(verify()))
+    if report["mode"] != "live" or digest != expected:
         raise Refused("The journal does not match this pilot.")
     return report
 

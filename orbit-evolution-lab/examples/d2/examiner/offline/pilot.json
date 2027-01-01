@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "stage": "offline-warmup",
+  "sourceSHA256": "6ac97aa47ee2b50ac5d93c33934018f038e2b6ba694e7b2e5365ac9d8df7ce08",
+  "stopAttemptOnIncomplete": true,
+  "stopAfterInitialIncomplete": 2,
+  "promptsSHA256": "a4a319529f58411f86645092ae446b2d8ec3d7720308e44c03c4c9ff1bc1c5d1",
+  "model": "gpt-6.2-sol",
+  "inputRate": 2,
+  "outputRate": 10,
+  "limitMicros": 3584000,
+  "maxCalls": 48,
+  "table": 0,
+  "arms": [
+    {
+      "pair": 1,
+      "arm": "feedback"
+    },
+    {
+      "pair": 1,
+      "arm": "retry"
+    },
+    {
+      "pair": 2,
+      "arm": "retry"
+    },
+    {
+      "pair": 2,
+      "arm": "feedback"
+    },
+    {
+      "pair": 3,
+      "arm": "feedback"
+    },
+    {
+      "pair": 3,
+      "arm": "retry"
+    },
+    {
+      "pair": 4,
+      "arm": "retry"
+    },
+    {
+      "pair": 4,
+      "arm": "feedback"
+    }
+  ],
+  "rule": {
+    "turns": 4,
+    "input": 12000,
+    "firstOutput": 12000,
+    "output": 24000
+  },
+  "finder": {
+    "turns": 2,
+    "input": 8000,
+    "firstOutput": 4000,
+    "output": 8000
+  },
+  "transport": {
+    "host": "api.openai.com",
+    "countPath": "/v1/responses/input_tokens",
+    "createPath": "/v1/responses",
+    "timeoutSeconds": 900,
+    "maxRetries": 0,
+    "cache": "explicit-no-breakpoints",
+    "reasoning": "medium",
+    "tier": "default",
+    "format": "text"
+  },
+  "toolchain": "leanprover/lean4:v4.29.0"
+}

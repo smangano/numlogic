@@ -199,7 +199,10 @@ def library(controls=False):
                 for name in CONTROLS:
                     _build(runner, name, (LEAN / (name+".lean")).read_bytes())
                 modules.extend(CONTROLS)
-            _build(runner, "ExamBank", f"import {modules[-1]}\n")
+            # Growth imports Pump, but neither imports Bound. Include all
+            # advertised modules, including finite_max in the bare bank.
+            imports = [*CORE, CONTROLS[-1]] if controls else CORE
+            _build(runner, "ExamBank", "".join(f"import {name}\n" for name in imports))
             for name in ("ExamExport", "ExamReplay"):
                 _build(runner, name, helper(name))
             _replay(runner, [*modules, "ExamBank", "ExamExport", "ExamReplay"])

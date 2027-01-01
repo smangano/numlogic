@@ -76,9 +76,10 @@ def main():
     from oel.examdriver import SCENARIOS
     mode.add_argument("--dry-run", choices=SCENARIOS, help="exercise the fake Responses client offline")
     mode.add_argument("--ledger", type=Path, help="inspect a dry-run ledger and request journal")
-    mode.add_argument("--prompts", action="store_true", help="print the five draft prompt examples")
+    mode.add_argument("--prompts", action="store_true", help="print the original broad rule and finder prompts")
+    mode.add_argument("--warmup-prompts", action="store_true", help="print the synthetic warm-up prompts")
     mode.add_argument("--meter-calibrate", action="store_true", help="print a fresh synthetic meter report")
-    mode.add_argument("--meter-audit", action="store_true", help="recheck prompts and all six client scenarios")
+    mode.add_argument("--meter-audit", action="store_true", help="recheck prompts and all seven client scenarios")
     mode.add_argument("--attempt", type=Path, help="replay a local transcript of up to four Lean turns")
     mode.add_argument("--history", type=Path, help="inspect a local attempt journal without running Lean")
     exam.add_argument("--journal", type=Path, help="local SQLite journal required for --attempt or --dry-run")
@@ -265,7 +266,8 @@ def main():
             if (args.bare or args.expect_digest is not None or args.evidence or
                     args.table is not None or args.rung) and not args.rule:
                 parser.error("submission options require --rule")
-            if args.dry_run or args.ledger or args.prompts or args.meter_calibrate or args.meter_audit:
+            if (args.dry_run or args.ledger or args.prompts or args.warmup_prompts
+                    or args.meter_calibrate or args.meter_audit):
                 from oel import examdriver, exammeter, examprompts
                 if args.dry_run:
                     report = examdriver.simulate(args.journal, args.dry_run)
@@ -274,16 +276,18 @@ def main():
                         sys.exit(1)
                 elif args.ledger:
                     print(encode(exammeter.inspect(args.ledger)), end="")
-                elif args.prompts:
-                    print(encode(examprompts.examples()), end="")
+                elif args.prompts or args.warmup_prompts:
+                    print(encode(examprompts.examples(warmup=args.warmup_prompts)), end="")
                 elif args.meter_calibrate:
                     print(encode(examdriver.controls()), end="")
                 else:
                     if examprompts.examples() != examiner.load(examiner.HERE/"prompts.json"):
                         raise ValueError("draft prompts changed")
+                    if examprompts.examples(warmup=True) != examiner.load(examiner.HERE/"offline/prompts.json"):
+                        raise ValueError("warm-up prompts changed")
                     if examdriver.controls() != examiner.load(examiner.HERE/"meter.json"):
                         raise ValueError("dry-run ledger changed")
-                    print("Six fake-client scenarios and all draft prompts matched. No model calls or spending.")
+                    print("Seven fake-client scenarios and all draft prompts matched. No model calls or spending.")
             elif args.attempt or args.history:
                 from oel import examattempt
                 if args.history:
