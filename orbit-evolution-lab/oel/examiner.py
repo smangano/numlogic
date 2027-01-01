@@ -22,15 +22,22 @@ CONTROLS = ("OELPrice", "D222dWindow", "D222cCore", "D222cTrie", "D222cCheck", "
 RULES = ("price", "block", "combined")
 FLAGS = ["lean", "-DwarningAsError=true"]
 # No user strings interpolated here, even for the untrusted front end.
-FRONT = """import ExamBank
+# Leave warnings fatal for genuine proof issues. Silence style linters only
+# on submitted terms. Trusted builds and evidence replay stay strict.
+_FRONT = """import ExamBank
 import ExamExport
 open SmallMachineSlow
 namespace Submitted
 
 set_option autoImplicit false
+set_option linter.all false
 set_option maxHeartbeats 1000000
 def check : Nat → List (List Int) → Bool := submitted% "check"
-theorem sound : ∀ c d, check c d = true → ∀ x : Nat, ∃ b : Nat, ∀ t : Nat, run c x t ≤ b :=
+"""
+FRONT_CHECK = _FRONT + """end Submitted
+run_elab ExamExport.writeCheck
+"""
+FRONT = _FRONT + """theorem sound : ∀ c d, check c d = true → ∀ x : Nat, ∃ b : Nat, ∀ t : Nat, run c x t ≤ b :=
   submitted% "proof"
 
 end Submitted
@@ -77,21 +84,25 @@ def proposal(obj):
     if obj["obligations"]:
         raise ExamError("debt", "unresolved premises, no credit")
     for key in ("check", "proof"):
-        t = obj[key]
-        if type(t) is not str or not t.strip() or any(
-                not c.isprintable() and c not in "\n\t" for c in t):
-            raise ExamError("rejected", "expected a printable Lean term")
-        # Early diagnostics only. The security boundary is the sandbox plus
-        # reconstruction against fixed types, never text screening.
-        if re.search(r"\b(axiom|sorry|admit|native_decide|unsafe|run_tac|run_elab|"
-                     r"set_option|import|initialize|elab|macro|syntax|extern)\b|#", t):
-            raise ExamError("rejected", "commands, added axioms and native evaluation are unavailable")
-    if re.search(r"\b(classical|Classical|noncomputable)\b", obj["check"]):
-        raise ExamError("rejected", "the test must compute on finite data")
+        screen_term(key, obj[key])
     return obj
 
 
-def _graph(graph):
+def screen_term(key, t):
+    """Apply identical syntax restrictions to proof and diagnostic submissions."""
+    if type(t) is not str or not t.strip() or any(
+            not c.isprintable() and c not in "\n\t" for c in t):
+        raise ExamError("rejected", "expected a printable Lean term")
+    # Early diagnostics only. The security boundary is the sandbox plus
+    # reconstruction against fixed types, never text screening.
+    if re.search(r"\b(axiom|sorry|admit|native_decide|unsafe|run_tac|run_elab|"
+                 r"set_option|import|initialize|elab|macro|syntax|extern)\b|#", t):
+        raise ExamError("rejected", "commands, added axioms and native evaluation are unavailable")
+    if key == "check" and re.search(r"\b(classical|Classical|noncomputable)\b", t):
+        raise ExamError("rejected", "the test must compute on finite data")
+
+
+def _graph(graph, *, count=2):
     """Bound untrusted index arithmetic and depth before feeding Lean's decoder."""
     def nat(i, hi):
         if type(i) is not int or not 0 <= i < hi:
@@ -99,7 +110,7 @@ def _graph(graph):
     def require(ok):
         if not ok:
             raise ExamError("rejected", "invalid proof graph")
-    require(type(graph) is list and len(graph) == 2)
+    require(count in (1, 2) and type(graph) is list and len(graph) == count)
     for root in graph:
         require(type(root) is list and len(root) == 2)
         index, rows = root
@@ -213,12 +224,17 @@ def evidence(case):
     c, rows = case["code"], case["data"]
     if type(c) is not int or c not in {0, 27736, *(t["code"] for t in d222tasks.check()["tasks"])}:
         raise ExamError("rejected", "use a public calibration table or a synthetic control")
+    return c, validate_data(rows)
+
+
+def validate_data(rows):
+    """Enforce integer and shape limits, independent of the target allowlist."""
     if (type(rows) is not list or len(rows) > 4096 or
             any(type(row) is not list or len(row) > 4096 for row in rows) or
             sum(map(len, rows)) > 16384 or
             any(type(x) is not int or abs(x) >= 2**63 for row in rows for x in row)):
         raise ExamError("rejected", "expected bounded rows of signed integers")
-    return c, rows
+    return rows
 
 
 def apply(session, cases):

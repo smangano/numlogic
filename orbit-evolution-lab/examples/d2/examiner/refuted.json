@@ -1,0 +1,19 @@
+{
+  "pair": 9,
+  "arm": "retry",
+  "turns": [
+    {
+      "inputTokens": 950,
+      "outputTokens": 500,
+      "rule": {
+        "check": "fun c _ => decide (run c 1 3 = run c 1 4)",
+        "proof": "by exact True.intro",
+        "obligations": []
+      }
+    }
+  ],
+  "finder": {
+    "inputTokens": 600,
+    "outputTokens": 120
+  }
+}

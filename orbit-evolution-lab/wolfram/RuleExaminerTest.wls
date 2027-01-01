@@ -33,6 +33,7 @@ controls=Cases[viewer,HoldPattern[Dynamic[z_,TrackedSymbols:>{tab}|{tab,method}]
 check[body=!=$Failed && Length[controls]===2,"body and navigation"];
 show[t_,m_:"price",i_:1,ix_:1,part_:body] := Block[{d=data,tab=t,method=m,idx=i,control=ix,
   code=defaults[m],text=initial[defaults[m]],offset=0,pairs=data["budget"]["pilot"],
+  trial=1,turnIdx=1,sampleIdx=1,turns=data["budget"]["ruleTurns"],
   ruleOut=data["budget"]["ruleOutput"],searchOut=data["budget"]["searchOutput"],
   probe=11502,pos=firstSlot[data,11502],edit="saved"},ReleaseHold[part]];
 actions[obj_] := Cases[obj,HoldPattern[Button[_,act_,___]]:>HoldComplete[act],Infinity];
@@ -84,19 +85,51 @@ check[Block[{d=data,probe=321,pos=-1,edit="erase"},ReleaseHold[reset];
 check[trace[data,"combined",27736,0,0]["measure"]==={4,3,4} &&
   trace[data,"combined",27736,3,0]["measure"]==={2,4,3},"synthetic combined rule needs both earlier terms"];
 Do[check[renders[example[data,m,defaults[m],x,32]],{m,x,"last offset"}],{m,rules},{x,{"0","999999999"}}];
+check[!validQ[ReplacePart[data,{"practice",2,"credit"}->True]] &&
+  !validQ[ReplacePart[data,{"practice",1,"turns",1,"outputTokens"}->24000]] &&
+  !validQ[ReplacePart[data,{"practice",1,"spent"}->1]] &&
+  !validQ[ReplacePart[data,{"practice",3,"cases",3,"result"}->"false"]] &&
+  !validQ[ReplacePart[data,{"budget","ruleTurns"}->5]],"retained attempts and budget tampering"];
+check[data["practiceSource"][[1,1]]["check"]===data["practiceSource"][[1,2]]["check"] &&
+  data["practiceSource"][[1,1]]["proof"]=!=data["practiceSource"][[1,2]]["proof"] &&
+  Length[data["practiceSource"][[2,1]]["obligations"]]===1 &&
+  practiceSource[ReplacePart[data["practice"][[1]],{"turns",1,"outputTokens"}->1]]===$Failed,
+  "linked practice terms and usage mismatch"];
+check[practiceOrbit[42390,1]===ConstantArray[1,8] &&
+  practiceOrbit[42390,2]==={2,3,4,6,9,13,19,28} && practiceOrbit[21566,2]===Range[2,9],
+  "two control orbits and two seeds"];
+Do[With[{z=data["practice"][[w]]},
+    Do[With[{card=practice[data,w,n,k,(turnIdx=#)&,(sampleIdx=#)&]},
+        check[renders[card] && !FreeQ[card,_OpenerView],{w,n,k,"practice card"}];
+        check[Block[{turnIdx=0,sampleIdx=0},
+          Map[Function[action,ReleaseHold[action];turnIdx],Take[actions[card],Length[z["turns"]]]]===
+            Range[Length[z["turns"]]] &&
+          Map[Function[action,ReleaseHold[action];sampleIdx],Drop[actions[card],Length[z["turns"]]]]===
+            Range[Length[z["cases"]]]],{w,n,k,"practice navigation"}]],
+      {n,Length[z["turns"]]},{k,Length[z["cases"]]}];
+    If[w>1,Do[With[{vs=practiceOrbit[cell["code"],If[w==3,1,2]]},
+        check[(vs[[4]]===vs[[5]])===(cell["result"]==="true"),{w,cell["code"],"finite check"}]],
+      {cell,z["cases"]}]]],{w,3}];
 bb=data["budget"];
-a=estimate[bb,bb["pilot"],bb["inputTokens"],bb["outputTokens"]];
-mid=estimate[bb,bb["intermediate"],bb["inputTokens"],bb["outputTokens"]];
-f=estimate[bb,bb["full"],bb["inputTokens"],bb["outputTokens"]];
-check[a["calls"]===16 && mid["calls"]===32 && f["calls"]===128 && usd[a["perAttempt"]]==="$0.32" &&
-  usd[a["total"]]==="$2.56" && usd[mid["total"]]==="$5.12" && usd[f["total"]]==="$20.48" &&
-  usd[f["total"]-mid["total"]]==="$15.36" && usd[estimate[bb,32,20000,12000]["total"]]==="$10.24",
-  "pilot, intermediate, full budget and old output cap"];
+a=estimate[bb,bb["pilot"],4,24000,4000];
+mid=estimate[bb,bb["intermediate"],4,24000,4000];
+f=estimate[bb,bb["full"],4,24000,4000];
+check[a["calls"]===40 && mid["calls"]===80 && f["calls"]===320 &&
+  usd[a["perAttempt"]]==="$0.392" && usd[a["rule"]]==="$0.336" && usd[a["search"]]==="$0.056" &&
+  usd[a["total"]]==="$3.136" && usd[mid["total"]]==="$6.272" && usd[f["total"]]==="$25.088" &&
+  ceilingUSD[a["total"]]==="$3.14" && ceilingUSD[mid["total"]]==="$6.28" && ceilingUSD[f["total"]]==="$25.09" &&
+  ceilingUSD[estimate[bb,4,1,24000,4000]["total"]]==="$2.56" &&
+  usd[estimate[bb,32,1,8000,4000]["total"]]==="$10.24",
+  "four compiler turns, cumulative ceilings and old output caps"];
+Do[check[renders[budget[bb,pairs,n,24000,4000]] &&
+    estimate[bb,pairs,n,24000,4000]["total"]===pairs*2*(24*n+296)/1000,
+  {n,pairs,"shared output cap"}],{n,4},{pairs,{4,8,32}}];
 toggle=actions[show["Cost plan","price",1,1,First[controls]]];
-check[Block[{ruleOut=0,searchOut=0,pairs=0},Length[toggle]===3 &&
-  Table[ReleaseHold[trigger];{pairs,ruleOut,searchOut},{trigger,toggle}]===
-  {{4,24000,4000},{8,24000,4000},{32,24000,4000}}],"cost plan presets"];
-Print["Offline examiner passed both notebook inputs, six panels, ",Length[links],
-  " public links, 13 search certificates and perturbations, ",Length[data["controls"]]," negative controls and the three cost presets."];
+check[Block[{ruleOut=0,searchOut=0,pairs=0,turns=0},Length[toggle]===3 &&
+  Table[ReleaseHold[trigger];{pairs,turns,ruleOut,searchOut},{trigger,toggle}]===
+  {{4,4,24000,4000},{8,4,24000,4000},{32,4,24000,4000}}],"cost plan presets"];
+Print["Offline examiner passed both notebook inputs, seven panels, three practice cases and their orbit checks, ",
+  Length[links]," public links, 13 search certificates and perturbations, ",Length[data["controls"]],
+  " negative controls and all four budget settings."];
 End[];
 Exit[0];

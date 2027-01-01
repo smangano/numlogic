@@ -15,15 +15,16 @@ class Protocol(unittest.TestCase):
         plan = cal.plan()
         b = plan["budget"]
         self.assertEqual((b["spent"], plan["approvedPairs"]), (0, 0))
-        for prefix in ("input", "output"):
-            self.assertEqual(b[prefix+"Tokens"], b["rule"+prefix.title()] + b["search"+prefix.title()])
+        self.assertEqual(b["inputTokens"], b["ruleInput"] * b["ruleTurns"] + b["searchInput"])
+        self.assertEqual(b["outputTokens"], b["ruleOutput"] + b["searchOutput"])
+        self.assertEqual((b["ruleTurns"], b["calls"]), (4, 5))
         self.assertEqual(b["ruleOutput"], 24000)
         pairs = plan["pairs"]
         self.assertEqual([p["pair"] for p in pairs], list(range(1, 33)))
         self.assertEqual([p["stage"] for p in pairs],
                          ["pilot"]*4 + ["intermediate"]*4 + ["main"]*24)
         for p in pairs:
-            self.assertEqual(p["cumulativeMicros"], 640000*p["pair"])
+            self.assertEqual(p["cumulativeMicros"], 784000*p["pair"])
         for group, panel in ((pairs[:4], [0]), (pairs[4:8], list(search.INTERMEDIATE))):
             self.assertEqual([p["tables"] for p in group], [panel]*4)
             self.assertEqual(Counter(p["first"] for p in group), dict(feedback=2, retry=2))
@@ -36,7 +37,7 @@ class Protocol(unittest.TestCase):
 
     def test_panel_is_covered(self):
         report = exam.load(exam.HERE/"report.json")
-        self.assertEqual(report["version"], 2)
+        self.assertEqual(report["version"], 3)
         missing = {r["code"] for r in report["public"] if "proved" not in r.values()}
         self.assertEqual(missing, {5022, 28935, 13814, 40338, 13820, 40554})
         self.assertEqual(missing, {c for f in search.FAMILIES for c in f})

@@ -92,9 +92,9 @@ class Boundary(unittest.TestCase):
         self.assertEqual([cost(x) for x in scanner.orbit(rows, 3, 2)], [2, 4, 3])
 
     def test_costs(self):
-        self.assertEqual(cal.estimate(4), 2_560_000)
-        self.assertEqual(cal.estimate(8), 5_120_000)
-        self.assertEqual(cal.estimate(32), 20_480_000)
+        self.assertEqual(cal.estimate(4), 3_136_000)
+        self.assertEqual(cal.estimate(8), 6_272_000)
+        self.assertEqual(cal.estimate(32), 25_088_000)
         for n in (0, -1, True, 33):
             with self.assertRaises(ValueError):
                 cal.estimate(n)

@@ -98,4 +98,11 @@ def replay : CoreM Unit := do
   install false f
   install true h
 
+/-- Diagnostic path. Install only the Boolean function. There is no
+`Submitted.sound` declaration or proof of boundedness in this module. -/
+def replayCheck : CoreM Unit := do
+  let raw ← IO.FS.readFile "input.terms"
+  let .ok (.arr #[f]) := Json.parse raw | throwError "expected one check"
+  install false f
+
 end ExamReplay

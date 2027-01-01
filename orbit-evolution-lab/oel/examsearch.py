@@ -51,6 +51,11 @@ def engine():
 def find(runner, source, code):
     # Select and validate the host's table before dispatching any user code.
     examiner.evidence(dict(code=code, data=[]))
+    return _find(runner, source, code)
+
+
+def _find(runner, source, code):
+    """Use a host-selected table. Callers must restrict codes before entry."""
     table = d222tasks.rows(code)
     wrapper = f"""
 #eval do
@@ -61,15 +66,17 @@ def find(runner, source, code):
     path.write_bytes(b"import ExamLP\nimport Lean.Data.Json\n" + source + b"\n" + wrapper.encode())
     output = runner.cwd / "export.terms"
     try:
-        runner.run([*examiner.FLAGS, path.name], export=output.name)
+        # The only useful output is a list of integers. A harmless warning
+        # in this isolated program need not disqualify a valid witness.
+        runner.run(["lean", path.name], export=output.name)
         data = examiner.load(output, 1 << 20)
     finally:
         output.unlink(missing_ok=True)
     if data is None:
         raise ExamError("miss", "program returned no witness")
-    case = dict(code=code, data=data)
-    examiner.evidence(case)
-    return case
+    # Apply the same integer bounds to both proof targets and synthetic
+    # diagnostic controls. Only the former pass the proof path's allowlist.
+    return dict(code=code, data=examiner.validate_data(data))
 
 
 def run(session, source, codes):
