@@ -47,7 +47,7 @@ class Transport(unittest.TestCase):
             self.factory.assert_called_once()
             args, opts = self.factory.call_args
             self.assertEqual(args, ("api.openai.com",))
-            self.assertEqual(opts["timeout"], 180)
+            self.assertEqual(opts["timeout"], 900)
             context = opts["context"]
             self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
             self.assertTrue(context.check_hostname)
@@ -124,11 +124,68 @@ class Transport(unittest.TestCase):
                 self.conn.request.assert_called_once()
                 self.conn.close.assert_called_once()
                 if status != 200:
-                    self.reply.read.assert_not_called()
+                    self.assertIsInstance(failure.exception, wire.HTTPRefusal)
+                    self.assertEqual(failure.exception.status, status)
+                    self.assertEqual(failure.exception.identifiers, {})
+                    if status >= 400:
+                        self.reply.read.assert_called_once_with(wire.MAX_ERROR_BYTES + 1)
+                    else:
+                        self.reply.read.assert_not_called()
                 self.assertIsNone(failure.exception.__context__)
                 traceback.print_exception(failure.exception, file=log)
         self.assertNotIn(self.key, log.getvalue())
         self.assertNotIn(escaped, log.getvalue())
+
+    def test_only_short_identifiers_survive_a_refusal(self):
+        self.reply.status = 429
+        self.reply.reason = "private response reason"
+        for invalid in ("", "x"*65, "some words", "line\n", "sk-example", "../private",
+                        "user@example.org", "café", 123, True, None, ["nested"], {"key": "value"}):
+            with self.subTest(value=invalid):
+                self.factory.reset_mock()
+                fields = dict(type="rate_limit_error", code="limit_2", param=invalid,
+                              message="private_message", request_id="private_id")
+                self.reply.read.return_value = json.dumps({"error": fields}).encode()
+                with self.assertRaises(wire.HTTPRefusal) as caught:
+                    self.api.input_tokens.count(**body())
+                failure = caught.exception
+                self.assertEqual(failure.status, 429)
+                self.assertEqual(failure.identifiers, {"type": "rate_limit_error", "code": "limit_2"})
+                self.assertNotIn("private", str(failure))
+                self.assertIsNone(failure.__context__)
+                self.conn.request.assert_called_once()
+                self.conn.close.assert_called_once()
+
+    def test_status_survives_unreadable_or_sensitive_error(self):
+        self.reply.status = 400
+        # Use a key that is itself a valid identifier. Check escaped echoes too.
+        key = "test" + secrets.token_hex(16)
+        client = wire.ResponsesClient(key, connection_factory=self.factory)
+        escaped = r"\u0074" + key[1:]
+        oversized = wire.MAX_ERROR_BYTES + 1
+        for length, raw in (
+                (None, b'{"error":{"code":"a","code":"b"}}'),
+                (None, b'{"error":{"code":"a"},"error":{"type":"b"}}'),
+                (None, b'{"error":"invalid"}'), (None, b"<html>private</html>"),
+                (None, b"\xff"), (None, TimeoutError(key)), (None, b" " * oversized),
+                (2, b'{"error":{"code":"a"}}'), (oversized, b""),
+                (None, ('{"error":{"type":"' + escaped + '"}}').encode()),
+                (None, json.dumps({"error": {"param": key, "code": "a"}}).encode())):
+            self.factory.reset_mock()
+            self.reply.length = length
+            self.reply.read.side_effect = [raw]
+            with self.assertRaises(wire.HTTPRefusal) as caught:
+                client.create(**generation())
+            self.assertEqual(caught.exception.status, 400)
+            self.assertEqual(caught.exception.identifiers, {})
+            self.assertNotIn(key, str(caught.exception))
+            self.assertIsNone(caught.exception.__context__)
+            self.conn.request.assert_called_once()
+            self.conn.close.assert_called_once()
+            if length == oversized:
+                self.reply.read.assert_not_called()
+            else:
+                self.reply.read.assert_called_once_with(oversized)
 
     def test_short_reply_and_connection_timeout(self):
         self.reply.length = 150
@@ -137,7 +194,7 @@ class Transport(unittest.TestCase):
             self.api.input_tokens.count(**body())
         self.factory.reset_mock()
         self.factory.side_effect = TimeoutError(self.key)
-        with self.assertRaises(wire.TransportError) as failure:
+        with self.assertRaises(wire.TransportTimeout) as failure:
             self.api.create(**generation())
         self.assertNotIn(self.key, str(failure.exception))
         self.assertIsNone(failure.exception.__context__)

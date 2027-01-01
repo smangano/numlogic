@@ -8,8 +8,8 @@ Begin["`Private`"];
 lab=ExpandFileName[FileNameJoin[{DirectoryName[$InputFileName],".."}]];
 folder=FileNameJoin[{lab,"examples","d2","examiner"}];
 localFile=FileNameJoin[{lab,"runs","pilot-report.json"}];
-manifestSHA="e80980916d8ac8926df8031ee7ac06ebd8de6393aa86ae916ac8f75374b3661b";
-exampleSHA="02719246eb98c3ca9fd3c36ba1726fe8cfadc2e81df7fe798afea0f15f285d0f";
+manifestSHA="06b60fab22ecd7faaefded3ad57f8dca110383bb720296f9c430d63ab7d1b900";
+exampleSHA="aaafe63c38465640a5751d8afefb49efb6dcf203774fab99103dbf19a5408d44";
 tabs={"Overview","Pair detail","Repair rates","Manifest"};
 arms={"feedback","retry"};
 schedule=Flatten[Table[<|"pair"->p,"arm"->a|>,{p,4},{a,If[OddQ[p],arms,Reverse[arms]]}]];
@@ -28,8 +28,8 @@ manifestQ[m_] := AssociationQ[m] && m["version"]===1 && m["stage"]==="synthetic"
   Lookup[m,{"table","inputRate","outputRate","limitMicros","maxCalls"}]==={0,2,10,3584000,48} &&
   Lookup[m["rule"],{"turns","input","firstOutput","output"}]==={4,12000,12000,24000} &&
   Lookup[m["finder"],{"turns","input","firstOutput","output"}]==={2,8000,4000,8000} &&
-  Lookup[m["transport"],{"host","countPath","createPath","timeoutSeconds","maxRetries","reasoning","tier","format"}]===
-    {"api.openai.com","/v1/responses/input_tokens","/v1/responses",180,0,"medium","default","text"};
+  Lookup[m["transport"],{"host","countPath","createPath","timeoutSeconds","maxRetries","cache","reasoning","tier","format"}]===
+    {"api.openai.com","/v1/responses/input_tokens","/v1/responses",900,0,"explicit-no-breakpoints","medium","default","text"};
 
 usageQ[a_,n_] := AllTrue[Lookup[a,quantities],naturalQ] && a["calls"]<=6n &&
   a["unknownCalls"]<=Min[1,a["calls"]] && (a["heldMicros"]>0)===(a["unknownCalls"]>0) &&
@@ -94,9 +94,11 @@ overview[d_] := With[{t=d["totals"],fake=d["mode"]==="fake"},
     table[{"Recorded attempts","Generation calls","Rules accepted","Finders frozen","Proofs on table 0"},
       {{Row[{Length[d["attempts"]]," / 8"}],Row[{t["calls"]," / 48"}],sum[d["rule"]["turns"],"successes"],
         sum[d["finder"]["turns"],"successes"],d["proofs"]}}],
-    If[t["unknownCalls"]>0,note["Unconfirmed usage. The driver retains the full reservation. Token totals cover confirmed responses only.",apricot],
-      note[If[fake,"These replies are scripted. The rehearsal makes no paid calls.",
-        "Reconcile these local estimates with provider records separately. This snapshot cannot verify a charge."],mint]],
+    Which[
+      t["unknownCalls"]>0,note["Unconfirmed usage. The driver retains the full reservation. Token totals cover confirmed responses only.",apricot],
+      d["status"]==="halted" && t["calls"]===0,note["The pilot halted before reserving any generation. The reason stays private.",apricot],
+      fake,note["These replies are scripted. The rehearsal makes no paid calls.",mint],
+      True,note["Reconcile these local estimates with provider records separately. This snapshot cannot verify a charge.",mint]],
     title[If[fake,"Simulated cost at full rates","Estimated cost at full rates"]],
     bar[{t["chargedMicros"],t["heldMicros"],d["availableMicros"]},{violet,rust,sky},d["limitMicros"],744],
     Grid[{{Style["■  Estimate",violet,Bold],Style["■  On hold",rust,Bold],Style["Unused",muted,Bold],Style["Pilot ceiling",navy,Bold]},
@@ -140,15 +142,26 @@ repair[d_] := Column[{
   line[hint["A later success alone cannot establish that feedback caused the improvement."]]
 },Spacings->.8];
 
+draftTable[m_,speed_] := table[{"Stage","Turns","Input per turn","First cap","Shared output","First draft","Repair"},
+  Table[With[{stage=m[k]},Join[{Capitalize[k]},Lookup[stage,{"turns","input","firstOutput","output"}],
+    (Row[{Ceiling[#/speed]," s"}]& /@ {stage["firstOutput"],stage["output"]-500})]],{k,{"rule","finder"}}]];
+
 manifest[m_] := Column[{
   title["Frozen pilot settings"],
-  table[{"Model","Synthetic table","Pairs","Generation calls","Timeout","Automatic retries"},
+  table[{"Model","Synthetic table","Pairs","Generation calls","Socket timeout","Automatic retries"},
     {{m["model"],m["table"],4,m["maxCalls"],Row[{m["transport"]["timeoutSeconds"]," s"}],m["transport"]["maxRetries"]}}],
-  line[hint["The driver also counts inputs before generation. A halted pilot cannot be restarted automatically."]],
-  table[{"Stage","Turn limit","Input per turn","First output","Shared output"},
-    Table[Prepend[Lookup[m[k],{"turns","input","firstOutput","output"}],Capitalize[k]],{k,{"rule","finder"}}]],
+  line[hint["The timeout applies to individual socket waits during input counting and generation, including connection setup. A request can take longer overall."]],
+  title["How long could a draft or a repair take?"],
+  DynamicModule[{speed=20},Column[{
+    Row[{hint["Assumed output tokens per second"],Spacer[12],SetterBar[Dynamic[speed],{10,20,40,72,80}]}],
+    Dynamic[draftTable[m,speed],TrackedSymbols:>{speed}]
+  }]],
+  line[hint["First draft uses its full cap. Repair shows a separate case where a 500-token draft leaves the rest of the shared output for one revision. Times include reasoning tokens and round up to whole seconds. Queue and network delays are excluded."]],
   line[Row[{"USD per million tokens     Input $",m["inputRate"],"     Output $",m["outputRate"],
     "     •     Maximum ",usd[m["limitMicros"]],"     •     Rounded ceiling $3.59"}]],
+  title["If a request fails"],
+  line["A preflight refusal creates no generation reservation. A refusal or timeout after generation dispatch leaves the full amount on hold. Either failure stops the pilot."],
+  line[hint["HTTP status and filtered error identifiers stay in the private journal. The summary omits the cause of a halt."]],
   title["SHA-256 digests"],
   Grid[{{"Manifest file",mono[manifestSHA]},{"Source",mono[m["sourceSHA256"]]},{"Prompts",mono[m["promptsSHA256"]]}},
     Alignment->Left,Spacings->{2,.55}],

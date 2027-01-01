@@ -11,10 +11,21 @@ import sqlite3
 from time import monotonic_ns
 
 from .examcalibration import BUDGET
+from .examhttp import HTTPRefusal, TransportTimeout
 
 
 class Halt(RuntimeError):
     """A reconciliation or budget problem ends the entire run."""
+
+
+def _failure_reason(stage, error):
+    """Private campaign reason. Never stringify a client exception."""
+    if isinstance(error, HTTPRefusal):
+        labels = "".join(f" {k}={v}" for k, v in error.identifiers.items())
+        return f"{stage} HTTP {error.status}{labels}"
+    if isinstance(error, (TransportTimeout, TimeoutError)):
+        return f"{stage} timeout"
+    return "preflight unavailable" if stage == "preflight" else "ambiguous response"
 
 
 def _json(obj):
@@ -185,6 +196,12 @@ class Meter:
                 (row["pair"], row["arm"], row["kind"], row["turn"], _json(request), _json(row)))
             return cursor.lastrowid
 
+    def _record_dispatch(self, ident, row, answer, elapsed, receipt):
+        with self.db:
+            self.db.execute("""UPDATE dispatch SET event=?, answer=?, elapsed=?, receipt=?
+                WHERE rowid=?""", (_json(row), answer, elapsed,
+                                    None if receipt is None else _json(receipt), ident))
+
     def verdict(self, row, outcome):
         key = (row["pair"], row["arm"], row["kind"], row["turn"])
         with self.db:
@@ -218,8 +235,9 @@ class Meter:
                         input=prompt["input"], tools=[])
             try:
                 counted = _object(self.api.input_tokens.count(**base)).get("input_tokens")
-            except Exception:
-                raise Halt("preflight unavailable") from None
+            except Exception as err:
+                # No dispatch exists yet. The campaign records the reason.
+                raise Halt(_failure_reason("preflight", err)) from None
             if not _integer(counted, 1, 2**31-1):
                 raise Halt("invalid input count")
             if counted <= limit:
@@ -236,9 +254,15 @@ class Meter:
         start = monotonic_ns()
         try:
             reply = _object(self.api.create(**request))
-        except Exception:
-            self.verdict(row, "transport-error")
-            raise Halt("ambiguous response") from None
+        except Exception as err:
+            # An HTTP refusal explains the stop but is not a usage receipt.
+            # Leave the entire durable reservation untouched.
+            elapsed = (monotonic_ns()-start)//1_000_000
+            row["outcome"] = "transport-error"
+            receipt = (dict(httpStatus=err.status, error=err.identifiers)
+                       if isinstance(err, HTTPRefusal) else None)
+            self._record_dispatch(ident, row, "", elapsed, receipt)
+            raise Halt(_failure_reason("generation", err)) from None
         elapsed = (monotonic_ns()-start)//1_000_000
         receipt = {k: reply.get(k) for k in ("id", "model", "status", "service_tier", "usage",
                                               "incomplete_details")}
@@ -251,9 +275,7 @@ class Meter:
             reason = None
             row["availableMicros"] += reserve-row["chargedMicros"]
         row["outcome"] = outcome
-        with self.db:
-            self.db.execute("""UPDATE dispatch SET event=?, answer=?, elapsed=?, receipt=?
-                WHERE rowid=?""", (_json(row), answer, elapsed, _json(receipt), ident))
+        self._record_dispatch(ident, row, answer, elapsed, receipt)
         if reason:
             raise Halt(reason)
         if outcome == "failed":
