@@ -3,7 +3,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from oel import a4finders as trial, a4pack, a4trace, examiner as gate, scanner
+from oel import a4finders as trial, a4pack, a4trace, a4width, examiner as gate, scanner
 from oel.examsandbox import ExamError
 
 
@@ -125,8 +125,22 @@ class Protocol(unittest.TestCase):
             rows = scanner.table(trial.prior.d222tasks.rows(c))
             for t, n, expected in zip((2,4,6,8),ns,widths):
                 y = (1 << t)*(1+2*((4**n-1)//3))-1
-                a, b = [scanner.orbit(rows,x,t)[-1].bit_length() for x in (2*y+1,y)]
-                self.assertEqual((a,b), expected)
+                for x, ones, width in zip((2*y+1, y), (t+1, t), expected):
+                    direct = [z.bit_length() for z in scanner.orbit(rows, x, t)]
+                    self.assertEqual(direct[-1], width)
+                    self.assertEqual(a4width.widths(c, ones, n, t), direct)
+
+    def test_exact_obstruction(self):
+        self.assertEqual(tuple(c for c, _, _ in a4width.CASES), trial.TARGETS)
+        for c, n, gap in a4width.CASES:
+            x = a4width.widths(c, 65, n, 64)
+            y = a4width.widths(c, 64, n, 64)
+            self.assertEqual((x[0],y[0]), (65+2*n,64+2*n))
+            self.assertEqual(y[-1], 2*n+1)
+            self.assertEqual(x[-1]-y[-1], gap)
+            self.assertGreater(gap, (a4pack.CAP-1).bit_length())
+        with self.assertRaises(ValueError):
+            a4width.widths(13820, 63, 1, 64)
 
 
 @unittest.skipUnless(os.getenv("OEL_EXAM_NATIVE") == "1", "requires isolated Lean")

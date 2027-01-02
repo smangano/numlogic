@@ -2,7 +2,9 @@
 
 [Wolfram notebook](../wolfram/A4Finders.nb) · [Protocol and inputs](../examples/d2/examiner/a4) · [Scored results](../examples/d2/examiner/a4/results.json) · [Previous experiment](Examiner-feedback.md)
 
-**All three new agents found A4 proofs for both controls. None of the four searches found a graph for either target.** The fourth program, a comparison based on predicate refinement, proved 37550 and missed 321. The same Lean checker accepted all seven graphs that reached it. Coverage remains **24 of 30**. These results leave open whether a suitable certificate exists for either target.
+**No search could have succeeded on either target with the current A4 format.** [Two finite counterexamples](#why-a4-cannot-prove-either-target-within-this-format) force width differences of 67 bits on 13820 and 64 bits on 40554. A4 allows at most 63. Cedar, one of the three fresh agents, proposed the example during development. Claude independently checked it after scoring. We reproduced both calculations using the original machine tables. This is an additional result outside the scored comparison.
+
+All three agents proved both controls. A fourth program using predicate refinement proved 37550 and missed 321. The original Lean checker accepted all seven graphs that reached it. All four programs returned no graph for either target. Coverage remains **24 of 30**.
 
 The practical improvement was smaller evidence. On 321 the original finder used nine states and 327 integers. Cedar used four states and 181 integers. On 37550 the [original](../examples/d2/examiner/feedback/results.json) used five states and 234 integers. Iris kept five states and reduced the evidence to 168 integers. Here Cedar used four states but needed more simulation entries than Iris. **Counting states alone can miss part of the proof cost.** None of these sizes is claimed minimal.
 
@@ -57,7 +59,7 @@ No run reached the host time or memory cap. The programs ran out of options with
 * Mica's global two-tick check reached 61 states on both machines in round 28. Its two graphs had 2,509 and 2,545 edges, beyond its 2,400-edge guard. The reported 56-bit bound belongs to the merged graph. It gives no example of an actual pair with that width difference.
 * Predicates learned 231 and 458 suffix tests before reaching 4,177 and 4,135 edges respectively. The graph alone then exceeded the row budget. The same problem occurred on 321, for which Cedar found a four-state proof. This gives a concrete example of how a failed search can mislead us.
 
-**Decision.** Stop the comparison here. The most useful next check would be to establish whether the proposed width obstruction below is real. An independent review is pending. Simply increasing the time allowance would leave the internal stopping rules in place.
+**Decision.** Stop A4 searches on these targets under the current format. The misses alone did not justify that conclusion. The independent width calculation below does.
 
 ## How the comparison program refines its graph
 
@@ -76,7 +78,7 @@ This implements the idea behind [Bouajjani et al., Theorem 1, §§4.2–4.3](htt
 * The [converter](../oel/a4pack.py) computes the least nonnegative price for the zero-partner edges by propagating required lower bounds backwards. It chooses a multiplier satisfying the remaining edges and the orbit-of-zero check. It then removes impossible matches until the greatest simulation stabilizes, accounting for both flush bits. From this relation it chooses one match per obligation, reusing existing matches where possible. This is a deterministic selection, with no guarantee of the smallest evidence. Oversized evidence and proofs too expensive to verify earn no credit.
 * A proof needs at most 4096 rows of at most 4096 integers each, 16384 integers in total, each of absolute value below $2^{63}$. The examiner checks the instance by kernel reduction and audits the proof axioms, then runs independent kernel replay. Each evidence process has 400 seconds and 13,000 MiB. Search misses, converter failures, resource limits and kernel rejections are distinct.
 
-## An independent check on what the search is asking for
+## Why A4 cannot prove either target within this format
 
 Suppose the current partner has width $w$, counting zero as width zero. It is less than $2^w$. The fixed format requires $B(0)$ and $M$ to be strictly less than $2^{63}$, so
 
@@ -84,9 +86,9 @@ $$
 x_t \le B(0)+M y_t \le (2^{63}-1)(1+y_t) \le (2^{63}-1)2^w < 2^{w+63}.
 $$
 
-Thus a single correctly checked width difference of **64 or more** on a pair started in the prescribed way would exclude every A4 certificate **in this format**. Even that would leave larger coefficients open. [Khoussainov, Nies, Rubin and Stephan, Proposition 3.1](https://www.cs.auckland.ac.nz/~nies/papers_till_09/KhoussainovNiesEA_AutomaticStructuresRichnessLimitationsJOURNAL.pdf#page=5) give a general state-count bound for regular relations with finite output sets per input. The numerical threshold here follows from the coefficient limit directly.
+Thus a single correctly checked width difference of **64 or more** on a pair started in the prescribed way would exclude every A4 certificate **in this format**. This test leaves larger coefficients open. [Khoussainov, Nies, Rubin and Stephan, Proposition 3.1](https://www.cs.auckland.ac.nz/~nies/papers_till_09/KhoussainovNiesEA_AutomaticStructuresRichnessLimitationsJOURNAL.pdf#page=5) give a general state-count bound for regular relations with finite output sets per input. The numerical threshold here follows from the coefficient limit directly.
 
-[Cedar's development note](../examples/d2/examiner/a4/cedar.md#paused-diagnostic-unverified) suggests a way for structured inputs to escape a random sample. Start the partner with $t$ ones at the low end, followed by $n$ copies of the pair 0 then 1 in reading order. The first input is twice this value plus one. The following checks use ordinary integers and direct ticks. Both the Python test and Wolfram kernel compute the two widths at tick $t$.
+[Cedar's development note](../examples/d2/examiner/a4/cedar.md#paused-diagnostic-unverified) proposed the following structured inputs. [Claude’s independent review](https://github.com/smangano/numlogic/commit/54d0b950) checked the argument and corrected an important detail. Track the position of the last emitted one, since a scanner might keep changing after the last one. Start the partner with $t$ ones at the low end, followed by $n$ copies of the pair 0 then 1 in reading order. The first input is twice this value plus one. The following checks use ordinary integers and direct ticks. Both the Python test and Wolfram kernel compute the two widths at tick $t$.
 
 | Machine | Low ones | Pairs | Width of first value | Width of partner | Difference |
 |---|---:|---:|---:|---:|---:|
@@ -99,15 +101,40 @@ Thus a single correctly checked width difference of **64 or more** on a pair sta
 | 40554 | 6 | 106 | 221 | 213 | 8 |
 | 40554 | 8 | 426 | 862 | 853 | 9 |
 
-These checks do not cross 63. The proposed 64-tick calculation would use a starting value with **more than $2^{64}$ bits**, far beyond the 64-bit inputs in the prior sample. Its shortcut predicts that the threshold may be crossed. It still needs a justification for how a run of identical pairs advances the scanner states, how the two cuts line up after dropping output bits, and whether the number of trailing columns counted actually gives the width. We requested [independent review](https://github.com/smangano/numlogic/commit/71ee410e) and stopped there. This calculation is absent from the scored searches and has no proof credit.
+### The two counterexamples
+
+Use $t=64$ with the following repeat counts. These are literal finite inputs, specified by their runs. Set $y=2^{64}(1+2(4^n-1)/3)-1$ and $x=2y+1$. Here each input has more than $2^{64}$ **digits**. That is why an experiment on 64-bit **numbers** could miss the effect.
+
+| Machine | Repeats $n$ | Width of $x_{64}$ | Width of $y_{64}$ | Difference |
+|---|---:|---:|---:|---:|
+| 13820 | 24595658764946068821 | 49191317529892137710 | 49191317529892137643 | **67** |
+| 40554 | 30744573456182586026 | 61489146912365172117 | 61489146912365172053 | **64** |
+
+Here is a short way to verify the numbers. Write all bits in reading order, starting at the low end. The two scanners share the table with digits $0,3,4,1,1,5$ after sending the native states $0,1,2$ of 13820 to $1,2,0$ respectively. The start is 1 for 13820 and 0 for 40554. Each digit is twice the next state plus the emitted bit.
+
+| State | On 01 · writes | Ends in | On 11 · writes | Ends in |
+|---:|---|---:|---|---:|
+| 0 | 01 | 1 | 11 | 0 |
+| 1 | 01 | 2 | 11 | 1 |
+| 2 | 11 | 1 | 11 | 2 |
+
+1. Keep a low prefix, a middle of exactly $n$ pairs, and an explicit high tail. The prefix starts as 64 ones for $y$ and 65 for $x$. Each tick, scan it from the start state and drop its first emitted bit. There is still at least one prefix bit to consume at the start of each of the 64 ticks. The cut therefore never removes part of the middle.
+2. The middle always consists of 01 and 11 pairs by the table. The 11 pairs do nothing to the state and copy themselves. Thus only the number $z$ of 01 pairs matters, initially $n$. With state $q$ from the prefix and $z>0$, set $a=z+2-q$. The middle emits $\lfloor a/2\rfloor$ copies of 01 and ends in $2-(a\bmod 2)$. This follows from the first 01 transition and alternation between states 1 and 2 on further 01 pairs. If $z=0$, the state stays put and the new count is zero.
+3. From the resulting state, scan the high tail followed by two zeros. The scanner emits only zeros after those two, as can be checked for all three states. Trim trailing zeros from this output to make the new high tail. Its length is the last one’s position relative to the end of the middle. The middle always ends with a one, so even an empty tail gives the exact width as the prefix length plus $2n$.
+4. After 64 ticks, $y$ has no prefix left and a one-bit tail. The prefix of $x$ has one bit left. Its high tail has 67 bits on 13820 and 64 bits on 40554. Adding the three lengths gives the table. Both differences exceed 63, contradicting the necessary inequality.
+
+[Claude’s calculation](../../claude/review/checks/oel-a4-finders/long.py) processes the high end by columns. [Our Python replay](../oel/a4width.py) uses the original state numbers and powers the one-pair transition by repeated squaring, adding emission counts along the way. It makes no use of the closed formula in step 2. [The Wolfram notebook](../wolfram/A4Finders.nb) uses that formula and the explicit high tail. Both implementations match direct simulation at every tick through $t$ on the eight small cases above.
+
+**Scope.** This is a written argument with exact integer calculations. Lean checked the positive controls only. The counterexamples exclude every graph under the frozen A4 rule and coefficient budget, regardless of the search algorithm or its time allowance. They leave open whether arbitrary coefficients could work, whether the exact paired histories form a regular language and what happens if the partner may pause. The two numbers alone cannot prove unbounded excess.
 
 ## Reproduction
 
-Open [A4Finders.nb](../wolfram/A4Finders.nb) and choose **Evaluation → Evaluate Notebook**. It checks the saved files and simulates paired orbits locally. The **Original finder** tab is the replay of the eight settings in the earlier test, separate from the four new programs. The **Evidence** tab shows the last stage reached, the log and any returned certificates. Lean code is displayed as text.
+Open [A4Finders.nb](../wolfram/A4Finders.nb) and choose **Evaluation → Evaluate Notebook**. It checks the saved files and simulates paired orbits locally. The **Exclusion** tab computes the exact widths without expanding the repeated pairs. The **Original finder** tab is the replay of the eight settings in the earlier test, separate from the four new programs. The **Evidence** tab shows the last stage reached, the log and any returned certificates. Lean code is displayed as text.
 
 From `orbit-evolution-lab` with the [examiner prerequisites](Examiner.md) and a C++17 compiler, run
 
 ```sh
+python3 -B -S -m oel.a4width
 PYTHONPATH=tests python3 -B -S -m unittest test_exama4.Protocol
 PYTHONPATH=tests OEL_EXAM_NATIVE=1 python3 -B -S -m unittest test_exama4.Replay
 WolframKernel -noinit -noprompt -script wolfram/A4FindersTest.wls
@@ -115,4 +142,4 @@ mkdir -p runs
 python3 -B -S -m oel.a4finders --run > runs/a4-replay.json
 ```
 
-The first three commands check the archive, repeat the original failure traces and replay the successful proofs, and test the interface. The last one recompiles the four reviewed sources and runs the experiment. Resource limits can affect timing and results. No model access, spending or reserve access is needed.
+The first four commands verify the two counterexamples, check the archive, repeat the original failure traces and replay the successful proofs, and test the interface. The last one recompiles the four reviewed sources and runs the experiment. Resource limits can affect timing and results. No model access, spending or reserve access is needed.
