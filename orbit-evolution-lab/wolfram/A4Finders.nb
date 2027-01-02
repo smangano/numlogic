@@ -1,0 +1,11 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#16364E"]],
+ Cell["One proof rule, four searches", "Subtitle", FontColor -> RGBColor["#007669"]],
+ Cell["Choose Evaluation → Evaluate Notebook. A4 compares a number with the number obtained by dropping its lowest bit. Can a new search make this argument work on machines 13820 or 40554?", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"A4Finders.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`A4Finders`A4FinderView","[","]"}]],"Input"],
+ Cell["What to try", "Section", FontColor -> RGBColor["#16364E"]],
+ Cell["In Paired orbits, choose six low ones and load a small example. Move the pair count by one. Does the largest width difference change? Original finder shows the old growth in the number of states. Evidence shows exactly which new searches reached the proof checker.", "Text"],
+ Cell["The notebook uses the saved public results and simulates small examples locally. Only Lean verifies the certificates. No external service, compiler or agent is invoked.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   A4 search", WindowSize -> {1050,950},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
