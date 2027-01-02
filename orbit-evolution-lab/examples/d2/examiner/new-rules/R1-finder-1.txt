@@ -1,0 +1,409 @@
+namespace OrbitAffineSearch
+
+structure Edge where
+  dst : Nat
+  wt : Nat
+  deriving Inhabited
+
+structure Node where
+  q : Nat
+  p : Nat
+  s : Nat
+  t : Nat
+  cmp : Nat
+  credit : Int
+  x : Nat
+  y : Nat
+  place : Nat
+  deriving Inhabited
+
+abbrev Cert := List (List Int)
+abbrev Sample := Nat × Nat
+abbrev Cut := List (Nat × Int) × Int
+
+inductive Attempt where
+  | hit (d : Cert)
+  | bad (x y : Nat)
+  | skip
+
+def limit : Nat := 9223372036854775808
+
+def tailValue (a : Array Edge) (q : Nat) : Nat :=
+  let e := a[2*q]!
+  e.wt + 2 * a[2*e.dst]!.wt
+
+def advance (a : Array Edge) (x : Nat) : Nat := Id.run do
+  let mut state := a[x%2]!.dst
+  let mut rem := x/2
+  let mut accum := 0
+  let mut scale := 1
+  for _ in [0:Nat.log2 (x/2) + 1] do
+    let e := a[2*state + rem%2]!
+    accum := accum + scale * e.wt
+    scale := scale * 2
+    state := e.dst
+    rem := rem / 2
+  return accum + scale * tailValue a state
+
+def terminal (r : Array Edge) (k : Nat) : Option (Array Nat) := Id.run do
+  let n := r.size / 2
+  let mut z := Array.replicate n 0
+  for _ in [0:min (n+1) 48] do
+    let mut w : Array Nat := #[]
+    for i in [0:n] do
+      let e := r[2*i]!
+      let v := e.wt + k * z[e.dst]!
+      if v >= limit then return none
+      w := w.push v
+    if w == z then return some z
+    z := w
+  return none
+
+def encode (r : Array Edge) (k : Nat) (z : Array Nat)
+    (ns : Array Node) (arcs : Array (Nat × Nat)) : Cert := Id.run do
+  let mut ans : Cert := []
+  for ii in [0:max ns.size (r.size/2)] do
+    let i := if ii < ns.size then ii else 0
+    let j := if ii < r.size/2 then ii else 0
+    let u := ns[i]!
+    let links := arcs[i]!
+    let l := r[2*j]!
+    let h := r[2*j+1]!
+    let row : List Int :=
+      [Int.ofNat u.q, Int.ofNat u.p, Int.ofNat u.s, Int.ofNat u.t,
+       Int.ofNat u.cmp, u.credit, Int.ofNat links.1, Int.ofNat links.2,
+       Int.ofNat z[j]!, Int.ofNat l.dst, Int.ofNat l.wt, Int.ofNat k,
+       Int.ofNat h.dst, Int.ofNat h.wt, Int.ofNat k]
+    ans := row :: ans
+  return ans.reverse
+
+def verify (a r : Array Edge) (k : Nat) : Attempt := Id.run do
+  let n := r.size / 2
+  if n == 0 || n > 1092 || k == 0 || k >= limit then return .skip
+  for e in r do
+    if e.dst >= n || e.wt >= limit then return .skip
+  let some z := terminal r k | return .skip
+  let mut ns : Array Node :=
+    #[⟨a[0]!.dst, 0, 0, 0, 1, 0, 0, 0, 1⟩,
+      ⟨a[1]!.dst, 1, 0, 0, 1, 0, 1, 0, 1⟩]
+  let mut arcs : Array (Nat × Nat) := #[]
+  let nb := if n ≤ 4 then 43 else 293
+  let mut bins : Array (List (Nat × Int × Nat)) := Array.replicate nb []
+  for i in [0:1093] do
+    if i >= ns.size then
+      return .hit (encode r k z ns arcs)
+    let u := ns[i]!
+    if u.credit.natAbs >= limit then return .skip
+    let fv := tailValue a u.q
+    let left := r[2*u.s+u.p]!
+    let right0 := r[2*u.t+fv%2]!
+    let right1 := r[2*right0.dst+fv/2]!
+    let lhs := left.wt + k * z[left.dst]!
+    let rhs := right0.wt + k * (right1.wt + k * z[right1.dst]!)
+    let strict := if u.cmp < 2 && u.p + u.cmp ≤ fv then 1 else 0
+    if Int.ofNat lhs + u.credit < Int.ofNat (rhs + strict) then
+      return .bad u.x (u.y + u.place * fv)
+    let mut links : Array Nat := #[]
+    for b in [0:2] do
+      let e := a[2*u.q+b]!
+      let right := r[2*u.t+e.wt]!
+      let delta := u.credit + Int.ofNat left.wt - Int.ofNat right.wt
+      let value := delta / Int.ofNat k
+      let flag :=
+        if u.cmp >= 2 || delta % Int.ofNat k != 0 then 2
+        else if e.wt < u.p + u.cmp then 1 else 0
+      let key := (((left.dst * n + right.dst) * 3 + e.dst) * 2 + b) * 3 + flag
+      let pos := key % nb
+      let bucket := bins[pos]!
+      match bucket.find? (fun v => v.1 == key && decide (v.2.1 ≤ value)) with
+      | some v => links := links.push v.2.2
+      | none =>
+        if ns.size >= 1092 then return .skip
+        let idx := ns.size
+        let child : Node :=
+          ⟨e.dst, b, left.dst, right.dst, flag, value,
+           u.x + 2*u.place*b, u.y + u.place*e.wt, 2*u.place⟩
+        ns := ns.push child
+        links := links.push idx
+        bins := bins.set! pos ((key, value, idx) :: bucket)
+    arcs := arcs.push (links[0]!, links[1]!)
+  return .skip
+
+def liveEdges (go : Array Nat) : Array Bool := Id.run do
+  let n := go.size/2
+  let mut active : Array Bool := #[]
+  for i in [0:n] do
+    let mut q := i
+    let mut cyc := false
+    for _ in [0:n] do
+      q := go[2*q]!
+      if q == i then
+        cyc := true
+        break
+    active := active.push (!cyc)
+    active := active.push true
+  return active
+
+def features (go : Array Nat) (active : Array Bool) (k : Nat)
+    (x : Nat) (sign : Int) (initial : Array Int) : Array Int := Id.run do
+  let mut coeff := initial
+  let mut q := 0
+  let mut rem := x
+  let mut unit := sign
+  for _ in [0:Nat.log2 x + go.size/2 + 2] do
+    let e := 2*q + rem%2
+    if active[e]! then
+      coeff := coeff.set! e (coeff[e]! + unit)
+    q := go[e]!
+    rem := rem / 2
+    unit := unit * Int.ofNat k
+  return coeff
+
+def makeCut (go : Array Nat) (active : Array Bool) (k : Nat) (xy : Sample) :
+    Cut := Id.run do
+  let x := xy.1
+  let y := xy.2
+  let lhs := features go active k x (-1) (Array.replicate go.size 0)
+  let vec := features go active k y 1 lhs
+  let mut terms : List (Nat × Int) := []
+  for i in [0:go.size] do
+    if vec[i]! != 0 then
+      terms := (i, vec[i]!) :: terms
+  return (terms, if x < y then -1 else 0)
+
+def fit (a : Array Edge) (go : Array Nat) (k : Nat)
+    (samples : List Sample) (fuel : Nat) : Option Cert := Id.run do
+  if go.size == 0 || go.size > 64 then return none
+  let active := liveEdges go
+  let mut constraints : List Cut := []
+  let mut pending := samples
+  for _ in [0:fuel] do
+    for xy in pending do
+      let cut := makeCut go active k xy
+      if cut.2 < 0 && cut.1.all (fun v => decide (0 ≤ v.2)) then
+        return none
+      if cut.2 < 0 || cut.1.any (fun v => decide (0 < v.2)) then
+        if !constraints.contains cut then
+          constraints := cut :: constraints
+    let some sol := ExamLP.solve go.size constraints | return none
+    let vals := sol.toArray
+    if vals.size < go.size then return none
+    let mut r : Array Edge := #[]
+    for i in [0:go.size] do
+      let w := if active[i]! then vals[i]!.toNat else 0
+      r := r.push ⟨go[i]!, w⟩
+    match verify a r k with
+    | .hit d => return some d
+    | .skip => return none
+    | .bad x y =>
+      if constraints.contains (makeCut go active k (x,y)) then return none
+      pending := [(x,y)]
+  return none
+
+def pipeEdge (a : Array Edge) (h mode k code bit : Nat) : Edge := Id.run do
+  let shift := if mode == 0 then 1 else 2^h
+  let mut chain := code / shift
+  let mut prev := code % shift
+  let mut nextChain := 0
+  let mut hist := 0
+  let mut scale4 := 1
+  let mut scale2 := 1
+  let mut alive := true
+  let mut cur := bit
+  let mut total := if mode == 0 then bit else 0
+  for _ in [0:h] do
+    let q := chain % 4
+    chain := chain / 4
+    let last := prev % 2
+    prev := prev / 2
+    let mut dst := 3
+    let mut digit := 0
+    if alive then
+      hist := hist + scale2 * cur
+      if q == 3 then
+        dst := a[cur]!.dst
+        alive := false
+      else
+        let e := a[2*q+cur]!
+        dst := e.dst
+        cur := e.wt
+        if mode == 0 then
+          digit := cur
+        else if mode == 1 then
+          digit := if cur != last then 1 else 0
+        else if mode == 2 then
+          digit := if last < cur then 1 else 0
+        else
+          digit := if cur < last then 1 else 0
+    nextChain := nextChain + scale4 * dst
+    scale4 := scale4 * 4
+    scale2 := scale2 * 2
+    total := k * total + digit
+  return ⟨nextChain * shift + hist % shift, total⟩
+
+def pipeline (a : Array Edge) (h mode k : Nat) : Option (Array Edge) := Id.run do
+  let shift := if mode == 0 then 1 else 2^h
+  let start := (4^h - 1) * shift
+  let mut codes : Array Nat := #[start]
+  let mut bins : Array (List (Nat × Nat)) := Array.replicate 293 []
+  bins := bins.set! (start%293) [(start,0)]
+  let mut r : Array Edge := #[]
+  for i in [0:1093] do
+    if i >= codes.size then return some r
+    for b in [0:2] do
+      let e := pipeEdge a h mode k codes[i]! b
+      let pos := e.dst%293
+      let bucket := bins[pos]!
+      match bucket.find? (fun v => v.1 == e.dst) with
+      | some v => r := r.push ⟨v.2,e.wt⟩
+      | none =>
+        if codes.size >= 1092 then return none
+        let idx := codes.size
+        r := r.push ⟨idx,e.wt⟩
+        codes := codes.push e.dst
+        bins := bins.set! pos ((e.dst,idx) :: bucket)
+  return none
+
+def canonical (n code : Nat) : Option (Array Nat) := Id.run do
+  let mut rem := code
+  let mut seen := 1
+  let mut go : Array Nat := #[]
+  for i in [0:2*n] do
+    if i/2 >= seen then return none
+    let v := rem % n
+    rem := rem / n
+    if v > seen then return none
+    if v == seen then seen := seen + 1
+    go := go.push v
+  if seen != n then return none
+  return some go
+
+def suffixMachine (len pattern : Nat) : Array Nat := Id.run do
+  let mut go : Array Nat := #[]
+  for s in [0:len] do
+    for b in [0:2] do
+      let value := pattern % (2^s) + b * 2^s
+      let mut dst := 0
+      for u in [1:min (s+1) (len-1) + 1] do
+        if value / (2^(s+1-u)) == pattern % (2^u) then
+          dst := u
+      go := go.push dst
+  return go
+
+def usefulShapes (a : Array Edge) : List (Array Nat) := Id.run do
+  let basic := a.map (fun e => e.dst)
+  let mut result : List (Array Nat) := [basic]
+  let mut delayed : Array Nat := #[a[0]!.dst+1,a[1]!.dst+1]
+  for e in a do
+    delayed := delayed.push (e.dst+1)
+  result := delayed :: result
+  let mut paired : Array Nat := #[]
+  for i in [0:6] do
+    for b in [0:2] do
+      let e := a[2*(i/2)+b]!
+      paired := paired.push (2*e.dst+b)
+  result := paired :: result
+  for n in [4,5,6,7,8] do
+    let mut mem : Array Nat := #[]
+    let mut cnt : Array Nat := #[]
+    let mut zeroRun : Array Nat := #[]
+    let mut oneRun : Array Nat := #[]
+    let mut change : Array Nat := #[]
+    for i in [0:n] do
+      for b in [0:2] do
+        mem := mem.push ((2*i+b)%n)
+        cnt := cnt.push ((i+b)%n)
+        zeroRun := zeroRun.push (if b == 0 then min (n-1) (i+1) else 0)
+        oneRun := oneRun.push (if b == 1 then min (n-1) (i+1) else 0)
+        change := change.push (if b == i%2 then i else (i+1)%n)
+    result := mem :: cnt :: zeroRun :: oneRun :: change :: result
+  return result.reverse
+
+def solveTable (a : Array Edge) : Option Cert := Id.run do
+  if a.size != 6 then return none
+  for e in a do
+    if e.dst >= 3 || e.wt >= 2 then return none
+  for i in [0:3] do
+    let e := a[2*i]!
+    if tailValue a i != e.wt + 2 * tailValue a e.dst then return none
+  let trivial : Array Edge := #[⟨0,0⟩,⟨0,0⟩]
+  let mut seeds : List Sample := []
+  match verify a trivial 1 with
+  | .hit d => return some d
+  | .skip => return none
+  | .bad x y => seeds := [(x,y)]
+  let mut up := 0
+  let mut down := 0
+  for x in [0:48] do
+    let y := advance a x
+    if y != x then
+      if x < y && up < 5 then
+        if !seeds.contains (x,y) then seeds := (x,y) :: seeds
+        up := up + 1
+      if y < x && down < 4 then
+        if !seeds.contains (x,y) then seeds := (x,y) :: seeds
+        down := down + 1
+      let mut v := y
+      for _ in [0:20] do
+        let w := advance a v
+        if w == x then return none
+        if w == v then break
+        v := w
+  for h in [1:7] do
+    for mode in [0,1,2,3] do
+      if mode == 0 || h <= 4 then
+        for k in [2,1] do
+          match pipeline a h mode k with
+          | none => pure ()
+          | some r =>
+            match verify a r k with
+            | .hit d => return some d
+            | _ => pure ()
+  for n in [1:3] do
+    for code in [0:n^(2*n)] do
+      match canonical n code with
+      | none => pure ()
+      | some go =>
+        for k in [2,1,3] do
+          match fit a go k seeds 18 with
+          | some d => return some d
+          | none => pure ()
+  for h in [1:4] do
+    for mode in [0,1] do
+      match pipeline a h mode 2 with
+      | none => pure ()
+      | some r =>
+        if r.size <= 32 then
+          let go := r.map (fun e => e.dst)
+          for k in [2,1] do
+            match fit a go k seeds 24 with
+            | some d => return some d
+            | none => pure ()
+  for go in usefulShapes a do
+    for k in [2,1] do
+      match fit a go k seeds 20 with
+      | some d => return some d
+      | none => pure ()
+  for k in [2,1,3] do
+    for code in [0:729] do
+      match canonical 3 code with
+      | none => pure ()
+      | some go =>
+        match fit a go k seeds 18 with
+        | some d => return some d
+        | none => pure ()
+  for len in [4:7] do
+    for pattern in [0:2^(len-1)] do
+      let go := suffixMachine len pattern
+      for k in [2,1] do
+        match fit a go k seeds 18 with
+        | some d => return some d
+        | none => pure ()
+  return none
+
+end OrbitAffineSearch
+
+def search (rows : List (List Nat)) : Option (List (List Int)) :=
+  let a : Array OrbitAffineSearch.Edge :=
+    (rows.map (fun row => ⟨(row[0]?).getD 3, (row[1]?).getD 2⟩)).toArray
+  OrbitAffineSearch.solveTable a
