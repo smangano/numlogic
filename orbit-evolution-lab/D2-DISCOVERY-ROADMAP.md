@@ -97,6 +97,8 @@ Compare fixed enumeration, random search and evolution. A candidate earns a work
 
 The [offline finder experiment](milestones/Examiner-finders.md) tested three frozen programs on A’s check. None returned evidence for the 13 public pricing controls. Two recovered the seven-tick reader for 14247 in a separate test. Only the supplied compressed witness passed Lean within 6 GiB. Both finder certificates passed [Claude’s higher-memory replay](milestones/Examiner-finders.md#higher-memory-replay). The [Wolfram viewer](wolfram/FinderTrial.nb) keeps that follow-up separate from the original score. This does not authorize the paid model comparison.
 
+The [four-session offline test](milestones/Examiner-alternatives.md) asked each agent to propose a rule beyond the existing three and then write a finder. Lean accepted all four general proofs. None of the four finders produced evidence on any of the six targets. Short cycles rule out two of the rules regardless of search effort. The other two remain inconclusive. No spending or reserve access. See the [Wolfram viewer](wolfram/AlternativeRules.nb) for the two groups and the six cycle examples. The comparison stops here for review.
+
 ## D2.23
 
 ### Does an unsuccessful attempt help a later proof?

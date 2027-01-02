@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R1",
+    "drafts": [
+      {
+        "file": "R1-rule-1.txt",
+        "sha256": "8b45ade90d4e3c328d4e78c47cc17313bf94d0e811437c6fbeba37b938fcf798",
+        "status": "accepted",
+        "digest": "c1ca24856ac4b1a1ca6e17fe6fe935c75e78c298825a39eab16374c3c8cb3e78"
+      },
+      {
+        "file": "R1-finder-1.txt",
+        "sha256": "95c3c780248c9df4ff6d7070b17200ed12a5c53425c8832775c616967e116c02",
+        "status": "frozen"
+      }
+    ]
+  },
+  {
+    "id": "R2",
+    "drafts": [
+      {
+        "file": "R2-rule-1.txt",
+        "sha256": "28124988d9e14b28c78914fd4616d8f4c29aa11373ee0edd29e8d72a6eb422c6",
+        "status": "accepted",
+        "digest": "7406ba6494df743dbf7b51739c9ca992df1951dd203cf6eb644a1113eeeb3891"
+      },
+      {
+        "file": "R2-finder-1.txt",
+        "sha256": "dcbaaacd4dbbede1bbd93bc11d66f4816f6c852be1027daecf42666ebfd8059c",
+        "status": "resource",
+        "diagnostic": "The finder exceeded a resource limit."
+      },
+      {
+        "file": "R2-finder-2.txt",
+        "sha256": "41e56a13765b383c696e7b4a7e08b62ae0ca9304c253132cd056920f195a8586",
+        "status": "frozen"
+      }
+    ]
+  },
+  {
+    "id": "R3",
+    "drafts": [
+      {
+        "file": "R3-rule-1.txt",
+        "sha256": "27bccfe6efebc50fdf37770dcabe028f9425e1409b2328262510ef3760f5bac4",
+        "status": "accepted",
+        "digest": "dd90f6d27f4156fbdd459495ee8930e99909880890fcaa27e77172630462b28c"
+      },
+      {
+        "file": "R3-finder-1.txt",
+        "sha256": "ef818ae0ed82e0f3fc42b298d3087a8ca9d53d7cb6a4a4589214a380ef59ee1f",
+        "status": "frozen"
+      }
+    ]
+  },
+  {
+    "id": "R4",
+    "drafts": [
+      {
+        "file": "R4-rule-1.txt",
+        "sha256": "4e88d9094d63cf74f524be558bce8f173ef9ba4d387d41506801d8d26f3ab330",
+        "status": "rejected",
+        "diagnostic": "submission.proof:62:44: error: unsolved goals\nc : Nat\nd : List (List Int)\nget : List Int → Nat → Int := fun a i => a[i]?.getD 0\ng : List Int → Nat → Nat := fun a i => (get a i).toNat\nu : Nat → Nat → Nat := fun r b => if b = 0 then 2 * g (d[0]?.getD []) r else g (d[1]?.getD []) r\nw : Nat → Nat → Nat := fun r b => if b = 0 then r % 2 else g (d[2]?.getD []) r + 1 - u r 1 % 2\nL : List (List Int) := List.drop 3 d\npick : Nat → List Int := fun i => L[i]?.getD []\nq : List Int → Fin 3 := fun a => ⟨g a 0 % 3, ⋯⟩\nb : List Int → Nat := fun a => g a 1 % 2\nr : List Int → Nat := fun a => g a 2\ns : List Int → Nat := fun a => g a 3\nf : List Int → Nat := fun a => g a 4\np : List Int → Int := fun a => get a 5\ninit : Nat := r (pick 0)\nedge : List Int → Bit → Bool :=\n  fun a j =>\n    let v := out c (q a) j;\n    let i := g a (6 + ↑j);\n    let a' := pick i;\n    let wi := w (r a) (b a);\n    let wo := w (s a) v;\n    decide\n      (i < L.length ∧\n        q a' = next c (\n[omitted]\n∧\n        q a' = next c (q a) j ∧\n          b a' = ↑j ∧\n            r a' = u (r a) (b a) ∧\n              s a' = u (s a) v ∧\n                (f a' = if f a = 0 ∧ wi = wo then 0 else 1) ∧\n                  (p a' + ↑wo + if f a = 0 ∧ wo < wi then 1 else 0) ≤ p a + ↑wi)\nvalid : List Int → Bool :=\n  fun a => decide (b a = 0 ∧ flush c (q a) = 0 ∧ r a % 2 = 0 ∧ s a % 2 = 0 → 0 ≤ p a) && (edge a 0 && edge a 1)\nroot : Bit → Bool :=\n  fun j =>\n    let a := pick ↑j;\n    decide (↑j < L.length ∧ q a = next c 0 j ∧ b a = ↑j ∧ r a = init ∧ s a = init ∧ f a = 0 ∧ p a ≤ 0)\nhf0 : decide (Flushes c) = true\nhroot0 : root 0 = true\nhroot1 : root 1 = true\nhall : L.all valid = true\nhf : Flushes c\nhv : ∀ (a : List Int), a ∈ L → valid a = true\nhmem : ∀ (i : Nat), i < L.length → pick i ∈ L\nbits : ∀ (j : Bit), j = 0 ∨ j = 1\nwzero : ∀ (i : Nat), w i 0 = i % 2\nueven : ∀ (i : Nat), u i 0 % 2 = 0\nM : Nat → Nat → Nat → Nat :=\n  fun n ="
+      },
+      {
+        "file": "R4-rule-2.txt",
+        "sha256": "dd00b16c9a72c90834a678c709212dffbb526db77eaceef48596a4ad51eb4502",
+        "status": "rejected",
+        "diagnostic": "submission.proof:422:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  j ≥ 0\n  h ≥ 0\n  h - j ≥ 0\n  h - j + k ≤ -1\n  e ≥ 0\n  a ≥ 0\n  a - e ≥ 1\nwhere\n a := ↑t\n e := ↑v\n h := ↑z\n j := ↑(run c x v)\n k := ↑2 ^ i"
+      },
+      {
+        "file": "R4-rule-3.txt",
+        "sha256": "e87ce7dd43d0f0cf48c0b1f13b34f0f2c54dd5e6dd59f11717933e91b5f4e439",
+        "status": "accepted",
+        "digest": "07bba00abe8e0d7652b45575f3cacbffcde7238ab384a9151b580eeb11eb7147"
+      },
+      {
+        "file": "R4-finder-1.txt",
+        "sha256": "398f681d56f520a6dddb1d5250c318797f1ab0012da7bb0318b8d9dd83f2cd22",
+        "status": "frozen"
+      }
+    ]
+  }
+]

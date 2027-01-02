@@ -1,0 +1,353 @@
+def nr4go (t : Array (Nat × Nat)) (i b : Nat) : Nat :=
+  if b = 0 then t[i]!.1 else t[i]!.2
+
+def nr4make (n : Nat) (step : Nat → Nat → Nat) : Array (Nat × Nat) :=
+  ((List.range n).map fun i => (step i 0, step i 1)).toArray
+
+def nr4trim (t : Array (Nat × Nat)) : Array (Nat × Nat) := Id.run do
+  let n := t.size
+  let mut ids := (Array.replicate n n).set! 0 0
+  let mut order : Array Nat := #[0]
+  let mut answer : Array (Nat × Nat) := #[]
+  for i in [0:n] do
+    if i >= order.size then break
+    let e := t[order[i]!]!
+    for j in [e.1, e.2] do
+      if ids[j]! = n then
+        ids := ids.set! j order.size
+        order := order.push j
+    answer := answer.push (ids[e.1]!, ids[e.2]!)
+  return answer
+
+def nr4prod (a b : Array (Nat × Nat)) : Array (Nat × Nat) :=
+  nr4trim (nr4make (a.size * b.size) fun i x =>
+    nr4go a (i / b.size) x * b.size + nr4go b (i % b.size) x)
+
+def nr4hist (k startup : Nat) : Array (Nat × Nat) :=
+  let m := 2 ^ k
+  let off := 2 ^ startup - 1
+  nr4make (off + m) fun i b =>
+    if i < off then
+      let j := 2 * i + 1 + b
+      if j < off then j else off + (j - off) % m
+    else off + (2 * (i - off) + b) % m
+
+def nr4flush (a : Array Nat) (q : Nat) : Nat :=
+  let e := a[2 * q]!
+  e % 2 + 2 * (a[2 * (e / 2)]! % 2)
+
+def nr4tick (a : Array Nat) (x : Nat) : Nat := Id.run do
+  let mut q := a[x % 2]! / 2
+  let mut z := x / 2
+  let mut y := 0
+  let mut p := 1
+  for _ in [0:x.log2 + 3] do
+    if z = 0 then
+      return y + p * nr4flush a q
+    let e := a[2 * q + z % 2]!
+    y := y + p * (e % 2)
+    p := p * 2
+    q := e / 2
+    z := z / 2
+  return y + p * nr4flush a q
+
+def nr4idx (n i b : Nat) : Nat :=
+  if b = 0 then n + i else i
+
+def nr4bad (t : Array (Nat × Nat)) (w : Array Nat) (x y : Nat) : Bool := Id.run do
+  let n := t.size
+  let mut r := 0
+  let mut s := 0
+  let mut xx := x
+  let mut yy := y
+  let mut ai := 0
+  let mut ao := 0
+  let mut tied := true
+  for _ in [0:x.log2 + 4] do
+    let b := xx % 2
+    let v := yy % 2
+    let wi := w[nr4idx n r b]!
+    let wo := w[nr4idx n s v]!
+    ai := ai + wi
+    ao := ao + wo
+    if tied && wi != wo then
+      tied := false
+      if wo < wi then ao := ao + 1
+    if xx = 0 && yy = 0 then break
+    r := nr4go t r b
+    s := nr4go t s v
+    xx := xx / 2
+    yy := yy / 2
+  return decide (ao > ai)
+
+def nr4key (n q b r s f : Nat) : Nat :=
+  (((2 * q + b) * n + r) * n + s) * 2 + f
+
+def nr4graph (a : Array Nat) (t : Array (Nat × Nat)) (w : Array Nat) :
+    Option (List (List Int)) × Option Nat := Id.run do
+  let n := t.size
+  if n = 0 || n > 128 || w.size != 2 * n then
+    return (none, none)
+  for i in [0:n] do
+    let e := t[i]!
+    if w[n + e.1]! != 0 || w[n + i]! > 1 || w[i]! + w[n + e.2]! < 1 then
+      return (none, none)
+  let limit := (16384 - 6 * n) / 8
+  let mut ids := Array.replicate (12 * n * n) 0
+  let mut vs : Array Nat := #[]
+  for b in [0:2] do
+    let key := nr4key n (a[b]! / 2) b 0 0 0
+    ids := ids.set! key (vs.size + 1)
+    vs := vs.push key
+  let mut edges : Array (Array (Nat × Int)) := #[]
+  let mut scores : Array (Int × Nat) := #[]
+  let bottom : Int := -1000000
+  for ix in [0:limit] do
+    if ix >= vs.size then break
+    let key := vs[ix]!
+    let f := key % 2
+    let s := key / 2 % n
+    let r := key / 2 / n % n
+    let qb := key / 2 / n / n
+    let q := qb / 2
+    let b := qb % 2
+    let terminal := b == 0 && nr4flush a q == 0 && w[n + r]! == 0 && w[n + s]! == 0
+    scores := scores.push ((if terminal then 0 else bottom), 0)
+    let wi := w[nr4idx n r b]!
+    let r' := nr4go t r b
+    let mut es : Array (Nat × Int) := #[]
+    for j in [0:2] do
+      let e := a[2 * q + j]!
+      let v := e % 2
+      let wo := w[nr4idx n s v]!
+      let s' := nr4go t s v
+      let f' := if f = 0 && wi = wo then 0 else 1
+      let extra : Int := if f = 0 && wo < wi then 1 else 0
+      let delta := Int.ofNat wo - Int.ofNat wi + extra
+      let child := nr4key n (e / 2) j r' s' f'
+      if ids[child]! = 0 then
+        if vs.size >= limit then return (none, none)
+        ids := ids.set! child (vs.size + 1)
+        vs := vs.push child
+      es := es.push (ids[child]! - 1, delta)
+    edges := edges.push es
+  if edges.size != vs.size then return (none, none)
+  for _ in [0:vs.size + 5] do
+    let mut changed := false
+    let mut newer : Array (Int × Nat) := #[]
+    for i in [0:vs.size] do
+      let mut best := scores[i]!
+      let b := vs[i]! / 2 / n / n % 2
+      for e in edges[i]! do
+        let child := scores[e.1]!
+        if child.1 != bottom && child.1 + e.2 > best.1 then
+          best := (child.1 + e.2, b + 2 * child.2)
+          changed := true
+      newer := newer.push best
+    scores := newer
+    if scores[0]!.1 > 0 then return (none, some scores[0]!.2)
+    if scores[1]!.1 > 0 then return (none, some scores[1]!.2)
+    if !changed then
+      let encode := fun i => 2 * i + w[n + i]!
+      let indices := List.range (2 * n)
+      let zrow := indices.map fun k => Int.ofNat (t[k / 2]!.1)
+      let orow := indices.map fun k => Int.ofNat (encode (t[k / 2]!.2))
+      let arow := indices.map fun k =>
+        let i := k / 2
+        Int.ofNat (w[i]! + w[n + t[i]!.2]! - 1)
+      let mut result : List (List Int) := []
+      for i in [0:vs.size] do
+        let key := vs[i]!
+        let f := key % 2
+        let s := key / 2 % n
+        let r := key / 2 / n % n
+        let qb := key / 2 / n / n
+        let es := edges[i]!
+        let row : List Int := [
+          Int.ofNat (qb / 2), Int.ofNat (qb % 2),
+          Int.ofNat (encode r), Int.ofNat (encode s),
+          Int.ofNat f, scores[i]!.1,
+          Int.ofNat (es[0]!.1), Int.ofNat (es[1]!.1)]
+        result := row :: result
+      return (some (zrow :: orow :: arow :: result.reverse), none)
+  return (none, none)
+
+def nr4cut (t : Array (Nat × Nat)) (w : Array Nat) (x y : Nat) :
+    List (Nat × Int) := Id.run do
+  let n := t.size
+  let mut r := 0
+  let mut s := 0
+  let mut xx := x
+  let mut yy := y
+  let mut ai := 0
+  let mut ao := 0
+  let mut tied := true
+  let mut trail : Array (Nat × Nat) := #[]
+  let mut v := Array.replicate (2 * n) (0 : Int)
+  for _ in [0:x.log2 + 4] do
+    let b := xx % 2
+    let d := yy % 2
+    let ii := nr4idx n r b
+    let oo := nr4idx n s d
+    let wi := w[ii]!
+    let wo := w[oo]!
+    ai := ai + wi
+    ao := ao + wo
+    if ii != oo then
+      v := v.set! oo (v[oo]! + 1)
+      v := v.set! ii (v[ii]! - 1)
+      if tied then
+        trail := trail.push (ii, oo)
+        if wi != wo then tied := false
+    if xx = 0 && yy = 0 then break
+    r := nr4go t r b
+    s := nr4go t s d
+    xx := xx / 2
+    yy := yy / 2
+  if ai = ao then
+    let start := trail.size - 7
+    for k in [start:trail.size] do
+      let e := trail[k]!
+      v := v.map (fun z => 7 * z)
+      v := v.set! e.1 (v[e.1]! + 1)
+      v := v.set! e.2 (v[e.2]! - 1)
+  let mut result : List (Nat × Int) := []
+  for i in [0:2 * n] do
+    if v[i]! != 0 then result := (i, v[i]!) :: result
+  return result
+
+def nr4small (a : Array Nat) (t : Array (Nat × Nat)) (tests : Array (Nat × Nat)) :
+    Option (List (List Int)) := Id.run do
+  let n := t.size
+  if n = 0 || n > 4 then return none
+  let base := if n < 4 then 4 else 3
+  for mask in [0:2 ^ n] do
+    let colors := ((List.range n).map fun i => mask / (2 ^ i) % 2).toArray
+    let mut valid := true
+    for e in t do
+      if colors[e.1]! != 0 then
+        valid := false
+        break
+    if !valid then continue
+    for code in [0:base ^ n] do
+      let mut w : Array Nat := #[]
+      let mut digit := code
+      for e in t do
+        w := w.push (digit % base + 1 - colors[e.2]!)
+        digit := digit / base
+      w := w ++ colors
+      let mut ok := true
+      for z in tests do
+        if nr4bad t w z.1 z.2 then
+          ok := false
+          break
+      if ok then
+        let answer := (nr4graph a t w).1
+        if answer.isSome then return answer
+  return none
+
+def nr4solve (a : Array Nat) (t : Array (Nat × Nat)) (tests : Array (Nat × Nat))
+    (rounds : Nat) : Option (List (List Int)) := Id.run do
+  let n := t.size
+  if n = 0 || n > 128 then return none
+  let mut zeroTarget := Array.replicate n false
+  for e in t do
+    zeroTarget := zeroTarget.set! e.1 true
+  let mut rules : List (List (Nat × Int) × Int) := []
+  for i in [0:n] do
+    rules := ([(i, 1)], 6) :: rules
+    rules := ([(n + i, 1)], (if zeroTarget[i]! then 0 else 1)) :: rules
+    rules := ([(i, -1), (n + t[i]!.2, -1)], -1) :: rules
+  let mut w : Array Nat := Array.replicate n 1 ++ Array.replicate n 0
+  for _ in [0:rounds] do
+    let mut added := 0
+    for z in tests do
+      if nr4bad t w z.1 z.2 then
+        let cut := nr4cut t w z.1 z.2
+        if !rules.contains (cut, 0) then
+          rules := (cut, 0) :: rules
+          added := added + 1
+          if added >= 10 then break
+    if added = 0 then
+      let result := nr4graph a t w
+      if result.1.isSome then return result.1
+      match result.2 with
+      | none => return none
+      | some x =>
+        let y := nr4tick a x
+        if !nr4bad t w x y then return none
+        let cut := nr4cut t w x y
+        if rules.contains (cut, 0) then return none
+        rules := (cut, 0) :: rules
+    if rules.length > 1024 then return none
+    match ExamLP.solve (2 * n) rules with
+    | none => return none
+    | some values =>
+      if values.length != 2 * n then return none
+      let candidate := (values.map Int.toNat).toArray
+      for i in [0:n] do
+        if candidate[i]! > 6 || candidate[n + i]! > 1 ||
+            candidate[n + t[i]!.1]! != 0 ||
+            candidate[i]! + candidate[n + t[i]!.2]! < 1 then
+          return none
+      if candidate == w then return none
+      w := candidate
+  return (nr4graph a t w).1
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  if rows.length != 6 then return none
+  let mut a : Array Nat := #[]
+  for z in rows do
+    match z with
+    | [q, b] =>
+      if q >= 3 || b >= 2 then return none
+      a := a.push (2 * q + b)
+    | _ => return none
+  for q in [0:3] do
+    let e := a[2 * q]!
+    if nr4flush a q != e % 2 + 2 * nr4flush a (e / 2) then return none
+  let mut tests : Array (Nat × Nat) := #[]
+  for x in [0:64] do
+    tests := tests.push (x, nr4tick a x)
+  for k in [6:15] do
+    let p := 2 ^ k
+    for x in [p - 1, p, p + 1, p + p / 2, p + p / 4, p + 3, p + 7, 2 * p - 2] do
+      tests := tests.push (x, nr4tick a x)
+  let core := nr4make 3 fun i b => a[2 * i + b]! / 2
+  let cascade := nr4trim (nr4make 10 fun i b =>
+    if i = 0 then 1 + 3 * (a[b]! / 2)
+    else
+      let q := (i - 1) / 3
+      let s := (i - 1) % 3
+      let e := a[2 * q + b]!
+      1 + 3 * (e / 2) + a[2 * s + e % 2]! / 2)
+  let phase2 := nr4make 2 fun i _ => (i + 1) % 2
+  let phase3 := nr4make 3 fun i _ => (i + 1) % 3
+  let runs := nr4make 7 fun i b =>
+    if b = 0 then
+      if i < 3 then min 2 (i + 1) else 0
+    else if i < 3 then 3 else min 6 (i + 1)
+  for t in [nr4hist 1 0, nr4hist 1 1, nr4hist 2 0] do
+    let answer := nr4small a t tests
+    if answer.isSome then return answer
+  let templates := [
+    nr4hist 1 1,
+    nr4hist 2 2,
+    nr4prod core (nr4hist 1 1),
+    nr4hist 3 2,
+    nr4hist 3 3,
+    nr4prod core (nr4hist 2 2),
+    nr4prod cascade (nr4hist 1 1),
+    nr4prod phase2 (nr4hist 2 2),
+    nr4prod runs (nr4hist 1 1),
+    nr4hist 4 3,
+    nr4prod core (nr4hist 3 2),
+    nr4prod phase3 (nr4hist 2 2),
+    nr4prod cascade (nr4hist 2 2),
+    nr4hist 4 4,
+    nr4hist 5 2]
+  for t in templates do
+    let rounds := if t.size <= 16 then 20 else 12
+    let answer := nr4solve a t tests rounds
+    if answer.isSome then return answer
+  return none

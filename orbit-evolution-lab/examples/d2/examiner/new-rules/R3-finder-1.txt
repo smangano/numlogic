@@ -1,0 +1,304 @@
+private abbrev NRNode := Nat × Nat × Nat × Nat
+private abbrev NRGraph := Array NRNode × Array Nat × Array Nat
+private abbrev NRForm := List (Nat × Int)
+
+private def nrFind {α : Type} [BEq α] [Inhabited α] (v : Array α) (x : α) : Nat := Id.run do
+  for i in [:v.size] do
+    if v[i]! == x then return i
+  return v.size
+
+private def nrDFA {α : Type} [BEq α] [Inhabited α] (start : α)
+    (step : α → Nat → α) : Array Nat := Id.run do
+  let mut vs : Array α := #[start]
+  let mut ds : Array Nat := #[]
+  for i in [:64] do
+    if i ≥ vs.size then return ds
+    for b in [:2] do
+      let z := step vs[i]! b
+      let j := nrFind vs z
+      if j == vs.size then vs := vs.push z
+      if vs.size > 63 then return #[]
+      ds := ds.push j
+  return #[]
+
+private def nrJoin (s t : Array Nat) : Array Nat :=
+  if s.isEmpty || t.isEmpty then #[]
+  else nrDFA ((0, 0) : Nat × Nat)
+    (fun h b => (s[2*h.1+b]!, t[2*h.2+b]!))
+
+private def nrPredict (a : Array Nat) (k : Nat) : Array Nat :=
+  nrDFA (#[0] : Array Nat) (fun qs b => Id.run do
+    let mut ds : Array Nat := #[]
+    let mut p := b
+    for q in qs do
+      let h := a[2*q+p]!
+      ds := ds.push (h/2)
+      p := h%2
+    if qs.size < k then ds := ds.push 0
+    return ds)
+
+private def nrLag (k : Nat) : Array Nat :=
+  nrDFA (0 : Nat) (fun i b => (2*i+b) % (2^k))
+
+private def nrTaggedLag (k : Nat) : Array Nat :=
+  nrDFA (1 : Nat) (fun i b =>
+    if i < 2^k then 2*i+b else 2^k + (2*i+b) % (2^k))
+
+private def nrHead (k : Nat) : Array Nat :=
+  nrDFA (1 : Nat) (fun i b => if i < 2^k then 2*i+b else i)
+
+private def nrClock (k : Nat) : Array Nat :=
+  nrDFA (0 : Nat) (fun i _ => min k (i+1))
+
+private def nrReaders (a : Array Nat) : Array (Array Nat) := Id.run do
+  let f := nrPredict a 1
+  let g := nrPredict a 2
+  let h := nrPredict a 3
+  let l := nrLag 1
+  let t := nrTaggedLag 1
+  let p := nrHead 1
+  let c := nrClock 1
+  let mut rs : Array (Array Nat) := #[
+    #[0,0], f, l, g, t, p, nrJoin f l, nrLag 2, h, nrJoin f c,
+    nrJoin f p, nrHead 2, nrTaggedLag 2, nrJoin g l,
+    nrJoin f (nrLag 2), nrLag 3, nrPredict a 4,
+    nrJoin g p, nrJoin g c, nrJoin f t, nrJoin l p,
+    nrJoin g (nrLag 2), nrJoin f (nrHead 2), nrJoin h l,
+    nrTaggedLag 3, nrLag 4, nrHead 3, nrPredict a 5]
+  for k in [2,3,4,5,6] do
+    let d := nrDFA (0 : Nat) (fun i _ => (i+1)%k)
+    let e := nrDFA (0 : Nat) (fun i b => (i+b)%k)
+    let u := nrDFA (0 : Nat) (fun i b => (2*i+b)%k)
+    let j := nrClock k
+    rs := rs ++ #[d,e,u,j,nrJoin f d,nrJoin f e,nrJoin f j,nrJoin f u]
+    for b in [:2] do
+      let r := nrDFA (0 : Nat) (fun i x => if x == b then min k (i+1) else 0)
+      let z := nrDFA (0 : Nat) (fun i x =>
+        if i == k+1 then i else if x == b then min k (i+1) else k+1)
+      rs := rs ++ #[r,z,nrJoin f r,nrJoin f z,nrJoin g r]
+  for w in [:16] do
+    let d := nrDFA (0 : Nat) (fun i b => w / (2^(2*i+b)) % 2)
+    rs := rs ++ #[d,nrJoin f d,nrJoin l d]
+  for k in [2,3,4] do
+    let x := nrLag k
+    let y := nrHead k
+    rs := rs ++ #[nrJoin x p,nrJoin x c,nrJoin y l,nrJoin g x,
+      nrJoin f (nrTaggedLag k),nrJoin g y,nrJoin h x,nrJoin x (nrClock k)]
+  for q in [:3] do
+    for mask in [:8] do
+      let d := nrDFA q (fun i b => a[2*i + (b + mask/(2^i))%2]! / 2)
+      rs := rs ++ #[d,nrJoin f d]
+  let mut unique : Array (Array Nat) := #[]
+  for s in rs do
+    if !s.isEmpty then
+      if nrFind unique s == unique.size then unique := unique.push s
+  return unique
+
+private def nrGraph (a s : Array Nat) : Option NRGraph := Id.run do
+  let mut vs : Array NRNode := #[(a[0]!/2,0,0,0),(a[1]!/2,1,0,0)]
+  let mut es : Array Nat := #[]
+  for i in [:256] do
+    if i ≥ vs.size then break
+    let (q,p,l,r) := vs[i]!
+    for b in [:2] do
+      let h := a[2*q+b]!
+      let v : NRNode := (h/2,b,s[2*l+p]!,s[2*r+h%2]!)
+      let j := nrFind vs v
+      if j == vs.size then vs := vs.push v
+      if vs.size + s.size + 1 > 256 then return none
+      es := es.push j
+  if es.size != 2*vs.size then return none
+  let mut alive := Array.replicate vs.size true
+  let mut levels := Array.replicate vs.size (0 : Nat)
+  let mut depth := 0
+  for k in [:48] do
+    let mut next := Array.replicate vs.size false
+    for i in [:vs.size] do
+      if alive[i]! then
+        next := next.set! es[2*i]! true
+        next := next.set! es[2*i+1]! true
+    if next == alive then break
+    for i in [:vs.size] do
+      if alive[i]! then
+        if next[i]! == false then levels := levels.set! i (k+1)
+    alive := next
+    depth := k+1
+  let mut ms : Array Nat := #[]
+  for k in levels do
+    ms := ms.push (if k == 0 then 0 else 2^(depth-k))
+  return some (vs,es,ms)
+
+private def nrAdd (i : Nat) (v : Int) : NRForm → NRForm
+  | [] => if v == 0 then [] else [(i,v)]
+  | (j,w)::xs =>
+    if i == j then
+      if v+w == 0 then xs else (j,v+w)::xs
+    else (j,w)::nrAdd i v xs
+
+private def nrClean (xs : NRForm) : NRForm :=
+  xs.foldl (fun ys x => nrAdd x.1 x.2 ys) []
+
+private def nrForms (a s : Array Nat) (g : NRGraph) (base : Int) : Array NRForm := Id.run do
+  let (vs,es,ms) := g
+  let m := s.size
+  let off := m + vs.size
+  let mut cs : Array NRForm := #[[(m,1),(off,-1)],[(m+1,1),(off,-1)]]
+  for i in [:vs.size] do
+    let (q,p,l,r) := vs[i]!
+    if ms[i]! == 0 then
+      let first := a[2*q]!
+      let z := first%2 + 2*(a[2*(first/2)]!%2)
+      let mut term : NRForm := [(off,1),(m+i,-1)]
+      if p == 1 then term := (2*l+1,-1)::term
+      if z > 0 then term := (2*r+z%2,1)::term
+      if z ≥ 2 then term := (2*s[2*r+z%2]!+1,base)::term
+      cs := cs.push (nrClean term)
+    for b in [:2] do
+      let j := es[2*i+b]!
+      let o := a[2*q+b]!%2
+      let move : NRForm := [(2*r+o,1),(2*l+p,-1),(m+j,base),(m+i,-1),(off,1-base)]
+      cs := cs.push (nrClean move)
+  return cs
+
+private def nrDot (v : Array Int) (xs : NRForm) : Int :=
+  xs.foldl (fun z h => z + h.2 * v[h.1]!) 0
+
+private def nrLP (n m : Nat) (cs : Array NRForm) (active : Array Bool)
+    (strict : Bool) : Option (Array Int) := Id.run do
+  let mut rows : List (NRForm × Int) := []
+  let mut totals := Array.replicate n (0 : Int)
+  for i in [:cs.size] do
+    let r := cs[i]!
+    if !r.isEmpty then
+      if strict || active[i]! then rows := (r,0)::rows
+      if strict && active[i]! then
+        for h in r do
+          totals := totals.set! h.1 (totals[h.1]! + h.2)
+  if strict then
+    let mut sum : NRForm := []
+    for i in [:n] do
+      if totals[i]! != 0 then sum := (i,totals[i]!)::sum
+    if sum.isEmpty then return none
+    rows := (sum,-1)::rows
+  else
+    for i in [:m] do
+      rows := ([(i,-1)],-1)::rows
+  if n > 256 then return none
+  if rows.length > 1024 then return none
+  let some sol := ExamLP.solve n rows | return none
+  let v := sol.toArray
+  if v.size != n then return none
+  for z in v do
+    if z < 0 then return none
+  for row in rows do
+    if nrDot v row.1 > row.2 then return none
+  return some v
+
+private def nrLex (n m : Nat) (first second : Array NRForm) (limit : Nat) :
+    Option (Array Int × Array Int) × Nat := Id.run do
+  let mut active := Array.replicate first.size true
+  let mut high := Array.replicate n (0 : Int)
+  let mut calls := 0
+  let mut changed := false
+  for _ in [:limit] do
+    calls := calls+1
+    let some v := nrLP n m first active true | break
+    let mut gain := false
+    for i in [:first.size] do
+      if active[i]! then
+        if nrDot v first[i]! < 0 then
+          active := active.set! i false
+          gain := true
+    if !gain then break
+    changed := true
+    for j in [:n] do
+      high := high.set! j (high[j]! + v[j]!)
+  if !changed then return (none,calls)
+  calls := calls+1
+  let some low := nrLP n m second active false | return (none,calls)
+  return (some (high,low),calls)
+
+private def nrEmit (s : Array Nat) (g : NRGraph) (a b : Int)
+    (high low : Array Int) : Option (List (List Int)) := Id.run do
+  let (vs,es,ms) := g
+  let m := s.size
+  let off := m + vs.size
+  let mut outRows : Array (List Int) := #[[a-1,b-1,0,1,Int.ofNat (max ms[0]! ms[1]!)]]
+  for i in [:vs.size] do
+    let (q,p,l,r) := vs[i]!
+    let mut row : List Int := [
+      Int.ofNat q, Int.ofNat p, Int.ofNat l, Int.ofNat r,
+      high[m+i]! - high[off]!, low[m+i]! - low[off]!,
+      Int.ofNat es[2*i]!, Int.ofNat es[2*i+1]!, Int.ofNat ms[i]!]
+    if 2*i+1 < m then
+      row := row ++ [
+        Int.ofNat s[2*i]!, high[2*i]!, low[2*i]!-1,
+        Int.ofNat s[2*i+1]!, high[2*i+1]!, low[2*i+1]!-1]
+    for z in row do
+      if z.natAbs ≥ 9223372036854775808 then return none
+    outRows := outRows.push row
+  return some outRows.toList
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  if rows.length != 6 then return none
+  let mut a : Array Nat := #[]
+  for row in rows do
+    if row.length != 2 then return none
+    if row[0]! ≥ 3 then return none
+    if row[1]! ≥ 2 then return none
+    a := a.push (2*row[0]!+row[1]!)
+  for q in [:3] do
+    let q1 := a[2*q]!/2
+    let q2 := a[2*q1]!/2
+    if a[2*q2]!%2 != 0 then return none
+  let readers := nrReaders a
+  let mut jobs : Array (Array Nat × NRGraph) := #[]
+  for s in readers do
+    let some g := nrGraph a s | continue
+    jobs := jobs.push (s,g)
+  let mut spent := 0
+  let mut old := 0
+  for band in ([(30,3600000),(54,7800000),(100,13200000)] : List (Nat × Nat)) do
+    let ceiling := band.2
+    for job in jobs do
+      let s := job.1
+      let g := job.2
+      let m := s.size
+      let n := m + g.1.size + 1
+      if n ≤ old then continue
+      if n > band.1 then continue
+      let price := (n+3)*(n+3)*(n+3)
+      if spent + price > ceiling then continue
+      let f1 := nrForms a s g 1
+      let f2 := nrForms a s g 2
+      let allRows := Array.replicate f1.size true
+      let zero := Array.replicate n (0 : Int)
+      for base in ([1,2] : List Int) do
+        if spent + price > ceiling then break
+        let fs := if base == 1 then f1 else f2
+        spent := spent + price
+        if let some v := nrLP n m fs allRows false then
+          if let some d := nrEmit s g 1 base zero v then return some d
+      for base in ([2,1] : List Int) do
+        if spent + 2*price > ceiling then break
+        let first := if base == 1 then f1 else f2
+        let second := if base == 1 then f2 else f1
+        let quota := min 10 ((ceiling-spent)/price - 1)
+        let (answer,calls) := nrLex n m first second quota
+        spent := spent + calls*price
+        if let some pair := answer then
+          if let some d := nrEmit s g base (3-base) pair.1 pair.2 then return some d
+      if n ≤ 22 then
+        if spent + price > ceiling then continue
+        let f3 := nrForms a s g 3
+        spent := spent + price
+        if let some v := nrLP n m f3 allRows false then
+          if let some d := nrEmit s g 1 3 zero v then return some d
+        if spent + 2*price ≤ ceiling then
+          let quota := min 6 ((ceiling-spent)/price - 1)
+          let (answer,calls) := nrLex n m f3 f1 quota
+          spent := spent + calls*price
+          if let some pair := answer then
+            if let some d := nrEmit s g 3 1 pair.1 pair.2 then return some d
+    old := band.1
+  return none

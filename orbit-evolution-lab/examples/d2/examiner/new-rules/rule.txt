@@ -1,0 +1,25 @@
+Work entirely tool-free. Do not call tools, read files, or delegate. Offline experiment, rule stage. Invent a general sufficient condition for bounded orbits of unseen scanners. Aim for broad applicability. A separate turn will ask you to write a Lean program to find the certificate from six rows. No table lookup, vacuous check or restating boundedness.
+We already have three methods. (1) A price that never rises, using additive weights from a finite reader of digits. It needs bounded sublevel sets and can fail when intermediate steps are expensive. (2) If consecutive values fit a fixed bit capacity then the next fits. This needs uniform finite lookback and cannot handle arbitrarily late strict width records without a capacity floor covering them. (3) A finite reader summarizes low bits and assigns finite sets of allowed upper parts closed under a tick. This permits at most a fixed gain in bits above starting width. Seek a genuinely different proof rule, beyond renaming or combining these tests.
+Return ONLY a UTF-8 JSON object with keys "check" (Lean term of type Nat → List (List Int) → Bool), "proof" (Lean term, e.g. by block, proving ∀ c d, check c d = true → ∀ x : Nat, ∃ b : Nat, ∀ t : Nat, run c x t ≤ b), "obligations" ([] for complete, else list missing premises). Escape newlines. No Markdown. All natural codes and all d including malformed. Check must compute by kernel reduction on concrete data. Data limit 4096 rows, 4096 entries per row, 16384 integers total of absolute value below 2^63. Lean 4.29.0, Std, no Mathlib. SmallMachineSlow is open. Closed monomorphic terms only, no commands, imports, options, string literals, placeholders, native_decide or extra axioms. AutoImplicit off. Use only constructive computation in check. 64 KiB JSON, 1000000 elaboration heartbeats. First accepted rule freezes, up to four drafts with diagnostic feedback.
+Available definitions and lemmas:
+abbrev State := Fin 3
+abbrev Bit := Fin 2
+def row (c : Nat) (q : State) (b : Bit) : Nat := c / 6^(2*q.val+b.val) % 6
+def next (c : Nat) (q : State) (b : Bit) : State := ⟨row c q b / 2, by unfold row; omega⟩
+def out (c : Nat) (q : State) (b : Bit) : Nat := row c q b % 2
+def low (x : Nat) : Bit := ⟨x % 2, by omega⟩
+def flush (c : Nat) (q : State) : Nat := out c q 0 + 2 * out c (next c q 0) 0
+def Flushes (c : Nat) : Prop := ∀ q : State, flush c q = out c q 0 + 2 * flush c (next c q 0)
+instance (c : Nat) : Decidable (Flushes c) := by unfold Flushes; infer_instance
+def scan (c : Nat) (q : State) (x : Nat) : Nat := if x = 0 then flush c q else out c q (low x) + 2 * scan c (next c q (low x)) (x/2)
+termination_by x
+decreasing_by omega
+def tick (c x : Nat) : Nat := scan c 0 x / 2
+def run (c x : Nat) : Nat → Nat
+  | 0 => x
+  | t+1 => tick c (run c x t)
+theorem scan_zero (c : Nat) (q : State) : scan c q 0 = flush c q
+theorem scan_step {c : Nat} (hf : Flushes c) (q : State) (x : Nat) : scan c q x = out c q (low x) + 2 * scan c (next c q (low x)) (x/2)
+theorem tick_step {c : Nat} (hf : Flushes c) (x : Nat) : tick c x = scan c (next c 0 (low x)) (x/2)
+theorem SmallMachinePump.run_add (c x s t : Nat) : run c x (s+t) = run c (run c x s) t
+theorem SmallMachineBound.finite_max (f : Nat → Nat) (n : Nat) : ∃ b, ∀ i < n, f i ≤ b

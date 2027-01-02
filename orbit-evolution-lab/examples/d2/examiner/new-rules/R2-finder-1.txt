@@ -1,0 +1,407 @@
+structure ShadowMachine where
+  ns : Array Nat
+  os : Array Nat
+  fl : Array Nat
+  emit : Array Nat
+  advance : Array Nat
+
+def shadowMachine (rows : List (List Nat)) : Option ShadowMachine := Id.run do
+  if rows.length != 6 then return none
+  let mut ns : Array Nat := #[]
+  let mut os : Array Nat := #[]
+  for r in rows do
+    match r with
+    | [p,b] =>
+      if p >= 3 || b >= 2 then return none
+      ns := ns.push p
+      os := os.push b
+    | _ => return none
+  let mut fl : Array Nat := #[]
+  for p in [:3] do
+    fl := fl.push (os[2*p]! + 2*os[2*ns[2*p]!]!)
+  for p in [:3] do
+    if fl[p]! != os[2*p]! + 2*fl[ns[2*p]!]! then return none
+  let mut emit : Array Nat := #[]
+  let mut advance : Array Nat := #[]
+  for z in [:18] do
+    let p := z / 6
+    let q := z % 6
+    for a in [:4] do
+      let b := a / 2
+      let e := a % 2
+      let v := if q < 3 then os[2*q+e]! else q % 2
+      let r := if q < 3 then ns[2*q+e]! else 4+e
+      emit := emit.push (2*os[2*p+b]! + v)
+      advance := advance.push (6*ns[2*p+b]! + r)
+  return some { ns, os, fl, emit, advance }
+
+def shadowScan (m : ShadowMachine) (p x : Nat) : Nat := Id.run do
+  let mut q := p
+  let mut y := x
+  let mut w := 1
+  let mut u := 0
+  for _ in [:63] do
+    if y == 0 then break
+    let a := 2*q + y%2
+    u := u + w*m.os[a]!
+    q := m.ns[a]!
+    y := y / 2
+    w := w*2
+  return u + w*m.fl[q]!
+
+def shadowTick (m : ShadowMachine) (x : Nat) : Nat :=
+  shadowScan m m.ns[x%2]! (x/2)
+
+def shadowAnchor (m : ShadowMachine) : Option (List Nat) := Id.run do
+  let mut x := 0
+  let mut seen : List Nat := []
+  for _ in [:256] do
+    if seen.contains x then return some seen
+    if x >= 4611686018427387904 then return none
+    seen := x :: seen
+    x := shadowTick m x
+  return none
+
+structure ShadowConfig where
+  mode : Nat
+  guardSize : Nat
+  levels : Nat
+  policy : Nat
+  mask : Nat
+
+def shadowStart (m : ShadowMachine) (cfg : ShadowConfig) (a : Nat) : Nat :=
+  let e := a%2
+  let q := if cfg.mask / 2^a % 2 == 1 then 4+e else m.ns[e]!
+  6*m.ns[a/2]! + q
+
+def shadowFeature (m : ShadowMachine) (cfg : ShadowConfig)
+    (root : Bool) (f a : Nat) : Nat := Id.run do
+  let mode := cfg.mode
+  if mode == 0 then return 0
+  if mode == 1 then return a
+  if mode == 2 then
+    return if root then shadowStart m cfg a else m.advance[4*f+a]!
+  if mode == 3 then
+    return m.ns[2*(if root then 0 else f)+a/2]!
+  if mode == 4 then
+    let z := if root then shadowStart m cfg a else m.advance[4*(f/4)+a]!
+    return 4*z+a
+  if mode == 5 then
+    return 4*(if root then 4 else f%4)+a
+  if mode == 6 then
+    let p := m.ns[2*(if root then 0 else f/4)+a/2]!
+    return 4*p+a
+  if mode == 7 || mode == 8 || mode == 9 then
+    let depth := mode-5
+    let mut y := a/2
+    let mut v := if root then 0 else f
+    let mut w := 1
+    let mut r := 0
+    for _ in [:depth] do
+      if v == 0 then
+        r := r + w*(m.ns[y]!+1)
+        break
+      let p := (v-1)%3
+      let k := 2*p+y
+      r := r + w*(m.ns[k]!+1)
+      v := (v-1)/3
+      y := m.os[k]!
+      w := 3*w
+    return r
+  if mode == 10 || mode == 11 then
+    let depth := mode-8
+    let mut y := a
+    let mut v := if root then 0 else f
+    let mut w := 1
+    let mut r := 0
+    for _ in [:depth] do
+      if v == 0 then
+        r := r + w*(shadowStart m cfg y+1)
+        break
+      let z := (v-1)%18
+      let k := 4*z+y
+      r := r + w*(m.advance[k]!+1)
+      v := (v-1)/18
+      y := m.emit[k]!
+      w := 18*w
+    return r
+  if mode == 12 then
+    if root then return (shadowStart m cfg a)*4+3
+    let z := f/4
+    let u := f%4
+    let b := m.emit[4*z+a]!/2
+    let p := m.ns[2*(if u == 3 then 0 else u)+b]!
+    return 4*m.advance[4*z+a]!+p
+  if mode == 13 then
+    let p := a/2
+    let q := a%2
+    if p != q then return a+1
+    return if root then 0 else f
+  if mode == 14 then
+    let z := if root then shadowStart m cfg a else m.advance[4*(f/3)+a]!
+    let h := if a == 1 then 1 else if a == 2 then 2 else if root then 0 else f%3
+    return 3*z+h
+  if mode == 15 then
+    let p := m.ns[2*(if root then 0 else f/3)+a/2]!
+    let q := m.ns[2*(if root then 0 else f%3)+a%2]!
+    return 3*p+q
+  if mode == 16 then
+    let z := if root then shadowStart m cfg a else m.advance[4*(f/2)+a]!
+    return 2*z+a%2
+  if mode == 17 then
+    let p := m.ns[2*(if root then 0 else f/2)+a/2]!
+    return 2*p+a%2
+  if mode == 18 then
+    return if root then a else 4 + a
+  return a%2
+
+def shadowKey (m : ShadowMachine) (cfg : ShadowConfig)
+    (old a gen : Nat) : Nat :=
+  let root := old == 0
+  let v := old-1
+  let f := v/32
+  let dist := if root then 0 else (v/4)%8
+  let level := if root then min cfg.levels gen else v%4
+  let k := cfg.guardSize
+  let nextDist :=
+    if k == 0 || a%2 == 1 then 0
+    else if a/2 == 1 && dist >= k then k+1
+    else if dist < k then dist+1
+    else dist
+  1 + 32*shadowFeature m cfg root f a + 4*nextDist + level
+
+structure ShadowGraph where
+  keys : Array Nat := #[0]
+  edges : Array (List (Nat × Nat)) := #[[]]
+  maps : Array (List (Nat × Nat)) := #[[]]
+  pending : List (Bool × Nat × Nat × Nat) := []
+  count : Nat := 0
+
+def shadowNode (g : ShadowGraph) (k : Nat) : Nat × ShadowGraph := Id.run do
+  for i in [:g.keys.size] do
+    if g.keys[i]! == k then return (i,g)
+  let i := g.keys.size
+  return (i, {g with keys := g.keys.push k, edges := g.edges.push [],
+                    maps := g.maps.push []})
+
+def shadowEdge (m : ShadowMachine) (cfg : ShadowConfig)
+    (g : ShadowGraph) (i a gen : Nat) : Nat × ShadowGraph := Id.run do
+  let k := shadowKey m cfg g.keys[i]! a gen
+  let (j,g') := shadowNode g k
+  let l := g'.edges[i]!
+  if l.contains (a,j) then return (j,g')
+  let es := g'.edges.set! i ((a,j)::l)
+  return (j, {g' with edges := es, pending := (false,i,a,j)::g'.pending,
+                      count := g'.count+1})
+
+def shadowMap (g : ShadowGraph) (i z j : Nat) : ShadowGraph :=
+  let l := g.maps[i]!
+  if l.contains (z,j) then g
+  else
+    {g with maps := g.maps.set! i ((z,j)::l),
+            pending := (true,i,z,j)::g.pending, count := g.count+1}
+
+def shadowCompose (m : ShadowMachine) (cfg : ShadowConfig)
+    (g : ShadowGraph) (i a k z j : Nat) : ShadowGraph :=
+  let b := m.emit[4*z+a]!
+  let w := m.advance[4*z+a]!
+  let gen := if i == 0 then 1 else (g.keys[i]!-1)%4+1
+  let (l,g') := shadowEdge m cfg g j b gen
+  shadowMap g' k w l
+
+def shadowChoice (policy b t a : Nat) : Nat × Nat :=
+  if t == 1 then (b,1)
+  else
+    match policy with
+    | 0 => (a,0)
+    | 1 => (1-b,b)
+    | 2 => ((1-b)*a,b)
+    | 3 => (a,b*(1-a))
+    | 4 => (if b == 0 then 1 else a, b*(1-a))
+    | 5 => (if b == 0 then a else 1-a, b*a)
+    | 6 => ((1-b)*a,0)
+    | 7 => (1-b,0)
+    | 8 => (if b == 0 then 1 else 1-a, b*a)
+    | 9 => (if b == 0 then a else 1,0)
+    | _ => (a,0)
+
+structure ShadowSeed where
+  graph : ShadowGraph
+  seeds : Array (Nat × Nat × Nat)
+  terms : List (Nat × Nat × Nat)
+
+def shadowSeedGraph (m : ShadowMachine) (cfg : ShadowConfig) : ShadowSeed := Id.run do
+  let mut g : ShadowGraph := {}
+  let mut ss : Array (Nat × Nat × Nat) := #[(0,0,0),(0,1,0)]
+  let mut ts : List (Nat × Nat × Nat) := []
+  for n in [:1024] do
+    if n >= ss.size then break
+    if g.keys.size > 160 then break
+    let (i,b,t) := ss[n]!
+    if b == 1 then ts := (i,1,t)::ts
+    for a in [:2] do
+      let (e,w) := shadowChoice cfg.policy b t a
+      let (j,g') := shadowEdge m cfg g i (2*b+e) 0
+      g := g'
+      if !ss.contains (j,a,w) then ss := ss.push (j,a,w)
+  return { graph := g, seeds := ss, terms := ts }
+
+def shadowClose (m : ShadowMachine) (cfg : ShadowConfig) (initial : ShadowGraph) :
+    ShadowGraph := Id.run do
+  let mut g := initial
+  for _ in [:2000] do
+    if g.count > 1800 || g.keys.size > 160 then break
+    match g.pending with
+    | [] => break
+    | (isMap,i,v,j)::rest =>
+      g := {g with pending := rest}
+      if isMap then
+        let es := g.edges[i]!
+        for (a,k) in es do
+          g := shadowCompose m cfg g i a k v j
+      else
+        if i == 0 then g := shadowMap g j (shadowStart m cfg v) 0
+        let hs := g.maps[i]!
+        for (z,l) in hs do
+          g := shadowCompose m cfg g i v j z l
+  return g
+
+structure ShadowTerms where
+  values : Array (List (Nat × Nat))
+  queue : List (Nat × Nat × Nat)
+  count : Nat
+  bad : Bool
+
+def shadowInsert (t : ShadowTerms) (i x y : Nat) : ShadowTerms :=
+  let v := t.values[i]!
+  if v.contains (x,y) then t
+  else if x >= 4611686018427387904 || y >= 4611686018427387904 || v.length >= 144 then
+    {t with bad := true}
+  else
+    {values := t.values.set! i ((x,y)::v), queue := (i,x,y)::t.queue,
+     count := t.count+1, bad := t.bad}
+
+def shadowTermClosure (m : ShadowMachine) (g : ShadowGraph)
+    (ts : List (Nat × Nat × Nat)) (budget : Nat) : ShadowTerms := Id.run do
+  let mut t : ShadowTerms :=
+    {values := Array.replicate g.keys.size [], queue := [], count := 0, bad := false}
+  for (i,x,y) in ts do
+    t := shadowInsert t i x y
+  for _ in [:2600] do
+    if t.count > budget || t.bad then break
+    match t.queue with
+    | [] => break
+    | (i,x,y)::rest =>
+      t := {t with queue := rest}
+      if i == 0 then
+        let u := shadowTick m x
+        let v := shadowTick m y
+        let w := if t.values[0]!.contains (u,v) then v else y
+        t := shadowInsert t 0 u w
+      let hs := g.maps[i]!
+      for (z,j) in hs do
+        let q := z%6
+        let u := shadowScan m (z/6) x
+        let v := if q < 3 then shadowScan m q y else q%2+2*y
+        t := shadowInsert t j u v
+        if t.bad || t.count > budget then break
+  return t
+
+def shadowCaps (g : ShadowGraph) (t : ShadowTerms) : Option (Array Nat) := Id.run do
+  let n := g.keys.size
+  let mut caps := Array.replicate n 0
+  for i in [:n] do
+    let mut c := 0
+    for (x,y) in t.values[i]! do
+      if y == 0 then c := max c (x+1)
+    caps := caps.set! i c
+  for _ in [:n+1] do
+    let mut changed := false
+    for i in [:n] do
+      let mut c := caps[i]!
+      for (a,j) in g.edges[i]! do
+        if a%2 == 0 && caps[j]! > 0 then
+          c := max c (a/2 + 2*(caps[j]!-1)+1)
+      if c > 4611686018427387904 then return none
+      if c != caps[i]! then
+        caps := caps.set! i c
+        changed := true
+    if !changed then return some caps
+  return none
+
+def shadowEncode (g : ShadowGraph) (t : ShadowTerms) (ss : Array (Nat × Nat × Nat))
+    (anchors : List Nat) (caps : Array Nat) : Option (List (List Int)) := Id.run do
+  let mut data : Array (List Nat) := #[[0,0,0,0,0,4611686018427387904]]
+  for x in anchors do
+    data := data.push [5,x]
+  for (i,b,w) in ss do
+    data := data.push [4,i,b,w]
+  for i in [:g.keys.size] do
+    for (x,y) in t.values[i]! do
+      data := data.push [1,i,x,y]
+    for (a,j) in g.edges[i]! do
+      data := data.push [2,i,a/2,a%2,j]
+    for (z,j) in g.maps[i]! do
+      data := data.push [3,i,z/6,z%6,j]
+  if data.size > 4096 then return none
+  let mut result : List (List Int) := []
+  let mut total := 0
+  for u in [:data.size] do
+    let i := data.size-1-u
+    let c := if i < caps.size then caps[i]! else 0
+    let r := c :: data[i]!
+    total := total+r.length
+    if total > 16384 then return none
+    result := (r.map Int.ofNat)::result
+  return some result
+
+def shadowAttempt (m : ShadowMachine) (cfg : ShadowConfig) (anchors : List Nat) :
+    Option (List (List Int)) × Nat := Id.run do
+  let s := shadowSeedGraph m cfg
+  let g := shadowClose m cfg s.graph
+  let cost := 10 + g.count + g.keys.size
+  if g.keys.size > 160 || !g.pending.isEmpty || g.count > 1800 then
+    return (none,cost)
+  let budget := 2600 - (g.count+s.seeds.size+anchors.length)
+  if budget == 0 then return (none,cost)
+  let t := shadowTermClosure m g s.terms budget
+  let price := cost+t.count
+  if t.bad || t.count > budget || !t.queue.isEmpty then return (none,price)
+  match shadowCaps g t with
+  | none => return (none,price)
+  | some caps => return (shadowEncode g t s.seeds anchors caps,price)
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  let some m := shadowMachine rows | return none
+  let some anchors := shadowAnchor m | return none
+  let cheap : List (Nat × Nat × Nat) :=
+    [(0,0,0),(1,0,0),(2,0,0),(3,0,0),(0,1,0),(1,1,0),
+     (2,1,0),(3,1,0),(13,0,0),(6,0,0),(7,0,0),(4,0,0),
+     (16,0,0),(5,0,0),(1,2,0),(2,2,0),(3,2,0),(7,1,0),
+     (12,0,0),(10,0,0),(2,0,1),(1,1,1),(2,1,1),(3,1,1)]
+  let wide : List (Nat × Nat × Nat) :=
+    [(4,1,0),(6,1,0),(8,0,0),(8,1,0),(7,2,0),(10,1,0),
+     (12,1,0),(14,0,0),(14,1,0),(16,1,0),(17,1,0),(5,1,0),
+     (2,3,0),(3,3,0),(1,3,0),(0,3,1),(7,1,1),(2,2,1),
+     (2,1,2),(3,1,2),(10,0,1),(9,0,0),(11,0,0),(18,1,1)]
+  let mut spent := 0
+  for phase in [:5] do
+    let settings := if phase == 1 || phase == 4 then wide else cheap
+    let policies :=
+      if phase == 0 then [0,2,1,3]
+      else if phase == 1 then [0,2,1]
+      else if phase == 2 then [6,4,5,7,8,9]
+      else [0,2,1,3]
+    let masks :=
+      if phase < 3 then [0]
+      else if phase == 3 then [1,2,4,8,3,12,5,10,6,9,7,11,13,14,15]
+      else [1,2,4,8,3,12,5,10]
+    for mask in masks do
+      for (mode,k,levels) in settings do
+        for policy in policies do
+          if spent >= 112000 then return none
+          let cfg : ShadowConfig := {mode, guardSize := k, levels, policy, mask}
+          let (answer,cost) := shadowAttempt m cfg anchors
+          spent := spent+cost
+          if let some d := answer then return some d
+  return none
