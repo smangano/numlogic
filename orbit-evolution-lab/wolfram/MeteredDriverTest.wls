@@ -15,20 +15,27 @@ data=MeteredDriverData[];
 check[validQ[data] && Head[viewer]===DynamicModule && Head[ToBoxes[viewer,StandardForm]]===DynamicModuleBox,
   "local files and notebook inputs"];
 check[read["meter.json","wrong"]===$Failed && read["missing.json",meterSHA]===$Failed &&
+  read["prompts.json",warmupSHA]===$Failed && read[FileNameJoin[{"offline","prompts.json"}],promptsSHA]===$Failed &&
   renders[panel[$Failed]],"missing or altered files"];
-check[!validQ[ReplacePart[data,"spent"->1]] && !validQ[ReplacePart[data,"approvedPairs"->1]] &&
+check[data["version"]===3 && Lookup[data["runs"],"scenario"]===
+  {"normal","bad-json","cutoff","all-cutoff","missing-usage","cap","pilot"},
+  "version 3 controls in order"];
+check[!validQ[ReplacePart[data,"version"->2]] && !validQ[ReplacePart[data,"spent"->1]] &&
+  !validQ[ReplacePart[data,"approvedPairs"->1]] && !validQ[ReplacePart[data,{"runs",1,"spent"}->1]] &&
+  !validQ[ReplacePart[data,"warmup"->data["prompts"]]] &&
+  !validQ[ReplacePart[data,{"warmup","repair","instructions"}->42]] &&
   !validQ[ReplacePart[data,{"prompts","finder","input"}->42]] &&
   !validQ[ReplacePart[data,{"prompts","finderRepair","instructions"}->42]] &&
-  !validQ[ReplacePart[data,{"runs",6,"calls",4,"turn"}->1]] &&
+  !validQ[ReplacePart[data,{"runs",7,"calls",4,"turn"}->1]] &&
   !validQ[ReplacePart[data,{"runs",1,"chargedMicros"}->123]] &&
   !validQ[ReplacePart[data,{"runs",1,"calls",1,"maxOutput"}->99999]] &&
   !validQ[ReplacePart[data,{"runs",1,"calls",1,"chargedMicros"}->1]],
   "rejected malformed data"];
-body=FirstCase[viewer,HoldPattern[Dynamic[z_Switch,TrackedSymbols:>{_,_,_,_,_,_}]]:>HoldComplete[z],$Failed,Infinity];
+body=FirstCase[viewer,HoldPattern[Dynamic[z_Switch,TrackedSymbols:>{_,_,_,_,_,_,_}]]:>HoldComplete[z],$Failed,Infinity];
 nav=FirstCase[viewer,HoldPattern[Dynamic[z_Switch,TrackedSymbols:>{_,_,_}]]:>HoldComplete[z],$Failed,Infinity];
 check[body=!=$Failed && nav=!=$Failed,"navigation and body"];
-show[t_,s_:"normal",idx_:1,p_:1,key_:"initial",prop_:"input",part_:body] :=
-  Block[{d=data,tab=t,scenario=s,call=idx,pair=p,ex=key,field=prop},ReleaseHold[part]];
+show[t_,s_:"normal",idx_:1,p_:1,key_:"initial",prop_:"instructions",part_:body,goal_:"warmup"] :=
+  Block[{d=data,tab=t,scenario=s,call=idx,pair=p,objective=goal,ex=key,field=prop},ReleaseHold[part]];
 actions[obj_] := Cases[obj,HoldPattern[Button[_,a_,___]]:>HoldComplete[a],Infinity];
 Do[check[renders[show[t]] && Check[ToBoxes[show[t,"normal",1,1,"initial","input",nav],StandardForm];True,False],
   {t,"initial view"}],{t,tabs}];
@@ -50,18 +57,33 @@ check[run[data,"cap"]["limitMicros"]===143999 && run[data,"cap"]["availableMicro
   run[data,"missing-usage"]["heldMicros"]===144000 && run[data,"missing-usage"]["chargedMicros"]===0 &&
   run[data,"bad-json"]["calls"][[1]]["chargedMicros"]>0 && run[data,"cutoff"]["calls"][[1]]["chargedMicros"]>0,
   "invalid answers count, unknown usage stays held, unaffordable calls stay unsent"];
-cutoff=run[data,"cutoff"]["calls"];
-check[values[cutoff,"outcome"]==={"incomplete","accepted","proved"} &&
-  values[cutoff,"maxOutput"]==={12000,12000,4000} && First[cutoff]["outputTokens"]===12000,
-  "a cut-off first rule leaves a second turn"];
+cutoff=run[data,"cutoff"];
+both=run[data,"all-cutoff"];
+check[cutoff["status"]==="completed" && values[cutoff["calls"],"outcome"]==={"incomplete"} &&
+  values[cutoff["calls"],"outputTokens"]==={12000} && cutoff["heldMicros"]===0 &&
+  !validQ[ReplacePart[data,{"runs",3,"status"}->"halted"]] &&
+  !validQ[ReplacePart[data,{"runs",3,"calls",1,"outcome"}->"proved"]],
+  "one incomplete reply closes the attempt with no credit"];
+check[both["status"]==="halted" && both["reason"]==="first two replies incomplete" &&
+  both["limitMicros"]===3584000 && both["availableMicros"]>0 && both["heldMicros"]===0 &&
+  values[both["calls"],"outcome"]==={"incomplete","incomplete"} &&
+  values[both["calls"],"turn"]==={1,1} && values[both["calls"],"arm"]==={"feedback","retry"} &&
+  values[both["calls"],"outputTokens"]==={12000,12000} && both["chargedMicros"]===2 cutoff["chargedMicros"] &&
+  !validQ[ReplacePart[data,{"runs",4,"reason"}->"insufficient budget"]] &&
+  !validQ[ReplacePart[data,{"runs",4,"status"}->"completed"]] &&
+  !validQ[ReplacePart[data,{"runs",4,"calls",2,"arm"}->"feedback"]],
+  "two incomplete first drafts halt the pilot after separate attempts"];
 pilot=run[data,"pilot"];
 sample=Take[pilot["calls"],4];
-check[values[sample,"kind"]==={"rule","rule","finder","finder"} &&
+check[Length[pilot["calls"]]===32 && values[sample,"kind"]==={"rule","rule","finder","finder"} &&
   values[sample,"turn"]==={1,2,1,2} && values[sample,"outcome"]==={"rejected","accepted","rejected","proved"} &&
   values[sample,"maxOutput"]==={12000,24000-First[sample]["outputTokens"],4000,8000-sample[[3]]["outputTokens"]} &&
   !attemptQ[ReplacePart[sample,{2,"maxOutput"}->24000]] &&
   !attemptQ[ReplacePart[sample,{4,"maxOutput"}->8000]] &&
   !attemptQ[ReplacePart[sample,{1,"outcome"}->"accepted"]] &&
+  !attemptQ[ReplacePart[sample,{1,"outcome"}->"incomplete"]] &&
+  !attemptQ[ReplacePart[sample,{2,"outcome"}->"incomplete"]] &&
+  !attemptQ[ReplacePart[sample,{3,"outcome"}->"incomplete"]] &&
   !attemptQ[ReplacePart[sample,{3,"outcome"}->"proved"]] &&
   !attemptQ[ReplacePart[sample,{3,"outcome"}->"frozen"]] && !attemptQ[sample[[{1,3,2,4}]]],
   "correct repair charges, bounded stages and finality"];
@@ -76,10 +98,18 @@ Do[Module[{card=show["Paired attempts","pilot",1,i],calls,go},
      AllTrue[{"feedback","retry"},Function[arm,With[{s=summary[pilot,i,arm]},
        s[[2]]===2 && s[[4]]<=24000 && s[[5]]===2 && s[[6]]<=8000]]],
      {i,"history and shared output cap"}]],{i,4}];
-Do[With[{card=show["Prompt review","normal",1,1,key,prop]},
-  check[renders[card] && !FreeQ[card,data["prompts"][key][prop]] && !FreeQ[card,Scrollbars->True] &&
-    FreeQ[card,_Button] && FreeQ[card,_Dynamic],{key,prop,"scrollable exact text"}]],
-  {key,Keys[examples]},{prop,{"input","instructions"}}];
-Print["Metered driver passed both notebook inputs, six fake scenarios, all per-call balances, four paired comparisons and ten prompt fields."];
+(* FakeClient counts UTF-8 bytes in both request fields before dispatch. *)
+firstCount[goal_] := 12+Ceiling[Length[ToCharacterCode[StringJoin[Values[data[goal]["initial"]]],"UTF8"]]/3];
+check[firstCount["warmup"]=!=firstCount["prompts"] &&
+  AllTrue[data["runs"],Function[r,r["calls"]==={} || First[r["calls"]]["countedInput"]===firstCount["warmup"]]],
+  "the simulated first call uses the warm-up request"];
+check[!FreeQ[show["Prompt review"],data["warmup"]["initial"]["instructions"]] &&
+  Count[show["Prompt review","normal",1,1,"initial","instructions",nav],_SetterBar,Infinity]===2,
+  "prompt selector opens on the warm-up objective"];
+Do[With[{card=show["Prompt review","normal",1,1,key,prop,body,goal]},
+  check[renders[card] && !FreeQ[card,data[goal][key][prop]] && !FreeQ[card,Scrollbars->True] &&
+    FreeQ[card,_Button] && FreeQ[card,_Dynamic],{goal,key,prop,"scrollable exact text"}]],
+  {goal,Keys[objectives]},{key,Keys[examples]},{prop,{"input","instructions"}}];
+Print["Metered driver passed both notebook inputs, seven fake scenarios, all per-call balances, four paired comparisons and twenty prompt fields."];
 End[];
 Exit[0];

@@ -14,7 +14,8 @@ _EXAMPLES = Path(__file__).resolve().parents[1] / "examples/d2/examiner"
 _SCRIPTS = {
     "normal": ("valid", "finder"),
     "bad-json": ("malformed", "valid", "finder"),
-    "cutoff": ("cutoff", "valid", "finder"),
+    "cutoff": ("cutoff",),
+    "all-cutoff": ("cutoff",) * 8,
     "missing-usage": ("missing",),
     "cap": (),
     "pilot": ("invalid-proof", "valid", "invalid-finder", "finder") * 8,
@@ -70,7 +71,8 @@ class FakeClient:
             # Even incomplete or unmetered replies contain a valid-looking
             # proposal. A driver that ignores the envelope would accept it.
             text = (_EXAMPLES / "erase.json").read_text(encoding="utf-8")
-            used, reasoning = (12000, 11700) if step == "cutoff" else (1600, 1300)
+            used = request["max_output_tokens"] if step == "cutoff" else 1600
+            reasoning = max(0, used - 300)
 
         status = "incomplete" if step == "cutoff" else "completed"
         ident = f"fake-{self.scenario}-{index+1}"

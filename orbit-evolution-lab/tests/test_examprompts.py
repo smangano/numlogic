@@ -81,10 +81,26 @@ class Prompts(unittest.TestCase):
         self.assertEqual(history, dict(status="rejected", check="checkExpr", proof="mySource",
                                        obligations=["stillNeeded"]))
         self.assertNotIn("ExamLP", older)
-        for status in ("malformed", "incomplete", "unknown detail"):
+        for status in ("malformed", "unknown detail"):
             prompt = prompts.rule(2, 500, previous=dict(rule=None, status=status, reason="never forward"))
             self.assertNotIn("never forward", prompt["input"])
             self.assertNotIn("unknown detail", prompt["input"])
+
+    def test_warmup_changes_only_objective_and_omits_cutoffs(self):
+        warm, broad = prompts.examples(warmup=True), prompts.examples()
+        for key in ("initial", "repair", "feedback"):
+            self.assertIn("non-vacuous", warm[key]["instructions"])
+            self.assertNotIn("unseen tables", warm[key]["instructions"])
+            self.assertIn("as many unseen tables", broad[key]["instructions"])
+            self.assertEqual(warm[key]["input"], broad[key]["input"])
+            self.assertEqual(warm[key]["instructions"].split("\n\n")[1:],
+                             broad[key]["instructions"].split("\n\n")[1:])
+        for key in ("finder", "finderRepair"):
+            self.assertEqual(warm[key], broad[key])
+        partial = dict(status="incomplete", rule=dict(check="private"))
+        self.assertEqual(prompts.rule(1, 24000, history=[partial]), broad["initial"])
+        with self.assertRaises(ValueError):
+            prompts.rule(2, 12000, previous=partial)
 
     def test_long_proofs_keep_positions_and_heartbeat_errors_only(self):
         public = [
@@ -114,10 +130,9 @@ class Prompts(unittest.TestCase):
         prior = json.loads(body.split("\n\nFrozen check")[0])
         self.assertEqual(prior, dict(status="rejected", source=one["source"], compiler=error))
         self.assertTrue(request["input"].endswith(check))
-        for status in ("malformed", "incomplete"):
-            req = prompts.finder(check, 2, 4100, previous=dict(one, status=status))
-            self.assertNotIn(error, req["input"])
-        for turn, status in ((1, "rejected"), (2, "proved"), (2, "miss")):
+        req = prompts.finder(check, 2, 4100, previous=dict(one, status="malformed"))
+        self.assertNotIn(error, req["input"])
+        for turn, status in ((1, "rejected"), (2, "proved"), (2, "miss"), (2, "incomplete")):
             with self.assertRaises(ValueError):
                 prompts.finder(check, turn, 4000, previous=dict(one, status=status))
 

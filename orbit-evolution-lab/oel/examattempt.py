@@ -56,6 +56,11 @@ def _ledger(spec):
     # A manual --attempt attaches one final program. Metered journals
     # also charge every unsuccessful finder draft before that freeze.
     calls = [*rows, spec["finder"]] if "finder" in spec else rows + spec.get("finderTurns", [])
+    # A cut-off response costs tokens but is never a draft or a repair.
+    if "cutoff" in spec:
+        calls = [*calls, spec["cutoff"]]
+        if spec["cutoff"]["kind"] == "rule":
+            used += spec["cutoff"]["outputTokens"]
     total = sum(r["inputTokens"] * cal.BUDGET["inputRate"] +
                 r["outputTokens"] * cal.BUDGET["outputRate"] for r in calls)
     return dict(pair=spec["pair"], arm=spec["arm"], turns=[], credit=False, cases=[],

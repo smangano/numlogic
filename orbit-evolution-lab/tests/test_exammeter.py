@@ -275,3 +275,22 @@ class Metering(unittest.TestCase):
             self.assertEqual(row["heldMicros"], 0)
             self.assertEqual(row["reasoningTokens"], 11700)
             self.assertEqual(meter.inspect(self.path)["calls"][0]["answer"], "")
+            raw = db.execute("SELECT answer FROM dispatch").fetchone()[0]
+            self.assertIn('"proof"', raw)  # looks valid, still never delivered
+            with self.assertRaisesRegex(meter.Halt, "cannot score"):
+                m.verdict(row, "accepted")
+            for kind, turn in (("rule", 2), ("finder", 1)):
+                with self.assertRaisesRegex(meter.Halt, "closed this attempt"):
+                    submit(m, arm="retry", kind=kind, turn=turn, max_output=4000)
+            self.assertEqual(len(client.counts), 1)
+
+    def test_only_visible_incomplete_fragments_are_retained(self):
+        part = dict(type="output_text", text="a")
+        message = dict(type="message", role="assistant",
+                       content=[part, None, dict(type="refusal", text="secret")])
+        reply = dict(status="incomplete", output=[
+            None, dict(message, type="reasoning"), dict(message, role="tool"),
+            message, dict(message, content=[dict(part, text="b")])])
+        self.assertEqual(meter._partial(reply), "ab")
+        self.assertEqual(meter._answer(reply), ("incomplete", ""))
+        self.assertEqual(meter._partial(dict(status="incomplete")), "")

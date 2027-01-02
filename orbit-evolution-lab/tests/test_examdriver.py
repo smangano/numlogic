@@ -43,6 +43,59 @@ class Driver(unittest.TestCase):
             self.assertEqual([c["history"] for c in calls],
                              [pair-1, pair-1, 0, 0] if arm == "feedback" else [0, 0, 0, 0])
 
+    def test_cutoffs_are_billed_but_never_drafts(self):
+        client = examfake.FakeClient("all-cutoff")
+        with (patch.object(examfake, "FakeClient", return_value=client),
+              patch.object(driver, "_parse_rule") as parse, patch.object(gate, "library") as bank,
+              patch.object(gate, "screen_term") as screen, patch.object(driver, "_finder") as finder):
+            report = driver.simulate(self.path, "all-cutoff")
+        for blocked in (parse, bank, screen, finder):
+            blocked.assert_not_called()
+        self.assertEqual((len(client.counts), len(client.requests)), (2, 2))
+        self.assertEqual(report["status"], "halted")
+        self.assertEqual(report["reason"], "first two replies incomplete")
+        self.assertEqual([r["arm"] for r in report["calls"]], ["feedback", "retry"])
+        self.assertEqual(len(trial.history(self.path)), 2)
+        for row in trial.history(self.path):
+            self.assertEqual(row["transcript"]["turns"], [])
+            self.assertEqual(row["outcome"]["turns"], [])
+            self.assertEqual(row["outcome"]["status"], "incomplete")
+            self.assertEqual(row["outcome"]["remainingOutput"], 12000)
+            self.assertNotIn("proof", json.dumps(row))
+        driver._check(report, trial.history(self.path))
+
+    def test_later_cutoffs_do_not_trigger_opening_stop_or_enter_history(self):
+        # First request is a complete malformed reply. Then the attempted
+        # repair and every remaining first reply are cut short.
+        client = examfake.FakeClient("pilot")
+        with (patch.dict(examfake._SCRIPTS, pilot=("malformed",) + ("cutoff",)*8),
+              patch.object(examfake, "FakeClient", return_value=client),
+              patch.object(gate, "admit") as admit, patch.object(driver, "_finder") as finder):
+            report = driver.simulate(self.path, "pilot", bank=object())
+        admit.assert_not_called()
+        finder.assert_not_called()
+        self.assertEqual(report["status"], "completed")
+        self.assertEqual(len(client.requests), 9)
+        self.assertTrue(all(c["history"] == 0 for c in report["calls"]))
+        self.assertNotIn("Earlier attempt", str(client.requests))
+        self.assertEqual([len(a["transcript"]["turns"]) for a in trial.history(self.path)],
+                         [1] + [0]*7)
+
+    def test_incomplete_finder_ends_attempt_without_evaluation(self):
+        with (patch.dict(examfake._SCRIPTS, normal=("valid", "cutoff")),
+              patch.object(gate, "admit") as admit, patch.object(examsearch, "program") as program,
+              patch.object(trial, "_finish") as evaluate):
+            admit.return_value.__enter__.return_value = (None, "a"*64)
+            report = driver.simulate(self.path, "normal", bank=object())
+        program.assert_not_called()
+        evaluate.assert_not_called()
+        self.assertEqual([c["outcome"] for c in report["calls"]], ["accepted", "incomplete"])
+        row = trial.history(self.path)[0]
+        self.assertEqual(row["transcript"]["cutoff"]["kind"], "finder")
+        self.assertEqual(row["outcome"]["finderTurns"], [])
+        self.assertEqual(row["outcome"]["estimatedMicros"], report["chargedMicros"])
+        self.assertFalse(row["outcome"]["credit"])
+
     def test_strict_rule_object(self):
         raw = (gate.HERE/"erase.json").read_text()
         self.assertEqual(driver._rule(raw), json.loads(raw))

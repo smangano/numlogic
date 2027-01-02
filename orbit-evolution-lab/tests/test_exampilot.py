@@ -113,6 +113,37 @@ class Pilot(unittest.TestCase):
             pilot._execute(self.path, self.frozen, client, live=True)
         return ledger, report
 
+    def test_archive_preserved_and_candidate_cannot_run(self):
+        self.assertEqual(pilot._digest(pilot.ARCHIVE.read_bytes()), pilot.ARCHIVE_SHA256)
+        self.assertEqual(json.loads(self.frozen)["stage"], "offline-warmup")
+        with (patch.object(examhttp, "_ci", return_value=False),
+              patch.object(pilot, "_approved_path") as paths,
+              self.assertRaisesRegex(pilot.Refused, "offline rehearsals only")):
+            pilot._launch()
+        paths.assert_not_called()
+        self.assertEqual(self.env["OPENAI_API_KEY"], self.key)
+
+    def test_archived_summary_needs_the_historical_manifest(self):
+        self.path.touch(mode=0o600)
+        report = dict(mode="live", manifestSHA256=pilot.ARCHIVE_SHA256)
+        with patch.object(pilot.exampilotreport, "build", return_value=report):
+            self.assertEqual(pilot._export(), report)
+            with (patch.object(pilot, "ARCHIVE", pilot.FREEZE), self.assertRaises(pilot.Refused)):
+                pilot._export()
+
+    def test_all_cutoff_wire_stops_before_third_preflight(self):
+        wire = examfake.Wire()
+        wire.client = examfake.FakeClient("all-cutoff")
+        ledger, report = self.exercise(wire)
+        self.assertEqual((wire.counts, wire.generations), (2, 2))
+        self.assertEqual((report["status"], report["proofs"]), ("halted", 0))
+        self.assertEqual(report["rule"]["repairAttempts"], 0)
+        self.assertEqual([a["status"] for a in report["attempts"]], ["incomplete"]*2)
+        self.assertEqual(ledger["heldMicros"], 0)
+        self.assertEqual(report["totals"]["chargedMicros"], ledger["chargedMicros"])
+        for call in ledger["calls"]:
+            self.assertEqual(call["answer"], "")
+
     def test_timeout_leaves_full_hold(self):
         wire = examfake.Wire()
         seen = []

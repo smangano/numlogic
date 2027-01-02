@@ -69,6 +69,19 @@ def _usage(reply, counted, maximum):
                 chargedMicros=_cost(inp, out), heldMicros=0)
 
 
+def _partial(reply):
+    """Only visible assistant fragments belong in the private dispatch record."""
+    items = reply.get("output")
+    if not isinstance(items, list):
+        return ""
+    return "".join(part["text"] for msg in items
+                   if isinstance(msg, dict) and msg.get("type") == "message"
+                   and msg.get("role") == "assistant" and isinstance(msg.get("content"), list)
+                   for part in msg["content"]
+                   if isinstance(part, dict) and part.get("type") == "output_text"
+                   and isinstance(part.get("text"), str))
+
+
 def _answer(reply):
     """Extract the visible answer only. Never feed partial output to Lean."""
     if reply.get("status") == "incomplete":
@@ -100,8 +113,11 @@ def _report(db, detailed=False):
             "SELECT event, request, answer, elapsed, receipt FROM dispatch ORDER BY rowid"):
         row = json.loads(raw)
         if detailed:
-            row.update(request=json.loads(req), answer=answer, elapsedMs=ms,
-                       receipt=json.loads(receipt) if receipt else None)
+            receipt = json.loads(receipt) if receipt else None
+            # Partial text stays in SQLite, even for the detailed CLI.
+            if receipt and receipt.get("status") == "incomplete":
+                answer = ""
+            row.update(request=json.loads(req), answer=answer, elapsedMs=ms, receipt=receipt)
         calls.append(row)
     charged = sum(c["chargedMicros"] for c in calls)
     held = sum(c["heldMicros"] for c in calls)
@@ -167,6 +183,8 @@ class Meter:
         # The two stages have independent, nontransferable output balances.
         old = [c for c in report["calls"]
                if (c["pair"], c["arm"]) == (row["pair"], row["arm"])]
+        if any(c["outcome"] == "incomplete" for c in old):
+            raise Halt("incomplete reply closed this attempt")
         kind = row["kind"]
         if kind == "rule":
             if any(c["kind"] == "finder" or c["outcome"] == "accepted" for c in old):
@@ -177,7 +195,7 @@ class Meter:
         if row["turn"] != len(stage)+1:
             raise Halt(f"{kind} turns must be consecutive")
         if (kind == "finder" and stage and
-                stage[-1]["outcome"] not in ("rejected", "resource", "malformed", "incomplete")):
+                stage[-1]["outcome"] not in ("rejected", "resource", "malformed")):
             raise Halt("finder repair requires a failed draft")
         prefix = "rule" if kind == "rule" else "search"
         if row["maxOutput"] + sum(c["outputTokens"] for c in stage) > BUDGET[prefix+"Output"]:
@@ -202,12 +220,25 @@ class Meter:
                 WHERE rowid=?""", (_json(row), answer, elapsed,
                                     None if receipt is None else _json(receipt), ident))
 
+            if row["outcome"] == "incomplete":
+                # Commit the stop with the receipt, before any new preflight.
+                calls = _report(self.db)["calls"]
+                if len(calls) == 2 and all(c["outcome"] == "incomplete" for c in calls):
+                    self.db.execute("""UPDATE campaign SET status='halted',
+                        reason='first two replies incomplete' WHERE status='running'""")
+
+    def stopped(self):
+        return self.db.execute("SELECT status FROM campaign").fetchone()[0] != "running"
+
     def verdict(self, row, outcome):
         key = (row["pair"], row["arm"], row["kind"], row["turn"])
         with self.db:
             raw, = self.db.execute("SELECT event FROM dispatch WHERE pair=? AND arm=? AND kind=? AND turn=?",
                                    key).fetchone()
-            event = dict(json.loads(raw), outcome=outcome)
+            event = json.loads(raw)
+            if event["outcome"] == "incomplete":
+                raise Halt("cannot score an incomplete reply")
+            event["outcome"] = outcome
             self.db.execute("UPDATE dispatch SET event=? WHERE pair=? AND arm=? AND kind=? AND turn=?",
                             (_json(event), *key))
         row["outcome"] = outcome
@@ -275,7 +306,8 @@ class Meter:
             reason = None
             row["availableMicros"] += reserve-row["chargedMicros"]
         row["outcome"] = outcome
-        self._record_dispatch(ident, row, answer, elapsed, receipt)
+        private = _partial(reply) if receipt["status"] == "incomplete" else answer
+        self._record_dispatch(ident, row, private, elapsed, receipt)
         if reason:
             raise Halt(reason)
         if outcome == "failed":

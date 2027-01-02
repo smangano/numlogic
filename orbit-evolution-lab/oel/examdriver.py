@@ -9,7 +9,7 @@ from . import examattempt as trial, examcalibration as cal, examiner as gate
 from . import examfake, exammeter, examprompts, examsearch
 from .examsandbox import ExamError
 
-SCENARIOS = ("normal", "bad-json", "cutoff", "missing-usage", "cap", "pilot")
+SCENARIOS = ("normal", "bad-json", "cutoff", "all-cutoff", "missing-usage", "cap", "pilot")
 B = cal.BUDGET
 
 
@@ -58,12 +58,13 @@ def _finder(meter, spec, check):
         if call is None:
             return notes, "context", None, None
         left -= call["outputTokens"]
+        if call["outcome"] == "incomplete":
+            spec["cutoff"] = dict(kind="finder", **_tokens(call))
+            return notes, "incomplete", None, None
         spec.setdefault("finderTurns", []).append(_tokens(call))
         note = dict(**_tokens(call), status="malformed", reason="No complete finder program.")
         notes.append(note)
-        if call["outcome"] == "incomplete":
-            note["status"] = "incomplete"
-        elif call["outcome"] == "received":
+        if call["outcome"] == "received":
             try:
                 program = examsearch.program(text.encode())
                 note["sourceDigest"] = sha256(program).hexdigest()
@@ -92,20 +93,23 @@ def _attempt(bank, meter, pair, arm, history):
             if left < 16:  # Do not request a fragment after budget exhaustion.
                 break
             def render(older):
-                return examprompts.rule(turn, left, previous=previous, history=older)
+                return examprompts.rule(turn, left, previous=previous, history=older, warmup=True)
             cap = B["ruleFirstOutput"] if turn == 1 else left
             call, text = meter.request(pair, arm, "rule", turn, cap, render, history)
             if call is None:
                 status = "context"
                 break
             left -= call["outputTokens"]  # Includes the provider's reasoning tokens.
+            if call["outcome"] == "incomplete":
+                spec["cutoff"] = dict(kind="rule", **_tokens(call))
+                status = "incomplete"
+                break
             obj, reason = (_parse_rule(text) if call["outcome"] == "received"
                            else (None, "No complete rule object."))
             draft = dict(**_tokens(call), rule=obj)
             spec["turns"].append(draft)
             if obj is None:
-                state = "incomplete" if call["outcome"] == "incomplete" else "malformed"
-                note = dict(**_tokens(call), status=state, reason=reason)
+                note = dict(**_tokens(call), status="malformed", reason=reason)
             else:
                 single = dict(pair=pair, arm=arm, turns=[draft])
                 compiled, session = trial._compile(bank, single, stack)
@@ -123,7 +127,7 @@ def _attempt(bank, meter, pair, arm, history):
         # No evaluation results may influence which program is frozen.
         finder_notes = []
         check = obj["check"] if obj else ""
-        if status != "context":
+        if status not in ("context", "incomplete"):
             try:
                 gate.screen_term("check", check)
             except ExamError:
@@ -149,7 +153,7 @@ def _attempt(bank, meter, pair, arm, history):
 def _schedule(scenario):
     if scenario not in SCENARIOS:
         raise ValueError("unknown rehearsal")
-    if scenario != "pilot":
+    if scenario not in ("pilot", "all-cutoff"):
         yield 1, "feedback"
         return
     for item in cal.plan()["pairs"][:B["pilot"]]:
@@ -168,7 +172,9 @@ def _drive(db, scenario, bank, client):
     try:
         for pair, arm in _schedule(scenario):
             outcome = _attempt(bank, meter, pair, arm, history if arm == "feedback" else ())
-            if arm == "feedback":
+            if meter.stopped():
+                break
+            if arm == "feedback" and outcome["status"] != "incomplete":
                 history.append(outcome)
     except (exammeter.Halt, ExamError) as err:
         return meter.finish("halted", str(err)[:500])
@@ -179,13 +185,14 @@ def simulate(path, scenario, *, bank=None):
     """Create one exclusive simulation journal. No paid mode here."""
     if scenario not in SCENARIOS:
         raise ValueError("unknown rehearsal")
-    limit = cal.estimate(B["pilot"]) if scenario == "pilot" else cal.estimate(1)//B["arms"]
+    limit = (cal.estimate(B["pilot"]) if scenario in ("pilot", "all-cutoff")
+             else cal.estimate(1)//B["arms"])
     if scenario == "cap":
         limit = B["ruleInput"]*B["inputRate"] + B["ruleFirstOutput"]*B["outputRate"] - 1
     with exammeter.journal(path, scenario, limit) as db:
         trial.init_journal(db)
         client = examfake.FakeClient(scenario)
-        if bank is not None or scenario in ("cap", "missing-usage"):
+        if bank is not None or scenario in ("cap", "missing-usage", "cutoff", "all-cutoff"):
             # These scripted cases never return a complete, metered answer.
             return _drive(db, scenario, bank, client)
         with gate.library() as library:
@@ -208,7 +215,7 @@ def controls():
                 if repair.get("raw") != '{"check":' or "JSON line 1" not in repair.get("parser", ""):
                     raise RuntimeError("missing JSON repair details")
             runs.append(report)
-    return dict(version=2, model=B["model"], spent=0, approvedPairs=0, runs=runs)
+    return dict(version=3, model=B["model"], spent=0, approvedPairs=0, runs=runs)
 
 
 def _check_prompts(calls):
@@ -216,6 +223,8 @@ def _check_prompts(calls):
     for c in calls:
         text = c["request"]["input"]
         if c["kind"] == "rule":
+            if c["request"]["instructions"] != examprompts.examples(warmup=True)["initial"]["instructions"]:
+                raise RuntimeError("wrong warm-up objective")
             expected = c["pair"]-1 if c["arm"] == "feedback" else 0
             if (text.count("Earlier attempt") != expected or
                     any(s in text for s in ("missingData", "def search", "ExamLP"))):
@@ -230,12 +239,13 @@ def _check(report, rows):
     expected = {
         "normal": ["accepted", "proved"],
         "bad-json": ["malformed", "accepted", "proved"],
-        "cutoff": ["incomplete", "accepted", "proved"],
+        "cutoff": ["incomplete"],
+        "all-cutoff": ["incomplete", "incomplete"],
         "missing-usage": ["unreconciled"],
         "cap": [],
         "pilot": ["rejected", "accepted", "rejected", "proved"] * 8,
     }
-    status = "halted" if scenario in ("cap", "missing-usage") else "completed"
+    status = "halted" if scenario in ("cap", "missing-usage", "all-cutoff") else "completed"
     outcomes = [c["outcome"] for c in report["calls"]]
     credits = sum(r["outcome"]["credit"] for r in rows)
     if (outcomes != expected[scenario] or report["status"] != status

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "spent": 0,
+  "credit": false,
+  "promptSHA256": "d8d20fa582ade46054a2d6ca1e1ae34f81eecb5140624d0a82d3a8fb04fd5da7",
+  "promptFileSHA256": "0fd6cfebe64be64d9f33b9516de2708367a89b6e4bc5ddfba6c6ab69c0b889fc",
+  "model": "Codex (inherited GPT-6)",
+  "settings": "Fresh contexts, no tools by instruction, one reply, no effort override",
+  "witnessCode": 0,
+  "witnessSource": "manual after submission",
+  "agents": [
+    {
+      "id": "A",
+      "sha256": "05b8822db59c704dda8e13656d04fae70518cb38b7bb8855187e58fb93a9b137",
+      "characters": 5193,
+      "bytes": 5387,
+      "obligations": 0,
+      "witness": "verified",
+      "data": [
+        []
+      ],
+      "diagnostic": "",
+      "rule": "accepted"
+    },
+    {
+      "id": "B",
+      "sha256": "ca6f83cc295fb258111213acd1374db65eb2b461efb74380622de8366720f8aa",
+      "characters": 4698,
+      "bytes": 4812,
+      "obligations": 0,
+      "witness": "verified",
+      "data": [
+        [
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "diagnostic": "",
+      "rule": "accepted"
+    },
+    {
+      "id": "C",
+      "sha256": "05270fcbf833b15649157d4d7b47c45727514342cf134650225ab3720a1f1701",
+      "characters": 11280,
+      "bytes": 11675,
+      "obligations": 0,
+      "witness": "untested",
+      "data": null,
+      "diagnostic": "submission.proof:85:72: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`",
+      "rule": "rejected"
+    }
+  ]
+}

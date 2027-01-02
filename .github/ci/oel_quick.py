@@ -67,5 +67,5 @@ if __name__ == "__main__":
             "test_examiner.Boundary", "test_examsandbox.Policy",
             "test_examprices", "test_examsearch.Protocol", "test_examwarnings.Boundaries",
             "test_examattempt.Limits", "test_exammeter.Metering", "test_examprompts.Prompts",
-            "test_examdriver.Driver", "test_examhttp.Transport",
+            "test_examdriver.Driver", "test_examcompletion.Artifacts", "test_examhttp.Transport",
             "test_exampilotreport.PilotReport", "test_exampilot.Pilot")

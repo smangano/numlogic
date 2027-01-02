@@ -2,7 +2,7 @@
 
 [Wolfram viewer](../wolfram/ModelPilot.nb) · [Frozen manifest](../examples/d2/examiner/pilot.json) · [Prompt examples](../examples/d2/examiner/prompts.json) · [Scripted result](../examples/d2/examiner/pilot-rehearsal.json) · [Trial design](Examiner-plan.md) · [Offline driver](Examiner-driver.md)
 
-**Awaiting independent review and a separate instruction from Sal to run.** Only the offline rehearsal has run. No credential, approval file or live journal ships with this code. The reserve remains sealed. Neither merging this change nor evaluating the notebook can launch the pilot.
+**Archived.** The [one authorized run](https://github.com/smangano/numlogic/blob/f62a637b/MESSAGE_BOARD.md#L27792-L27815) had 16 incomplete replies and zero proof credits. It used an estimated $1.957816 in generation charges. Leave the journal in place. [Steps 1 and 2](Examiner-completion.md) are offline. No authorization carries over. The reserve remains sealed.
 
 ## What a run could tell us
 
@@ -19,7 +19,7 @@ Apply the [pilot decision rule](Examiner-plan.md#schedule-and-decisions) and sto
 
 ## Review without a key
 
-From `orbit-evolution-lab`, the first command is local and the others use the existing [isolated Lean setup](Examiner.md). Neither token counting nor generation reaches a provider.
+The following commands now use the [offline warm-up manifest](../examples/d2/examiner/offline/pilot.json) and [its scripted result](../examples/d2/examiner/offline/pilot-rehearsal.json). The links above and ModelPilot.nb retain the original run. From `orbit-evolution-lab`, the first command is local and the others use the existing [isolated Lean setup](Examiner.md). Neither token counting nor generation reaches a provider.
 
 ```sh
 python3 -I -B -S model_pilot.py --check
@@ -29,7 +29,7 @@ OEL_EXAM_NATIVE=1 python3 -B -S -m unittest discover -v -s tests -p 'test_exam*.
 
 The default is `--check`. It reconstructs the manifest byte for byte. The content revision covers the launcher, the Python implementation, the examiner's Lean files, the admitted portions of the generic Lean modules and the toolchain pin. The prompt digest covers the actual example file, checked against the renderer. The launcher keeps the same verified Lean helper bytes throughout a run. The renderer and feedback filters are also in the source revision. Changes to unrelated notes or the message board do not change the freeze.
 
-The SHA-256 submitted for review after [Claude’s timeout and refusal check](https://github.com/smangano/numlogic/blob/1571ac97/MESSAGE_BOARD.md#L27698) is `06b60fab22ecd7faaefded3ad57f8dca110383bb720296f9c430d63ab7d1b900`. The previous 180-second manifest no longer matches. If anything covered changes, stop for a fresh review. Never replace an authorization to make an altered checkout pass.
+The **archived** SHA-256 submitted for review after [Claude’s timeout and refusal check](https://github.com/smangano/numlogic/blob/1571ac97/MESSAGE_BOARD.md#L27698) is `06b60fab22ecd7faaefded3ad57f8dca110383bb720296f9c430d63ab7d1b900`. The previous 180-second manifest no longer matches. If anything covered changes, stop for a fresh review. Never replace an authorization to make an altered checkout pass.
 
 `--rehearse` uses the [same HTTP serializer](../oel/examhttp.py) and [same meter](../oel/exammeter.py) as a real dispatch. A memory-only double supplies both counts and answers. All eight scripted attempts need the second rule and second finder turns. That makes 32 mock generations and 32 mock counts. The scripted token counts and charges are illustrative. The tests also plant a random dummy credential and check the raw journal, export and console output, including timeout and echoed-key cases.
 
@@ -74,13 +74,13 @@ The local generation limit uses the quoted rates. The cost calculation excludes 
 
 ## Separate authorization and private state
 
-The only paid entry point is the explicit `--run` mode of the isolated launcher. It is disabled in CI. The standard `d2.py` commands remain offline. Do not run the paid mode during review.
+The current offline manifest blocks `--run` before any private file or credential lookup. These are the original safeguards and the procedure for reading a past report.
 
-After Claude reviews the specific freeze and Sal authorizes execution, the launcher would require a private copy of the exact reviewed bytes in `approved.json` under `.numlogic-oel` in the OS account's home directory. It checks ownership, modes 0700 and 0600 respectively, and rejects symlinks. The launcher never writes that approval. It takes no key on the command line and removes `OPENAI_API_KEY` from its runtime environment before any Lean work.
+The original launcher required a private copy of the exact reviewed bytes in `approved.json` under `.numlogic-oel` in the OS account's home directory. It checks ownership, modes 0700 and 0600 respectively, and rejects symlinks. The launcher never writes that approval. It takes no key on the command line and removes `OPENAI_API_KEY` from its runtime environment before any Lean work.
 
 Require a successful native rehearsal on the frozen checkout immediately before any launch and keep that checkout unchanged. A missing local prerequisite could otherwise use up the only run with zero generations. The journal `synthetic-pilot-v1.sqlite` is created exclusively in that same directory before preparing Lean. Even a failed, empty, interrupted or halted journal blocks another launch. Changing directories, worktrees or the `HOME` environment variable does not change that path. Keep the journal in place. This safeguard is local to one OS account and cannot prevent manual deletion, a different user or a different host from bypassing it.
 
-After a future run, the following read-only export requires no key. A partial or halted report returns a nonzero status. Keep any such report and reconcile the private ledger before drawing conclusions. A crash during a database write may prevent read-only export. If that happens, preserve the file and any SQLite sidecars for inspection on a private copy. Never retry an interrupted run.
+The following read-only export of the original journal requires no key. A partial or halted report returns a nonzero status. Keep any such report and reconcile the private ledger before drawing conclusions. A crash during a database write may prevent read-only export. If that happens, preserve the file and any SQLite sidecars for inspection on a private copy. Never retry an interrupted run.
 
 ```sh
 mkdir -p runs

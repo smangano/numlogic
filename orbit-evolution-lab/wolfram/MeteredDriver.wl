@@ -1,16 +1,19 @@
 (* Inspect local fake-client records and proposed prompt text as inert data.
    The viewer never calls a provider, starts a process or evaluates prompt text. *)
 BeginPackage["OrbitEvolutionLab`MeteredDriver`"];
-MeteredDriverData::usage="MeteredDriverData[] validates the local fake-client run and proposed prompts.";
+MeteredDriverData::usage="MeteredDriverData[] validates seven local fake-client runs and both prompt sets.";
 MeteredDriverView::usage="MeteredDriverView[] opens the call ledger, paired attempts and exact prompt examples.";
 Begin["`Private`"];
 
 folder=ExpandFileName[FileNameJoin[{DirectoryName[$InputFileName],"..","examples","d2","examiner"}]];
-meterSHA="8d497b84774716b5ee8e238026f90d1232e44a9f3325a2d39e5cae7c5cb9f8e1";
+meterSHA="86e2db18d8de9377f010eb13dceea6257d3520bee00cf5452a846d898891e1c1";
 promptsSHA="0fd6cfebe64be64d9f33b9516de2708367a89b6e4bc5ddfba6c6ab69c0b889fc";
+warmupSHA="a4a319529f58411f86645092ae446b2d8ec3d7720308e44c03c4c9ff1bc1c5d1";
 tabs={"Call ledger","Paired attempts","Prompt review"};
 scenarios={"normal"->"Normal","bad-json"->"Invalid JSON","cutoff"->"Cut off",
-  "missing-usage"->"Missing usage","cap"->"Insufficient funds","pilot"->"All four pairs"};
+  "all-cutoff"->"Both cut off","missing-usage"->"Missing usage",
+  "cap"->"Insufficient funds","pilot"->"All four pairs"};
+objectives={"warmup"->"Warm-up","prompts"->"Ambitious objective"};
 examples={"initial"->"Initial rule","repair"->"Rule repair",
   "feedback"->"Earlier attempts","finder"->"Initial finder","finderRepair"->"Finder repair"};
 navy=RGBColor["#19364B"];teal=RGBColor["#006F6D"];violet=RGBColor["#58529A"];
@@ -39,8 +42,9 @@ values[{},_] := {};
 values[cs_,key_] := Lookup[cs,key];
 naturalQ[x_] := IntegerQ[x] && x>=0;
 usageQ[c_] := With[{u=Lookup[c,{"inputTokens","outputTokens","reasoningTokens"}]},
-  If[u==={Null,Null,Null},c["heldMicros"]===reserve[c] && c["chargedMicros"]===0,
-    AllTrue[u,naturalQ] && u[[3]]<=u[[2]] &&
+  If[u==={Null,Null,Null},c["outcome"]==="unreconciled" && c["heldMicros"]===reserve[c] && c["chargedMicros"]===0,
+    c["outcome"]=!="unreconciled" && AllTrue[u,naturalQ] && u[[3]]<=u[[2]] &&
+    (c["outcome"]=!="incomplete" || u[[2]]===c["maxOutput"]) &&
     u[[1]]===c["countedInput"] && u[[2]]<=c["maxOutput"] &&
     c["chargedMicros"]===price[c] && c["heldMicros"]===0]];
 callQ[c_] := AssociationQ[c] && MemberQ[{"feedback","retry"},c["arm"]] &&
@@ -53,7 +57,7 @@ callQ[c_] := AssociationQ[c] && MemberQ[{"feedback","retry"},c["arm"]] &&
   c["history"]<=If[c["kind"]==="rule" && c["arm"]==="feedback",c["pair"]-1,0] &&
   c["reservedMicros"]===reserve[c] && usageQ[c];
 runQ[r_] := Module[{cs,free},
-  If[!AssociationQ[r] || !MemberQ[{"completed","halted"},r["status"]] ||
+  If[!AssociationQ[r] || r["spent"]=!=0 || !MemberQ[{"completed","halted"},r["status"]] ||
     !StringQ[r["reason"]] || !AllTrue[Lookup[r,{"limitMicros","chargedMicros","heldMicros","availableMicros"}],naturalQ],
     Return[False]];
   cs=r["calls"];free=r["limitMicros"];
@@ -71,26 +75,43 @@ stageQ[cs_,kind_] := Module[{used=values[Most[cs],"outputTokens"]},
     values[cs,"maxOutput"]===Prepend[sharedOutput[kind]-Accumulate[used],firstOutput[kind]]];
 attemptQ[cs_] := With[{rules=Select[cs,#["kind"]==="rule"&],finders=Select[cs,#["kind"]==="finder"&]},
   Length[rules]>0 && cs===Join[rules,finders] && stageQ[rules,"rule"] && stageQ[finders,"finder"] &&
+    FreeQ[Most[values[cs,"outcome"]],"incomplete"] &&
     FreeQ[Most[values[rules,"outcome"]],"accepted"] &&
-    (Length[finders]<2 || MemberQ[{"rejected","resource","malformed","incomplete"},First[finders]["outcome"]])];
-scheduleQ[r_] := If[r["scenario"]==="pilot",
-  r["status"]==="completed" && r["limitMicros"]===3584000 && r["heldMicros"]===0 &&
-    And@@Flatten[Table[attemptQ[Select[r["calls"],#["pair"]===p && #["arm"]===a&]],
-      {p,4},{a,{"feedback","retry"}}]],
-  If[r["scenario"]==="cap",r["limitMicros"]===firstHold-1 && r["calls"]==={},
-    r["limitMicros"]===448000 && attemptQ[r["calls"]]]];
-validQ[d_] := AssociationQ[d] && d["version"]===2 && d["model"]==="gpt-6.2-sol" &&
+    FreeQ[values[rules,"outcome"],"proved"] && FreeQ[values[finders,"outcome"],"accepted"] &&
+    (Length[finders]<2 || MemberQ[{"rejected","resource","malformed"},First[finders]["outcome"]])];
+(* In the halted cutoff control the first two replies are incomplete.
+   Each belongs to a different attempt in pair 1. *)
+script=<|"normal"->{"accepted","proved"},"bad-json"->{"malformed","accepted","proved"},
+  "cutoff"->{"incomplete"},"all-cutoff"->{"incomplete","incomplete"},
+  "missing-usage"->{"unreconciled"},"cap"->{},
+  "pilot"->Flatten[ConstantArray[{"rejected","accepted","rejected","proved"},8]]|>;
+stops=<|"all-cutoff"->"first two replies incomplete","missing-usage"->"missing usage",
+  "cap"->"insufficient budget"|>;
+slots=Flatten[Table[If[OddQ[p],{{p,"feedback"},{p,"retry"}},{{p,"retry"},{p,"feedback"}}],{p,4}],1];
+slot[c_] := Lookup[c,{"pair","arm"}];
+scheduleQ[r_] := Module[{s=r["scenario"],cs=r["calls"],groups},
+  groups=SplitBy[cs,slot];
+  values[cs,"outcome"]===script[s] &&
+    r["status"]===If[KeyExistsQ[stops,s],"halted","completed"] &&
+    r["reason"]===Lookup[stops,s,"end of simulated schedule"] &&
+    r["limitMicros"]===Switch[s,"cap",firstHold-1,"pilot"|"all-cutoff",3584000,_,448000] &&
+    (slot[First[#]]& /@ groups)===Take[slots,Switch[s,"cap",0,"all-cutoff",2,"pilot",8,_,1]] &&
+    AllTrue[groups,attemptQ]];
+promptsQ[set_] := AssociationQ[set] && AllTrue[Lookup[set,Keys[examples]],
+  Function[p,AssociationQ[p] && AllTrue[Lookup[p,{"instructions","input"}],StringQ]]];
+validQ[d_] := AssociationQ[d] && d["version"]===3 && d["model"]==="gpt-6.2-sol" &&
   d["spent"]===0 && d["approvedPairs"]===0 && MatchQ[d["runs"],{__Association}] &&
-  Sort[Lookup[d["runs"],"scenario"]]===Sort[Keys[scenarios]] && AllTrue[d["runs"],runQ] &&
-  AllTrue[d["runs"],scheduleQ] &&
-  AssociationQ[d["prompts"]] && AllTrue[Lookup[d["prompts"],Keys[examples]],
-    Function[p,AssociationQ[p] && AllTrue[Lookup[p,{"instructions","input"}],StringQ]]];
+  Lookup[d["runs"],"scenario"]===Keys[scenarios] && AllTrue[d["runs"],runQ] &&
+  AllTrue[d["runs"],scheduleQ] && AllTrue[Lookup[d,Keys[objectives]],promptsQ] &&
+  d["warmup"]["initial"]["instructions"]=!=d["prompts"]["initial"]["instructions"];
 read[file_,digest_] := With[{p=FileNameJoin[{folder,file}]},
   If[FileType[p]===File && FileByteCount[p]<=2^22 && FileHash[p,"SHA256","HexString"]===digest,
     Import[p,"RawJSON"],$Failed]];
-MeteredDriverData[] := Quiet@Check[Module[{d=read["meter.json",meterSHA],p=read["prompts.json",promptsSHA]},
-  If[!AssociationQ[d] || !AssociationQ[p],Return[$Failed]];
-  d=Append[d,"prompts"->p];If[TrueQ[validQ[d]],d,$Failed]],$Failed];
+MeteredDriverData[] := Quiet@Check[Module[{d=read["meter.json",meterSHA]},
+  If[!AssociationQ[d],Return[$Failed]];
+  d=Join[d,<|"warmup"->read[FileNameJoin[{"offline","prompts.json"}],warmupSHA],
+    "prompts"->read["prompts.json",promptsSHA]|>];
+  If[TrueQ[validQ[d]],d,$Failed]],$Failed];
 
 run[d_,s_] := SelectFirst[d["runs"],#["scenario"]===s&];
 balances[r_,n_] := Module[{c=r["calls"][[n]],charged,held,free,v},
@@ -105,7 +126,12 @@ bar[values_,cap_] := With[{ends=Prepend[Accumulate[values],0]/Max[1,cap]},
 outcome[r_,c_] := Which[
   c["heldMicros"]>0,note["The client did not report usage. Keep the whole amount on hold and stop. A zero charge here means the amount is unknown.",apricot],
   r["scenario"]==="bad-json" && c["turn"]===1 && c["kind"]==="rule",note["The next draft gets the malformed JSON and the parser error. This call still uses its reported tokens.",apricot],
-  c["outcome"]==="incomplete",note["The draft ran out of tokens. The first rule turn used 12,000, leaving another 12,000 for repair. Advance one call to see the new draft.",apricot],
+  c["outcome"]==="incomplete",note[Column[{
+    line["The driver charges the reported tokens and closes this attempt. The partial text never reaches Lean or a repair prompt. It earns no proof credit.",708],
+    line[Which[
+      r["scenario"]==="cutoff","The single scheduled attempt is over, so the schedule is complete even though the proof is unfinished.",
+      c["arm"]==="feedback","Advance one call to see the retry arm start its own attempt with a fresh allowance.",
+      True,"The first two replies were incomplete. The driver halts before pair 2, even with funds available."],708]}],apricot],
   c["kind"]==="finder" && c["outcome"]==="rejected",note[Row[{
     "The program failed the synthetic test. The next finder turn can use ",sharedOutput["finder"]-c["outputTokens"],
     " more output tokens. It receives no target results."}],apricot],
@@ -121,8 +147,10 @@ ledger[r_,n_] := Module[{c,rows},
   c=r["calls"][[n]];rows=balances[r,n];
   Column[{
     title[Row[{"Pair ",c["pair"],"    ·    ",Capitalize[c["arm"]],"    ·    ",Capitalize[c["kind"]]," ",c["turn"],
-      "    ·    ",Style[c["outcome"],If[c["heldMicros"]>0,rust,teal]]}]],
-    line[Row[{"Simulated limit   ",mono[usd[r["limitMicros"]]],Spacer[28],"Charged and held amounts below include earlier calls."}]],
+      "    ·    ",Style[c["outcome"],If[c["heldMicros"]>0 || c["outcome"]==="incomplete",rust,teal]]}]],
+    line[Row[{"Simulated limit   ",mono[usd[r["limitMicros"]]],Spacer[28],
+      "Final schedule status   ",Style[r["status"],Bold,navy],Spacer[28],
+      "Proofs credited   ",Count[values[r["calls"],"outcome"],"proved"]}]],
     table[{"Balance","Charged","Held","Available","Share of limit"},
       MapThread[Function[{name,v},{name,Style[usd[v[[1]]],violet],Style[usd[v[[2]]],rust],
         Style[usd[v[[3]]],teal],bar[v,r["limitMicros"]]}],{{"Before","Reserved","After"},rows}]],
@@ -131,7 +159,7 @@ ledger[r_,n_] := Module[{c,rows},
        {"Reservation",inputLimit[c["kind"]],c["maxOutput"],"included",usd[c["reservedMicros"]]},
        {"Usage",showCount[c["inputTokens"]],showCount[c["outputTokens"]],showCount[c["reasoningTokens"]],
          If[c["heldMicros"]>0,"unknown",usd[c["chargedMicros"]]]}}],
-    line[hint["The hold uses the full input allowance. Each million input tokens costs $2 in this simulation. Each million generated tokens costs $10, including reasoning."]],
+    line[hint["Balances include earlier calls. The hold covers the full input allowance. Simulated rates per million tokens are $2 for input and $10 for output, including reasoning."]],
     outcome[r,c]
   },Spacings->.78]];
 
@@ -157,9 +185,13 @@ paired[r_,pair_,visit_] := Module[{selected},
         {k,selected}]],
     note["Click a call number for its balance. The fake client supplies the answers, so a difference between arms here says nothing about the value of feedback."]
   },Spacings->.78]];
-review[p_,example_,field_] := With[{s=p[example][field]},
+review[d_,objective_,example_,field_] := With[{s=d[objective][example][field]},
   Column[{
     title[Row[{example/.examples,"    ·    ",Capitalize[field],"    ·    ",StringLength[s]," characters"}]],
+    line[Which[
+      MemberQ[{"finder","finderRepair"},example],"Both objectives use the same finder prompts. Switch to Initial rule and compare Instructions to see the difference.",
+      objective==="warmup","The rehearsal asks for a short proof. A narrow condition is enough if at least one scanner code and legal certificate pass the check.",
+      True,"The original objective asks for a condition that covers as many unseen tables as possible. The ledger uses the warm-up prompts."]],
     line[Switch[example,
       "initial","Read the starting request. Does any wording suggest a particular proof method?",
       "repair","Look for the earlier draft and compiler feedback. Can the author locate the error?",
@@ -176,7 +208,8 @@ navigate[r_,i_,move_] := With[{n=Length[r["calls"]]},
     Button["›",move[Min[n,i+1]],ImageSize->32],hint[Row[{"Call ",i," of ",n}]]},Spacer[8]]]];
 panel[$Failed] := Column[{title["The saved rehearsal could not be verified."],
   line["Use a complete checkout with matching metering and prompt files. No data have been evaluated."],mono[folder]}];
-panel[data_] := DynamicModule[{d=data,tab="Call ledger",scenario="normal",call=1,pair=1,ex="initial",field="input"},
+panel[data_] := DynamicModule[{d=data,tab="Call ledger",scenario="normal",call=1,pair=1,
+  objective="warmup",ex="initial",field="instructions"},
   Column[{
     Row[{Style["FAKE CLIENT",Bold,teal],Spacer[16],hint["Paid calls   0     ·     Spent   $0.00     ·     Approved pairs   0"],Spacer[20],hint[data["model"]]}],
     SetterBar[Dynamic[tab],tabs],
@@ -184,12 +217,13 @@ panel[data_] := DynamicModule[{d=data,tab="Call ledger",scenario="normal",call=1
       "Call ledger",Row[{PopupMenu[Dynamic[scenario,(scenario=#;call=1)&],scenarios],
          navigate[run[d,scenario],call,(call=#)&]},Spacer[14]],
       "Paired attempts",Row[{hint["Pair"],SetterBar[Dynamic[pair],Range[4]]},Spacer[9]],
-      "Prompt review",Row[{PopupMenu[Dynamic[ex],examples],SetterBar[Dynamic[field],{"instructions"->"Instructions","input"->"Input"}]},Spacer[12]]],
+      "Prompt review",Row[{SetterBar[Dynamic[objective],objectives],PopupMenu[Dynamic[ex],examples],
+        SetterBar[Dynamic[field],{"instructions"->"Instructions","input"->"Input"}]},Spacer[12]]],
       TrackedSymbols:>{tab,scenario,call}],
     Dynamic[Switch[tab,
       "Call ledger",ledger[run[d,scenario],call],
       "Paired attempts",paired[run[d,"pilot"],pair,(scenario="pilot";call=#;tab="Call ledger")&],
-      "Prompt review",review[d["prompts"],ex,field]],TrackedSymbols:>{tab,scenario,call,pair,ex,field}],
+      "Prompt review",review[d,objective,ex,field]],TrackedSymbols:>{tab,scenario,call,pair,objective,ex,field}],
     Tooltip[hint["Local replay     ·     No external requests     ·     No approval or reserve access"],folder]
   },Spacings->.8],UnsavedVariables:>{d}];
 MeteredDriverView[] := panel[MeteredDriverData[]];
