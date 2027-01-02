@@ -284,7 +284,8 @@ class Runner:
     def _check(status, output):
         if not status:
             return
-        if output.startswith(("bwrap:", "sandbox-exec:")):
+        if (output.startswith(("bwrap:", "sandbox-exec:")) or
+                "failed to create thread" in output.lower()):
             raise ExamError("unavailable", output[:1000])
         exhausted = ("out of memory", "memory limit", "stack overflow", "heartbeat",
                      "deterministic timeout", "failed to map segment", "cannot allocate memory")

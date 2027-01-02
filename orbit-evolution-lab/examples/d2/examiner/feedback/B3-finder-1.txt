@@ -1,0 +1,300 @@
+def b3TickBit (c : Array Nat) : Nat → Nat → Nat → Nat × Nat
+  | 0, _, b => (0,b)
+  | n+1, q, b =>
+    let r := b3TickBit c n (q/3) b
+    let z := c[2*(q%3)+r.2]!
+    (3*r.1+z/2,z%2)
+
+def b3Front (c : Array Nat) (n t x : Nat) : Nat × Nat := Id.run do
+  let mut q := 0
+  let mut y := 0
+  let mut z := x
+  for i in [:n] do
+    let w := b3TickBit c (min i t) q (z%2)
+    z := z/2
+    if i < t then
+      q := 3*w.1+c[w.2]!/2
+    else
+      q := w.1
+      y := y + 2^(i-t)*w.2
+  return (q,y)
+
+def b3Word (rs : Array (Array Nat)) (p x n : Nat) :
+    Nat × Nat × List (Nat × Int) := Id.run do
+  let mut a := p
+  let mut w := 0
+  let mut z := x
+  let mut f : List (Nat × Int) := []
+  for _ in [:n] do
+    let i := a%rs.size
+    let r := rs[i]!
+    let b := z%2
+    if b == 1 then
+      f := (a,(2:Int)^w) :: f
+    w := w + r[2*b+1]!
+    a := a-i+r[2*b]!
+    z := z/2
+  return (a,w,f)
+
+def b3Scale (f : List (Nat × Int)) (m : Int) : List (Nat × Int) :=
+  f.map (fun z => (z.1,m*z.2))
+
+def b3Dot (f : List (Nat × Int)) (w : Array Int) : Int :=
+  f.foldl (fun a z => a + z.2 * w[z.1]!) 0
+
+def b3Graph (c : Array Nat) (rs : Array (Array Nat)) (k t0 t1 : Nat) (sep : Bool) :
+    Option (Array (Array Nat) × Array (Nat × List (Nat × Int)) ×
+      Array (Nat × Nat × List (Nat × Int))) := Id.run do
+  let n := 2^k
+  let m := (if sep then n else 1)*rs.size
+  let front := n/2*(2^t0+2^t1)-1
+  let depth := max t0 t1
+  let lim := min 750 ((16383-7*(n-1+m))/(7+depth)-front)
+  if lim == 0 then return none
+  let mut nodes : Array (Array Nat) := #[]
+  let mut roots : Array (Nat × List (Nat × Int)) := #[]
+  let mut ix : Std.HashMap (List Nat) Nat := {}
+  let mut eqs : Array (Nat × Nat × List (Nat × Int)) := #[]
+  for a in [:n] do
+    let t := if a%2 == 0 then t0 else t1
+    for j in [:(2^t)] do
+      let (q,d) := b3Front c (k+t) t (a+n*j)
+      let p := if sep then d*rs.size else 0
+      let (h,e,f) := b3Word rs (if sep then a*rs.size else 0) j t
+      let key := [t,q,p,h,e+8]
+      let idn := (ix[key]?).getD nodes.size
+      if idn == nodes.size then
+        nodes := nodes.push key.toArray
+        ix := ix.insert key idn
+      let bias := (m+d,(256:Int)) :: (m+a,(-256:Int)) :: b3Scale f (-512)
+      roots := roots.push (idn,bias)
+  for i in [:lim] do
+    if i >= nodes.size then break
+    let s := nodes[i]!
+    let t := s[0]!
+    let q := s[1]!
+    let p := s[2]!
+    let h := s[3]!
+    let e := s[4]!
+    let mut u := q
+    let mut y := 0
+    for j in [:(2*t)] do
+      let w := b3TickBit c t u 0
+      u := w.1
+      y := y + w.2*2^j
+    let term := b3Word rs p y (2*t)
+    eqs := eqs.push (0,0,b3Scale term.2.2 256)
+    let l := rs[p%rs.size]!
+    let r := rs[h%rs.size]!
+    for b in [:2] do
+      let (v,o) := b3TickBit c t q b
+      let lp := p-p%rs.size+l[2*o]!
+      let rh := h-h%rs.size+r[2*b]!
+      let lm := l[2*o+1]!
+      let rm := r[2*b+1]!
+      if e+rm < lm then return none
+      let ne := min (8+3*t+2) (e+rm-lm)
+      let key := [t,v,lp,rh,ne]
+      let j := (ix[key]?).getD nodes.size
+      if j == nodes.size then
+        if j >= lim then return none
+        nodes := nodes.push key.toArray
+        ix := ix.insert key j
+      let mut f : List (Nat × Int) := []
+      if o == 1 then f := (p,256) :: f
+      if b == 1 then f := (h,-((2:Int)^e)) :: f
+      eqs := eqs.push (j,2^lm,f)
+  if eqs.size != 3*nodes.size then return none
+  return some (nodes,roots,eqs)
+
+def b3Compact (n : Nat) (f : List (Nat × Int)) : List (Nat × Int) × Int := Id.run do
+  let mut a := Array.replicate n (0:Int)
+  for (i,v) in f do
+    a := a.set! i (a[i]!+v)
+  let mut g := 0
+  for v in a do
+    g := Nat.gcd g v.natAbs
+  let mut row : List (Nat × Int) := []
+  let mut rhs : Int := 0
+  for i in [:n] do
+    if a[i]! != 0 then
+      let b := a[i]! / Int.ofNat g
+      row := (i,b) :: row
+      rhs := rhs-b
+  return (row,rhs)
+
+def b3Bounds (roots : Array (Nat × List (Nat × Int)))
+    (eqs : Array (Nat × Nat × List (Nat × Int))) (w : Array Int) :
+    Option (Array Int × List (List (Nat × Int) × Int)) := Id.run do
+  let n := eqs.size/3
+  let costs := eqs.map (fun e => b3Dot e.2.2 w)
+  let caps := roots.map (fun e => b3Dot e.2 w)
+  let mut vals : Array Int := #[]
+  let mut paths : Array (List (Nat × Int)) := #[]
+  for i in [:n] do
+    vals := vals.push costs[3*i]!
+    paths := paths.push eqs[3*i]!.2.2
+  for _ in [:(min 48 (n+2))] do
+    let mut cuts : List (List (Nat × Int) × Int) := []
+    for i in [:roots.size] do
+      let (j,f) := roots[i]!
+      if 2*vals[j]!+caps[i]! > 0 then
+        let row := b3Compact w.size (f ++ b3Scale paths[j]! 2)
+        if row.1.all (fun z => z.2 >= 0) then return none
+        if cuts.length < 24 && !cuts.contains row then cuts := row :: cuts
+    if !cuts.isEmpty then return some (#[],cuts)
+    let old := vals
+    let prev := paths
+    let mut changed := false
+    for i in [:n] do
+      for b in [:2] do
+        let h := 3*i+1+b
+        let (j,m,f) := eqs[h]!
+        let z := Int.ofNat m * old[j]! + costs[h]!
+        if z > vals[i]! then
+          if z >= (2:Int)^62 then return none
+          vals := vals.set! i z
+          paths := paths.set! i (f ++ b3Scale prev[j]! (Int.ofNat m))
+          changed := true
+    if !changed then return some (vals,[])
+  return none
+
+def b3Solve (roots : Array (Nat × List (Nat × Int)))
+    (eqs : Array (Nat × Nat × List (Nat × Int))) (n : Nat) :
+    Option (Array Nat × Array Nat) := Id.run do
+  if n > 256 then return none
+  let mut w := Array.replicate n (1:Int)
+  let mut cs : List (List (Nat × Int) × Int) := []
+  for _ in [:12] do
+    match b3Bounds roots eqs w with
+    | none => return none
+    | some (v,cuts) =>
+      if cuts.isEmpty then return some (w.map Int.toNat,v.map Int.toNat)
+      cs := cuts ++ cs
+      match ExamLP.solve n cs with
+      | none => return none
+      | some sol =>
+        if sol.length != n then return none
+        w := sol.toArray.map (fun z => z+1)
+        if w.any (fun z => z < 1 || z >= (2:Int)^50) then return none
+  return none
+
+def b3Readers (rs : Array (Array Nat)) (k : Nat) (sep : Bool) (w : Array Nat) :
+    Array (Array Nat) := Id.run do
+  let n := 2^k
+  let m := (if sep then n else 1)*rs.size
+  let mut a : Array (Array Nat) := #[]
+  for i in [:k] do
+    let h := 2^i
+    for j in [:h] do
+      let mut r := #[2^(k-i-1)*(w[m+j]!+1)-1]
+      for b in [:2] do
+        let x := j+h*b
+        let q := if i+1 == k then n-1+(if sep then x*rs.size else 0) else 2*h-1+x
+        let v := if i+1 == k then w[m+x]! else 1
+        r := r.push q |>.push 2 |>.push v
+      a := a.push r
+  for i in [:m] do
+    let r := rs[i%rs.size]!
+    let s := n-1+(i-i%rs.size)
+    a := a.push #[0,s+r[0]!,2^r[1]!,0,s+r[2]!,2^r[3]!,w[i]!]
+  return a
+
+def b3Read (a : Array (Array Nat)) (x n : Nat) : Nat × Nat × Nat := Id.run do
+  let mut p := 0
+  let mut u := 1
+  let mut l := 0
+  let mut z := x
+  for _ in [:n] do
+    let r := a[p]!
+    let j := 3*(z%2)
+    l := l+u*r[j+3]!
+    u := u*r[j+2]!
+    p := r[j+1]!
+    z := z/2
+  return (p,u,l)
+
+def b3Stack (t q : Nat) : List Nat := Id.run do
+  let mut l := []
+  let mut v := q
+  for _ in [:t] do
+    l := (v%3) :: l
+    v := v/3
+  return l.reverse
+
+def b3Attempt (c : Array Nat) (rs : Array (Array Nat)) (k t0 t1 : Nat) (sep : Bool) :
+    Option (List (List Int)) := do
+  let (nodes,roots,eqs) ← b3Graph c rs k t0 t1 sep
+  let n := 2^k
+  let (w,z) ← b3Solve roots eqs ((if sep then n else 1)*rs.size+n)
+  let a := b3Readers rs k sep w
+  let mut d := [[a.size]]
+  for r in a do
+    d := r.toList :: d
+  for i in [:(k+max t0 t1)] do
+    for x in [:(2^i)] do
+      let t := if i == 0 then max t0 t1 else if x%2 == 0 then t0 else t1
+      if i < k+t then
+        let (q,y) := b3Front c i t x
+        let (p,u,l) := b3Read a y (i-t)
+        let (h,v,r) := b3Read a x i
+        d := ([t-i,p,u,l,h,v,r] ++ b3Stack (min i t) q) :: d
+  for i in [:nodes.size] do
+    let s := nodes[i]!
+    d := ([0,n-1+s[2]!,256,0,n-1+s[3]!,2^s[4]!,z[i]!] ++ b3Stack s[0]! s[1]!) :: d
+  if d.length > 4096 || d.any (fun r => r.any (fun v => v >= 2^63)) then return ← none
+  return d.reverse.map (List.map Int.ofNat)
+
+def b3Pair (a b u v : Nat) (mask : Nat) : Array (Array Nat) :=
+  #[#[a,1+mask%2,b,1+mask/2%2],#[u,1+mask/4%2,v,1+mask/8%2]]
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  if rows.length != 6 then return none
+  let mut c : Array Nat := #[]
+  for r in rows do
+    match r with
+    | [q,b] =>
+      if q >= 3 || b >= 2 then return none
+      c := c.push (2*q+b)
+    | _ => return none
+  let raw : Array (Array Nat) := #[#[0,1,0,1]]
+  let last := b3Pair 0 1 0 1 0
+  let phase := b3Pair 1 1 0 0 0
+  let parity := b3Pair 0 1 1 0 0
+  let mut machine : Array (Array Nat) := #[]
+  for i in [:3] do
+    machine := machine.push #[c[2*i]!/2,1,c[2*i+1]!/2,1]
+  let contexts : Array (Array (Array Nat)) :=
+    #[raw,last,phase,parity,machine,#[#[0,1,2,1],#[0,1,2,1],#[1,1,3,1],#[1,1,3,1]],
+      #[#[1,1,1,1],#[2,1,2,1],#[0,1,0,1]],b3Pair 1 0 0 0 0,b3Pair 0 1 0 0 0]
+  for r in contexts do
+    for t in [1,2,3,4] do
+      if let some d := b3Attempt c r 1 t t true then return some d
+    for t in [1,2] do
+      if let some d := b3Attempt c r 2 t t true then return some d
+  for t in [5,6,7] do
+    if let some d := b3Attempt c raw 1 t t false then return some d
+  for k in [3,4] do
+    for t in [1,2,3] do
+      if let some d := b3Attempt c raw k t t true then return some d
+  let mut weighted : Array (Array (Array Nat)) :=
+    #[#[#[0,1,0,2]],#[#[0,2,0,1]],#[#[0,2,0,3]],#[#[0,3,0,2]],
+      #[#[0,1,0,3]],#[#[0,3,0,1]]]
+  for mask in [1,14,8,7,2,13,4,11,6,9,5,10] do
+    weighted := weighted.push (b3Pair 0 1 0 1 mask)
+  for mask in [3,12,6,9,1,14,8,7] do
+    weighted := weighted.push (b3Pair 0 1 1 0 mask)
+  for r in weighted do
+    for t in [1,2,3,4] do
+      if let some d := b3Attempt c r 1 t t true then return some d
+    if r.size == 1 then
+      for t in [1,2,3] do
+        if let some d := b3Attempt c r 2 t t true then return some d
+  for r in [raw,last,phase,parity,machine,weighted[0]!,weighted[1]!] do
+    for (u,v) in [(1,2),(2,1),(1,3),(3,1),(2,3),(3,2),(2,4),(4,2)] do
+      if let some d := b3Attempt c r 1 u v true then return some d
+    for t in [3,4] do
+      if let some d := b3Attempt c r 2 t t true then return some d
+    for t in [4,5,6] do
+      if let some d := b3Attempt c r 1 t t false then return some d
+  return none

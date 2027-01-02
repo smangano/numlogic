@@ -1,0 +1,1 @@
+[["proof","simp only [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] at h1 h2 hb ⊢","simp only [Nat.mul_add, Nat.mul_left_comm, Nat.mul_comm] at h1 h2 hb ⊢"]]

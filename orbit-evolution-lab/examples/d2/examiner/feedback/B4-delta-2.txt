@@ -1,0 +1,1 @@
+[["proof","    rw [fe (flush c q), fe (flush c q / 2), hz, fz]\n    rfl\n  have sl","    rw [fe (flush c q), fe (flush c q / 2), hz, fz]\n  have sl"]]

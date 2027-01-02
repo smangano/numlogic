@@ -1,0 +1,236 @@
+private abbrev B4Vec := Nat × Nat
+private abbrev B4Mat := B4Vec × B4Vec
+private abbrev B4Pair := B4Mat × B4Mat
+private abbrev B4Table := Array B4Vec
+private abbrev B4Interval := B4Vec × B4Vec
+private abbrev B4Constraint := List (Nat × Int) × Int
+
+private def b4dot (u v : B4Vec) : Nat := u.1 * v.1 + u.2 * v.2
+
+private def b4plus (u v : B4Vec) : B4Vec := (u.1 + v.1, u.2 + v.2)
+
+private def b4le (u v : B4Vec) : Bool := decide (u.1 ≤ v.1 ∧ u.2 ≤ v.2)
+
+private def b4row (v : B4Vec) (m : B4Mat) : B4Vec :=
+  (v.1*m.1.1 + v.2*m.2.1, v.1*m.1.2 + v.2*m.2.2)
+
+private def b4act (a : B4Mat) (v : B4Vec) : B4Vec :=
+  (b4dot a.1 v, b4dot a.2 v)
+
+private def b4prod (a b : B4Mat) : B4Mat :=
+  (b4row a.1 b, b4row a.2 b)
+
+private def b4pick (m : B4Pair) (b : Nat) : B4Mat :=
+  if b == 0 then m.1 else m.2
+
+private def b4sel (r : B4Vec) (i : Nat) : Nat :=
+  if i == 0 then r.1 else r.2
+
+private def b4get (a : B4Mat) (i : Nat) : B4Vec :=
+  if i == 0 then a.1 else a.2
+
+private def b4slope (u v : B4Vec) : Bool := decide (u.2 * v.1 ≤ v.2 * u.1)
+
+private def b4cut (s : B4Interval) (big small : B4Vec) : Option B4Interval :=
+  if big.1 < small.1 then
+    if big.2 < small.2 then none else
+    let r := (big.2-small.2, small.1-big.1)
+    if !b4slope r s.2 then none else
+    if b4slope s.1 r then some (r,s.2) else some s
+  else if big.2 < small.2 then
+    let r := (small.2-big.2, big.1-small.1)
+    if !b4slope s.1 r then none else
+    if b4slope r s.2 then some (s.1,r) else some s
+  else some s
+
+private def b4grow (m : B4Pair) (p z : B4Vec) : Bool :=
+  b4le (b4plus z p) (b4act m.1 z) && b4le (b4plus z p) (b4act m.2 z)
+
+private def b4tails (tab : B4Table) (m : B4Pair) : Array B4Mat := Id.run do
+  let mut ts : Array B4Mat := #[]
+  for q in [:3] do
+    let u := tab[2*q]!
+    let v := tab[2*u.1]!
+    let a : B4Mat := if v.2 == 1 then b4prod (b4pick m u.2) m.2
+                     else if u.2 == 1 then m.2 else ((1,0),(0,1))
+    ts := ts.push a
+  return ts
+
+private def b4paths (tab : B4Table) (m : B4Pair) (ts : Array B4Mat)
+    (s : B4Interval) (depth : Nat) : Option B4Interval := do
+  let mut bounds := s
+  let mut level : Array (Nat × B4Vec × B4Vec) :=
+    #[(tab[0]!.1,m.1.1,(1,0)),(tab[1]!.1,m.2.1,(1,0))]
+  for k in [:depth] do
+    let mut kids : Array (Nat × B4Vec × B4Vec) := #[]
+    for (q,u,v) in level do
+      let s' ← b4cut bounds u (b4row v ts[q]!)
+      bounds := s'
+      if k+1 < depth then
+        for b in [:2] do
+          let r := tab[2*q+b]!
+          kids := kids.push (r.1, b4row u (b4pick m b), b4row v (b4pick m r.2))
+    level := kids
+  return bounds
+
+private def b4shrink (v u : B4Vec) (a : Nat) : B4Vec :=
+  if a == 0 then v else (min v.1 (u.1 / a), min v.2 (u.2 / a))
+
+private def b4caps (tab : B4Table) (m : B4Pair) : Array B4Vec := Id.run do
+  let mut h : Array B4Vec := Array.replicate 6 (65536,65536)
+  for b in [:2] do
+    let j := 2 * tab[b]!.1
+    h := h.set! j (b4shrink h[j]! (b4pick m b).1 1)
+  for _ in [:8] do
+    let mut changed := false
+    for k in [:6] do
+      let a := b4pick m tab[k]!.2
+      let b := b4pick m (k%2)
+      let t := 2 * tab[k]!.1
+      let u := b4row h[2*(k/2)]! b
+      let v := b4row h[2*(k/2)+1]! b
+      let x := b4shrink (b4shrink h[t]! u a.1.1) v a.2.1
+      let y := b4shrink (b4shrink h[t+1]! u a.1.2) v a.2.2
+      if x != h[t]! || y != h[t+1]! then
+        h := h.set! t x
+        h := h.set! (t+1) y
+        changed := true
+    if !changed then break
+  return h
+
+private def b4screen (tab : B4Table) (m : B4Pair) (p : B4Vec) :
+    Option (B4Interval × Array B4Mat × Array B4Vec) := do
+  if !b4le p (b4act m.1 p) || !b4le p (b4act m.2 p) then none else
+  let s ← b4cut ((1,0),(0,1)) m.1.1 (1,0)
+  let s ← b4cut s m.1.2 (0,1)
+  let s ← b4cut s m.2.1 (1,0)
+  let s ← b4cut s m.2.2 (0,1)
+  if !b4grow m p (b4plus s.1 s.2) then none else
+  let ts := b4tails tab m
+  let s ← b4paths tab m ts s 4
+  if !b4grow m p (b4plus s.1 s.2) then none else
+  let h := b4caps tab m
+  let mut bounds := s
+  for i in [:6] do
+    let s' ← b4cut bounds h[i]! (b4get ts[i/2]! (i%2))
+    bounds := s'
+  if !b4grow m p (b4plus bounds.1 bounds.2) then none else
+  let s ← b4paths tab m ts bounds 7
+  if !b4grow m p (b4plus s.1 s.2) then none else
+  return (s,ts,h)
+
+private def b4valid (tab : B4Table) (m : B4Pair) (ts : Array B4Mat)
+    (z : B4Vec) (h : Array B4Vec) : Bool := Id.run do
+  for b in [:2] do
+    if !b4le h[2*tab[b]!.1]! (b4pick m b).1 then return false
+  for i in [:6] do
+    if b4dot h[i]! z < b4dot (b4get ts[i/2]! (i%2)) z then return false
+  for k in [:6] do
+    let r := tab[k]!
+    let a := b4pick m r.2
+    let b := b4pick m (k%2)
+    let t := 2*r.1
+    let lhs := b4prod a (h[t]!,h[t+1]!)
+    let rhs := b4prod (h[2*(k/2)]!,h[2*(k/2)+1]!) b
+    if !b4le lhs.1 rhs.1 || !b4le lhs.2 rhs.2 then return false
+  return true
+
+private def b4combine (xs : List (Nat × Int)) : List (Nat × Int) := Id.run do
+  let mut ans : List (Nat × Int) := []
+  for i in [:12] do
+    let mut n : Int := 0
+    for (j,v) in xs do
+      if i == j then n := n+v
+    if n != 0 then ans := (i,n)::ans
+  return ans
+
+private def b4solve (tab : B4Table) (m : B4Pair) (ts : Array B4Mat)
+    (z : B4Vec) (cap : Array B4Vec) : Option (Array B4Vec) := do
+  let mut cs : List B4Constraint := []
+  for i in [:6] do
+    let t := b4dot (b4get ts[i/2]! (i%2)) z
+    cs := ([(2*i,-(Int.ofNat z.1)),(2*i+1,-(Int.ofNat z.2))],-(Int.ofNat t))::cs
+    cs := ([(2*i,1)],Int.ofNat cap[i]!.1)::cs
+    cs := ([(2*i+1,1)],Int.ofNat cap[i]!.2)::cs
+  for k in [:6] do
+    let r := tab[k]!
+    let a := b4pick m r.2
+    let b := b4pick m (k%2)
+    for i in [:2] do
+      let u := b4get a i
+      for j in [:2] do
+        let t := 4*r.1+j
+        let l := 4*(k/2)+2*i
+        let terms := b4combine [(t, Int.ofNat u.1), (t+2, Int.ofNat u.2),
+          (l,-(Int.ofNat (b4sel b.1 j))), (l+1,-(Int.ofNat (b4sel b.2 j)))]
+        if !terms.isEmpty then cs := (terms,0)::cs
+  let vals ← ExamLP.solve 12 cs
+  let a := vals.toArray
+  if a.size != 12 then none else
+  let mut h : Array B4Vec := #[]
+  for i in [:6] do
+    h := h.push (a[2*i]!.toNat,a[2*i+1]!.toNat)
+  if b4valid tab m ts z h then some h else none
+
+private def b4primitive (v : B4Vec) : B4Vec :=
+  let g := Nat.gcd v.1 v.2
+  (v.1/g,v.2/g)
+
+private def b4choices (s : B4Interval) : List B4Vec := Id.run do
+  let u := b4primitive s.1
+  let v := b4primitive s.2
+  if u == v then return [u]
+  let mut vs : Array B4Vec := #[(1,1),u,v,b4primitive (b4plus u v)]
+  for k in [1:10] do
+    for j in [:k+1] do
+      if Nat.gcd j (k-j) == 1 then vs := vs.push (j,k-j)
+  return vs.toList.eraseDups.filter (fun z => b4slope u z && b4slope z v)
+
+private def b4matrices : Array B4Mat := Id.run do
+  let mut mats : Array B4Mat := #[]
+  for s in [1:11] do
+    for i in [1:s+1] do
+      for a in [:i+1] do
+        let b := i-a
+        if a == 1 && b == 0 then continue
+        for c in [:s-i+1] do
+          let d := s-i-c
+          if s ≤ 6 || (a*b == 0 && c*d == 0 && i ≤ 5 && s-i ≤ 5) ||
+             (a == 1 && d == 1 && b*c == 0) then
+            mats := mats.push ((a,b),(c,d))
+  return mats
+
+private def b4encode (m : B4Pair) (h : Array B4Vec) (z p : B4Vec) : List (List Int) :=
+  let vec := fun (v : B4Vec) => [Int.ofNat v.1,Int.ofNat v.2]
+  let mat := fun (a : B4Mat) => vec a.1 ++ vec a.2
+  [mat m.1,mat m.2,mat (h[0]!,h[1]!),mat (h[2]!,h[3]!),mat (h[4]!,h[5]!),vec z,vec p]
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  if rows.length != 6 then return none
+  let mut tab : B4Table := #[]
+  for r in rows do
+    match r with
+    | [q,b] =>
+      if q ≥ 3 || b ≥ 2 then return none
+      tab := tab.push (q,b)
+    | _ => return none
+  let mats := b4matrices
+  let mut calls := 0
+  for a in mats do
+    for b in mats do
+      let m : B4Pair := (a,b)
+      let p : B4Vec := (1,if a.1.1 == 0 || b.1.1 == 0 then 1 else 0)
+      if let some (s,ts,cap) := b4screen tab m p then
+        let base := #[ts[0]!.1,ts[0]!.2,ts[1]!.1,ts[1]!.2,ts[2]!.1,ts[2]!.2]
+        let mut used := 0
+        for z in b4choices s do
+          if !b4grow m p z then continue
+          if b4valid tab m ts z base then return some (b4encode m base z p)
+          if b4valid tab m ts z cap then return some (b4encode m cap z p)
+          if calls < 160 && used < 4 then
+            calls := calls+1
+            used := used+1
+            if let some h := b4solve tab m ts z cap then
+              return some (b4encode m h z p)
+          if used ≥ 4 || calls ≥ 160 then break
+  return none

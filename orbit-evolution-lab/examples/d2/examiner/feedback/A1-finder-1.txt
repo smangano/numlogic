@@ -1,0 +1,63 @@
+def search (rows : List (List Nat)) : Option (List (List Int)) :=
+  let field : Nat → Nat → Nat → Nat := fun q b j =>
+    (((rows[2*q+b]?).getD [])[j]?).getD 0
+  let st : Nat → Nat → Nat := fun q b => field q b 0
+  let outBit : Nat → Nat → Nat := fun q b => field q b 1
+  let bits : List Nat := [0, 1]
+  let start : Nat → Nat := fun b => 4 * st 0 b + 2*b
+  let dest : Nat → Nat → Nat := fun q b => 4 * st q b + 2*b + outBit q b
+  let live : List Nat := (List.range 12).foldl (fun seen _ =>
+    (seen ++ seen.flatMap (fun j => bits.map (dest (j/4)))).eraseDups) (bits.map start)
+  let w : Nat → Nat → Nat := fun i b => 2*i+b
+  let m : Nat → Nat → Nat := fun i b => 4+2*i+b
+  let coeff : Nat → Int → Nat × Int := fun k z => (k, z)
+  let u : Nat → Int → List (Nat × Int) := fun j z =>
+    [coeff (8+j) z, coeff 32 (-z)]
+  let v : Nat → Int → List (Nat × Int) := fun j z =>
+    [coeff (20+j) z, coeff 32 (-z)]
+  let boundary := bits.map (fun b => v (start b) 1 ++ [coeff (m 0 b) (-1)])
+  let localRows := live.flatMap fun j =>
+    let q := j/4
+    let i := (j/2)%2
+    let o := j%2
+    let a := outBit q 0
+    let e := outBit (st q 0) 0
+    let pEnd := [coeff (w o a) 1, coeff (w a e) 1, coeff (w e 0) 1,
+      coeff (w i 0) (-1)] ++ u j (-1)
+    let mEnd := [coeff (m o a) 1, coeff (w a e) 1, coeff (w e 0) 2,
+      coeff (m a e) 1, coeff (m e 0) 1, coeff (m i 0) (-1),
+      coeff (w i 0) (-1)] ++ v j (-1)
+    let edges := bits.flatMap fun b =>
+      let y := outBit q b
+      let k := dest q b
+      let pEdge := [coeff (w o y) 1, coeff (w i b) (-1)] ++ u k 1 ++ u j (-1)
+      let mEdge := [coeff (m o y) 1, coeff (m i b) (-1), coeff (w i b) (-1)] ++
+        u k 1 ++ v k 1 ++ v j (-1)
+      [pEdge, mEdge]
+    pEnd :: mEnd :: edges
+  let combine : List (Nat × Int) → List (Nat × Int) := fun ts =>
+    (List.range 33).filterMap fun k =>
+      let z := ts.foldl (fun acc t => if t.1 == k then acc + t.2 else acc) (0 : Int)
+      if z == 0 then none else some (k, z)
+  let raw := [[coeff 0 1], [coeff 4 1]] ++ boundary ++ localRows
+  let constraints : List (List (Nat × Int) × Int) :=
+    ([coeff 2 (-1)], -1) :: raw.map (fun ts => (combine ts, 0))
+  if (List.range 3).any (fun q => outBit (st (st q 0) 0) 0 != 0) then none
+  else
+    match ExamLP.solve 33 constraints with
+    | none => none
+    | some xs =>
+      let x : Nat → Int := fun j => (xs[j]?).getD 0
+      let ok := constraints.all fun r =>
+        let lhs := r.1.foldl (fun acc t => acc + t.2 * x t.1) (0 : Int)
+        decide (lhs ≤ r.2)
+      let keys := List.range 12
+      let d : List (List Int) := [
+        (List.range 4).map x,
+        (List.range 4).map (fun j => x (4+j)),
+        keys.map (fun j => x (8+j) - x 32),
+        keys.map (fun j => x (20+j) - x 32),
+        keys.map (fun j => if live.contains j then 0 else 1)]
+      if !ok || xs.any (fun z => decide (z < 0)) ||
+          d.any (fun r => r.any (fun z => decide (z.natAbs ≥ 2^63))) then none
+      else some d
