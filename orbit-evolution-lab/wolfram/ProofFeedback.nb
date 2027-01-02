@@ -1,0 +1,12 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["Do explanations of past failures help?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Eight fresh agents each had to prove a rule and give an example that gained at least one bit. Only group B was told why two earlier rules failed on cycles.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"ProofFeedback.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`ProofFeedback`ProofFeedbackView","[","]"}]],"Input"],
+ Cell["What counts as evidence?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A general proof earns admission only with a verified example of a widening step. A stronger test asks for a verified machine whose orbit cycles across a width difference of at least two bits. A proof on one of the six previously uncovered targets is the measure of improved coverage.", "Text"],
+ Cell["Explore an example", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Under Examples, switch the starting value and follow the binary orbit for a few ticks. Only the widening step selected by the author is part of qualification. The display computes orbits locally and never runs submitted Lean programs. Drafts lets you read the original submissions and examiner feedback.", "Text"]
+}, WindowTitle -> "Orbit Evolution Lab   |   Proof feedback", WindowSize -> {1040,960},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]

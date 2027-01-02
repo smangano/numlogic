@@ -99,6 +99,8 @@ The [offline finder experiment](milestones/Examiner-finders.md) tested three fro
 
 The [four-session offline test](milestones/Examiner-alternatives.md) asked each agent to propose a rule beyond the existing three and then write a finder. Lean accepted all four general proofs. None of the four finders produced evidence on any of the six targets. Short cycles rule out two of the rules regardless of search effort. The other two remain inconclusive. No spending or reserve access. See the [Wolfram viewer](wolfram/AlternativeRules.nb) for the two groups and the six cycle examples. The comparison stops here for review.
 
+**[Eight agents and one hint](milestones/Examiner-feedback.md)** · [Wolfram notebook](wolfram/ProofFeedback.nb). All eight authors supplied working examples. The old price method solved them too. Two independent proofs comparing pairs of orbits transferred to nine and six of the 24 controls. Neither group demonstrated a cycle spanning two bits with a verified rule or reached any of the six targets. Stop for review. No spending or reserve access.
+
 ## D2.23
 
 ### Does an unsuccessful attempt help a later proof?

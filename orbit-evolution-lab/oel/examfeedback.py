@@ -20,14 +20,21 @@ STAGES = (("rule", 4), ("finder", 2))
 
 def retry(action, record):
     """One host retry with the same inputs. Never retry a miss or a budget stop."""
-    try:
-        return action()
-    except ExamError as exc:
-        if exc.status != "unavailable":
-            raise
-        record["retries"] = record.get("retries", 0) + 1
-        print("Host unavailable, retrying once", file=sys.stderr, flush=True)
-    return action()
+    for i in range(2):
+        try:
+            return action()
+        except ExamError as exc:
+            # Keep this pilot's exception to the resource policy local.
+            # The synthetic smoke check can wrap the original Lean error.
+            if exc.status != "unavailable" and not any(
+                isinstance(err, ExamError) and "failed to create thread" in str(err).lower()
+                for err in (exc, exc.__context__)
+            ):
+                raise
+            if i:
+                raise ExamError("unavailable", str(exc)) from exc
+            record["retries"] = record.get("retries", 0) + 1
+            print("Host unavailable, retrying once", file=sys.stderr, flush=True)
 
 
 def encode(table):
