@@ -1,0 +1,87 @@
+program returned no witness
+F1 321 search miss 1.61s
+program returned no witness
+F1 10257 search miss 1.18s
+program returned no witness
+F1 11502 search miss 3.23s
+program returned no witness
+F1 13173 search miss 1.48s
+program returned no witness
+F1 13377 search miss 1.18s
+program returned no witness
+F1 17262 search miss 1.48s
+program returned no witness
+F1 19278 search miss 1.63s
+program returned no witness
+F1 23649 search miss 3.21s
+program returned no witness
+F1 25803 search miss 1.49s
+program returned no witness
+F1 25902 search miss 1.18s
+program returned no witness
+F1 28350 search miss 1.25s
+program returned no witness
+F1 28922 search miss 1.61s
+program returned no witness
+F1 28940 search miss 3.19s
+program returned no witness
+F2 321 search miss 3.90s
+program returned no witness
+F2 10257 search miss 3.34s
+program returned no witness
+F2 11502 search miss 16.65s
+program returned no witness
+F2 13173 search miss 2.64s
+program returned no witness
+F2 13377 search miss 3.28s
+program returned no witness
+F2 17262 search miss 2.69s
+program returned no witness
+F2 19278 search miss 3.97s
+program returned no witness
+F2 23649 search miss 16.19s
+program returned no witness
+F2 25803 search miss 2.71s
+program returned no witness
+F2 25902 search miss 3.31s
+program returned no witness
+F2 28350 search miss 3.21s
+program returned no witness
+F2 28922 search miss 4.06s
+program returned no witness
+F2 28940 search miss 16.76s
+program returned no witness
+F3 321 search miss 18.75s
+program returned no witness
+F3 10257 search miss 9.18s
+wall time limit
+F3 11502 search resource 30.02s
+program returned no witness
+F3 13173 search miss 12.01s
+program returned no witness
+F3 13377 search miss 9.96s
+program returned no witness
+F3 17262 search miss 11.17s
+program returned no witness
+F3 19278 search miss 18.36s
+wall time limit
+F3 23649 search resource 30.02s
+program returned no witness
+F3 25803 search miss 11.12s
+program returned no witness
+F3 25902 search miss 9.19s
+program returned no witness
+F3 28350 search miss 10.97s
+program returned no witness
+F3 28922 search miss 18.11s
+wall time limit
+F3 28940 search resource 30.02s
+F1 14247 search 583 rows 1.81s
+resident memory limit
+F1 14247 evidence resource 19.65s
+F2 14247 search 605 rows 4.06s
+resident memory limit
+F2 14247 evidence resource 19.63s
+wall time limit
+F3 14247 search resource 30.02s
+reference 14247 evidence proved 13.46s

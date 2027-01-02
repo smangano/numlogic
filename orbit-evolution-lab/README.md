@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[Offline finder experiment](milestones/Examiner-finders.md)** · [Wolfram notebook](wolfram/FinderTrial.nb). Two fresh agents rediscovered the seven-tick reader for 14247. Their data passed direct checks, then hit Lean’s memory limit. Compare them with Claude’s verified 136-state reader under **Positive control**. On the original panel all three programs came up empty across 13 machines. No paid calls or reserve access.
+
 **[First-draft feasibility](milestones/Examiner-completion.md)** · [Wolfram notebook](wolfram/CompletionCheck.nb). Three fresh tool-free agents tried the original broad prompt once each. Lean accepted two rules. Manually supplied certificates showed that each works on synthetic scanner 0. These checks earn no trial credit. The [original pilot](milestones/Examiner-live.md) ended with 16 incomplete replies. Its [viewer](wolfram/ModelPilot.nb) retains the original manifest. No further calls authorized. The reserve stays sealed.
 
 **[Metered driver](milestones/Examiner-driver.md)** · [Wolfram notebook](wolfram/MeteredDriver.nb) · [Draft prompts](examples/d2/examiner/prompts.json). Replay four pairs of scripted Lean proofs, each with a failed rule and a finder typo. See the repairs, their separate token budgets and the point where the examiner freezes the code. Compare the warm-up and broad objectives, then see how two initial cutoffs halt the schedule. Reproduce all seven scenarios with `python3 -B -S d2.py examine --meter-audit`. This rehearsal remains offline.
