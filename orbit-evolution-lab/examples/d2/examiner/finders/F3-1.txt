@@ -1,0 +1,150 @@
+namespace ScannerSearch
+
+abbrev Machine := Array (Nat × Nat)
+abbrev Arc := Nat × Nat × Nat
+
+def readRow (m : Machine) (q b : Nat) : Nat × Nat :=
+  m[2*q+b]!
+
+def evaluate (m : Machine) (q y : Nat) : Nat := Id.run do
+  let mut state := q
+  let mut value := y
+  let mut weight := 1
+  let mut answer := 0
+  for _ in [:54] do
+    if value == 0 then break
+    let r := readRow m state (value % 2)
+    answer := answer + weight * r.2
+    weight := weight * 2
+    value := value / 2
+    state := r.1
+  let z := readRow m state 0
+  return (answer + weight * (z.2 + 2 * (readRow m z.1 0).2)) / 2
+
+def makeDFA (step : Nat → Nat → Nat) : Option (Array Nat) := Id.run do
+  let mut labels : Array Nat := #[0]
+  let mut moves : Array Nat := #[]
+  for i in [:701] do
+    if i >= labels.size then return some moves
+    for b in [:2] do
+      let t := step labels[i]! b
+      let j := labels.idxOf t
+      if j == labels.size then labels := labels.push t
+      if labels.size > 700 then return none
+      moves := moves.push j
+  return none
+
+def graph (m : Machine) (moves : Array Nat) : Option (Array Arc) := Id.run do
+  let mut edges : Array Arc := #[]
+  for b in [:2] do
+    let e : Arc := (moves[b]!, (readRow m 0 b).1, 0)
+    if !edges.contains e then edges := edges.push e
+  for i in [:1801] do
+    if i >= edges.size then return some edges
+    let (a,q,t) := edges[i]!
+    for b in [:2] do
+      let r := readRow m q b
+      let e : Arc := (moves[2*a+b]!, r.1, moves[2*t+r.2]!)
+      if !edges.contains e then edges := edges.push e
+      if edges.size > 1800 then return none
+  return none
+
+def attempt (m : Machine) (step : Nat → Nat → Nat) :
+    Option (List (List Int)) := Id.run do
+  let some moves := makeDFA step | return none
+  let some edges := graph m moves | return none
+  let n := moves.size / 2
+  let count := max n edges.size
+  let mut adj : Array (List (Nat × Nat)) := Array.replicate n []
+  for e in edges do
+    adj := adj.set! e.1 (e.2 :: adj[e.1]!)
+  let mut vals : Array (List Nat) := Array.replicate n []
+  let mut todo : Array (Nat × Nat) := #[]
+  for i in [:n] do
+    todo := todo.push (i,0)
+  let mut bound := 0
+  for i in [:16385] do
+    if i >= todo.size then break
+    let (a,y) := todo[i]!
+    for p in adj[a]! do
+      let (q,t) := p
+      let z := evaluate m q y
+      if z >= 2^52 then return none
+      let dest := moves[2*t+(readRow m q (y%2)).2]!
+      if z != 0 && !(vals[dest]!).contains z then
+        if (vals[dest]!).length >= 4090 then return none
+        vals := vals.set! dest (z :: vals[dest]!)
+        todo := todo.push (dest,z)
+        bound := max bound z
+        if count*6 + todo.size - n > 16384 then return none
+  let mut result : Array (List Int) := #[]
+  for i in [:count] do
+    let (a,q,t) := edges[i % edges.size]!
+    let l := if i < n then moves[2*i]! else 0
+    let h := if i < n then moves[2*i+1]! else 0
+    let extras := if i < n then (vals[i]!).map Int.ofNat else []
+    let cells := [l,h,a,q,t,bound].map Int.ofNat
+    result := result.push (cells ++ extras)
+  return some result.toList
+
+def cascade (m : Machine) (d packed b : Nat) : Nat :=
+  match d with
+  | 0 => 0
+  | k+1 =>
+    let x := packed % 4
+    let r := readRow m (x-1) b
+    let rest := if x == 0 then 0 else cascade m k (packed/4) r.2
+    1 + r.1 + 4*rest
+
+def mixed (m : Machine) (k d : Nat) (exact : Bool)
+    (label b : Nat) : Nat :=
+  let h := 2^k
+  let size := if exact then 2*h-1 else h
+  let s := label % size
+  let u := if exact then
+      if s+1 < h then 2*(s+1)+b-1 else h-1+(2*(s+1)+b)%h
+    else (2*s+b)%h
+  u + size * cascade m d (label/size) b
+
+def small (size code a b : Nat) : Nat :=
+  code / size^(2*a+b) % size
+
+def canonical (size code : Nat) : Bool := Id.run do
+  let mut top := 0
+  for i in [:2*size] do
+    if i/2 > top then return false
+    let x := code / size^i % size
+    if x > top+1 then return false
+    top := max top x
+  return top+1 == size
+
+def findData (m : Machine) : Option (List (List Int)) := Id.run do
+  if let some r := attempt m (fun _ _ => 0) then return some r
+  for i in [:16] do
+    if canonical 2 i then
+      if let some r := attempt m (small 2 i) then return some r
+  for complexity in [1:7] do
+    for d in [:complexity+1] do
+      let k := complexity-d
+      if let some r := attempt m (mixed m k d false) then return some r
+      if k > 0 then
+        if let some r := attempt m (mixed m k d true) then return some r
+    if complexity == 3 then
+      for i in [:729] do
+        if canonical 3 i then
+          if let some r := attempt m (small 3 i) then return some r
+  for complexity in [7:10] do
+    for d in [:complexity+1] do
+      let k := complexity-d
+      if let some r := attempt m (mixed m k d false) then return some r
+      if k > 0 && complexity < 9 then
+        if let some r := attempt m (mixed m k d true) then return some r
+  return none
+
+end ScannerSearch
+
+def search (rows : List (List Nat)) : Option (List (List Int)) :=
+  let m := (rows.map fun r => ((r[0]?).getD 0, (r[1]?).getD 0)).toArray
+  if m.size == 6 && m.all (fun r => r.1 < 3 && r.2 < 2) then
+    ScannerSearch.findData m
+  else none

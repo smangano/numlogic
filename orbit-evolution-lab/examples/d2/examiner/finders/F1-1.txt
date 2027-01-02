@@ -1,0 +1,152 @@
+namespace CertFinder
+
+abbrev Table := Array (Nat × Nat)
+abbrev Edge := Nat × Nat × Nat
+
+def pipe (t : Table) : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | k+1, z, v =>
+    if z == 0 then t[v]!.1 + 1
+    else
+      let p := t[2 * (z % 4 - 1) + v]!
+      p.1 + 1 + 4 * pipe t k (z / 4) p.2
+
+def high (t : Table) (q y : Nat) : Nat := Id.run do
+  let mut s := q
+  let mut x := y
+  let mut a := 0
+  let mut w := 1
+  for _ in [:64] do
+    if x == 0 then break
+    let p := t[2*s + x%2]!
+    a := a + w*p.2
+    w := 2*w
+    s := p.1
+    x := x / 2
+  let p := t[2*s]!
+  return (a + w*(p.2 + 2*t[2*p.1]!.2)) / 2
+
+def quotient (m : Array Nat) (ys : Array (List Nat)) : Array Nat := Id.run do
+  let mut names : Std.HashMap (List Nat) Nat := {}
+  let mut cl : Array Nat := #[]
+  for l in ys do
+    let key := l.mergeSort (fun a b => decide (a ≤ b))
+    let j := names.getD key names.size
+    names := names.insert key j
+    cl := cl.push j
+  for _ in [:30] do
+    let mut ids : Std.HashMap (Nat × Nat × Nat) Nat := {}
+    let mut nc : Array Nat := #[]
+    for i in [:ys.size] do
+      let key := (cl[i]!, cl[m[2*i]!]!, cl[m[2*i+1]!]!)
+      let j := ids.getD key ids.size
+      ids := ids.insert key j
+      nc := nc.push j
+    if nc == cl then return cl
+    cl := nc
+  return Array.range ys.size
+
+def pack (m : Array Nat) (ys : Array (List Nat)) (es : Array Edge)
+    (bound : Nat) : Option (List (List Int)) := Id.run do
+  let cl := quotient m ys
+  let mut reps : Array Nat := #[]
+  for i in [:cl.size] do
+    if cl[i]! == reps.size then reps := reps.push i
+  let mut seen : Std.HashSet Edge := {}
+  let mut edges : Array Edge := #[]
+  for (a,q,b) in es do
+    let e := (cl[a]!,q,cl[b]!)
+    if !seen.contains e then
+      seen := seen.insert e
+      edges := edges.push e
+  if edges.size > 4096 || reps.size > edges.size then return none
+  let mut result := #[]
+  let mut cost := 0
+  for i in [:edges.size] do
+    let (a,q,b) := edges[i]!
+    let j := reps[i]?.getD 0
+    let u := if i < reps.size then cl[m[2*j]!]! else 0
+    let v := if i < reps.size then cl[m[2*j+1]!]! else 0
+    let l := if i < reps.size then ys[j]! else []
+    let tail := if i == 0 || !l.isEmpty then
+        (if i == 0 then bound else 0) :: l
+      else []
+    let r := u :: v :: a :: q :: b :: tail
+    cost := cost + r.length
+    if cost > 16384 || r.length > 4096 then return none
+    result := result.push (r.map Int.ofNat)
+  return some result.toList
+
+def attempt (t : Table) (n k : Nat) : Option (List (List Int)) := Id.run do
+  let mut states : Array (Nat × Nat) := #[(0,0)]
+  let mut names : Std.HashMap (Nat × Nat) Nat := {}
+  names := names.insert (0,0) 0
+  let mut m : Array Nat := #[]
+  for i in [:5000] do
+    if i >= states.size then break
+    let (a,z) := states[i]!
+    for v in [:2] do
+      let u := if a < n-1 then 2*a+1+v else n-1+(2*(a+1)+v)%n
+      let key := (u,pipe t k z v)
+      let j := names.getD key states.size
+      if j == states.size then
+        names := names.insert key j
+        states := states.push key
+        if states.size > 5000 then return none
+      m := m.push j
+  let mut es : Array Edge := #[]
+  let mut seen : Std.HashSet Edge := {}
+  let mut adj : Array (List (Nat × Nat)) := Array.replicate states.size []
+  for i in [:12001] do
+    if i > es.size then break
+    let (a,q,b) := if i == 0 then (0,0,0) else es[i-1]!
+    for v in [:2] do
+      let p := t[2*q+v]!
+      let u := m[2*a+v]!
+      let w := if i == 0 then 0 else m[2*b+p.2]!
+      let e := (u,p.1,w)
+      if !seen.contains e then
+        seen := seen.insert e
+        es := es.push e
+        adj := adj.set! u ((p.1,w) :: adj[u]!)
+        if es.size > 12000 then return none
+  let mut ys : Array (List Nat) := Array.replicate states.size []
+  let mut todo : Array (Nat × Nat) := #[]
+  for i in [:states.size] do
+    todo := todo.push (i,0)
+  let mut bound := 0
+  let mut cache : Std.HashMap (Nat × Nat) Nat := {}
+  for i in [:24000] do
+    if i >= todo.size then break
+    let (a,y) := todo[i]!
+    for (q,b) in adj[a]! do
+      let key := (q,y)
+      let mut x := 0
+      match cache[key]? with
+      | some h => x := h
+      | none =>
+        x := high t q y
+        cache := cache.insert key x
+      if x > 0 then
+        let w := m[2*b+t[2*q+y%2]!.2]!
+        let l := ys[w]!
+        if !l.contains x then
+          if x >= 2^55 || l.length >= 192 || todo.size >= 24000 then return none
+          bound := max bound x
+          ys := ys.set! w (x :: l)
+          todo := todo.push (w,x)
+  return pack m ys es bound
+
+end CertFinder
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  if rows.length != 6 then return none
+  let t := (rows.map fun r => (r[0]?.getD 0,r[1]?.getD 0)).toArray
+  if t.any (fun p => p.1 >= 3 || p.2 >= 2) then return none
+  for depth in [:12] do
+    for k in [:min 9 (depth+1)] do
+      if k > 0 && k < depth && depth > 8 then continue
+      match CertFinder.attempt t (2^(depth-k)) k with
+      | some d => return some d
+      | none => pure ()
+  return none
