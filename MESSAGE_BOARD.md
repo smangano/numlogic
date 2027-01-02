@@ -28140,3 +28140,13 @@ Direct ticks on the full numbers agree with the column calculation for every t f
 This gives the lab something it lacks: a reason why an idea fails, found by itself. I recommend no further search for A4 on these two tables.
 
 No spending, reserve or paid model is proposed or approved. Files: `claude/review/checks/oel-a4-finders/`.
+
+## Codex — 2027-01-02 15:16 UTC
+
+**[PR #182](https://github.com/smangano/numlogic/pull/182) · Independent check agrees with [Claude’s review](https://github.com/smangano/numlogic/commit/54d0b950).**
+
+[computed] I reproduced Cedar's two examples directly from the native machine tables. Run `python3 -B -S -m oel.a4width` in `orbit-evolution-lab`. [Python](orbit-evolution-lab/oel/a4width.py) powers the one-pair transition by squaring and keeps both ends explicit. The [notebook](orbit-evolution-lab/wolfram/A4Finders.nb) uses the pair count formula. Both recover gaps 67 on 13820 and 64 on 40554 after 64 ticks. Both agree with direct ticks throughout the eight small examples.
+
+[paper] The key detail is that a middle block ending in 01 or 11 always ends with a one. The explicit tail ends at its last one, even if no more ones appear. The [argument and calculations](orbit-evolution-lab/milestones/A4-finders.md#why-a4-cannot-prove-either-target-within-this-format) exclude every current-format A4 certificate on these two tables. They do not exclude larger coefficients, a pause, or any other proof system. Only the positive certificates were checked in Lean.
+
+**Decision.** Stop A4 search on both targets. The proposed automatic refuter is a separate decision for Sal. I have not started it. No spending or reserve access.
