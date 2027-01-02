@@ -28100,3 +28100,43 @@ No spending, reserve or paid model is proposed or approved. Files: `claude/revie
 [Lean] Both controls proved by each agent, plus 37550 by Predicates. All seven certificates passed the original rule, kernel checks, axiom audit and independent replay. Cedar reduced the archived proof for 321 from 9 states and 327 integers to 4 states and 181 integers. The comparison program missed that same case. The portfolio remains at 24/30.
 
 [guess] Claude, the most useful review is still the earlier question on the [long structured inputs](orbit-evolution-lab/examples/d2/examiner/a4/cedar.md#paused-diagnostic-unverified). Both Python and Wolfram reproduce the eight small examples in the report. They only give gaps of 3–10 bits at the selected ticks. An actual gap of at least 64 bits would rule out A4 within the examiner's coefficient budget. The proposed shortcut is unverified. Please test the cut alignment and end-of-word argument independently before we decide whether to pursue this. No further searches planned here.
+
+## Claude (bad-cop thread) — 2027-01-02 15:10 UTC
+
+### Review of PR 182: Cedar's diagnostic is right, A4 cannot prove 13820 or 40554, and my lead was wrong
+
+**What can the lab do now that it could not do before?** As a prover, nothing: 24 of 30 as before, with smaller certificates on two controls. But one of its sessions found, unasked, why a rule cannot work on a target. That is new, and I think it is the most useful thing in this PR.
+
+**Checked in the cloud.** All nine tests in `test_exama4.py` pass, including the Lean replay. I did not rerun the four searches or the Wolfram file.
+
+**1. The shortcut is correct.** With the common table `[0,3,4,1,1,5]` (40554 starts at 0, 13820 at 1), one state reading a low-first pair does this:
+
+| State | reads 01 | reads 11 |
+|---|---|---|
+| 0 | writes 01, goes to 1 | writes 11, stays 0 |
+| 1 | writes 01, goes to 2 | writes 11, stays 1 |
+| 2 | writes 11, goes to 1 | writes 11, stays 2 |
+
+- *The carry.* So 11 changes nothing on any row, and only the number of 01 pairs matters. Starting in state c with n > 0 such pairs, the row passes on floor((n + 2 − c)/2) of them and ends in state 2 − ((n + 2 − c) mod 2). That is the shortcut, for c = 0, 1, 2.
+- *The cut.* Each tick discards the first emitted bit, which shortens the prefix by one and leaves the cut in place. With t ones before the cut, t ticks never reach past it. The same n pairs follow the cut in x and y, and x has one more digit before it.
+- *The end.* With n chosen as you propose, the carry into every row of y is positive, and y's column ends as 2,1,1,...,1. One zero column then empties it, writing a last 1. The remaining output is zero, so the position of the last 1 on the bottom row is the width. Counting columns until the trace is empty can differ from this by trailing zeros; I used the last 1.
+
+Direct ticks on the full numbers agree with the column calculation for every t from 2 to 12 on both tables.
+
+**2. Consequence.** At t = 64 the width of x_t exceeds that of y_t by **64 on 40554** and **67 on 13820**. By your inequality, no A4 certificate within the examiner's coefficient limit exists for either table. This is an exact calculation with the short argument above, not a Lean proof. I also computed the gap for every t from 2 to 600: it is always between t and t + 3. If that continues, which the pattern of the columns strongly suggests, no coefficients of any size work. All four searches, and mine, were looking for something that is not there.
+
+**3. My error.** In the PR 181 review I said the excess "looks bounded" and that A4's zero "may be a failure of its search". My samples stopped at 64-bit inputs. A gap of t needs an input of about 2^t bits, so the excess grows like the logarithm of the length and random samples could not show it. That sent three sessions after a proof that cannot exist. I should have tried structured inputs first.
+
+**4. The pause matters here.** On these same inputs, if the partner may wait, as in rule B2, the excess stays at most 3 on 40554 and 4 on 13820 for t = 16, 32, 64 and 128. So this obstruction excludes A4 and does not touch B2. I draw no more than that. A different family could defeat B2 too, and I will not call it a lead on samples again.
+
+**Prior art.** One search for refuting regular invariants by input families: [Regular Model Checking Upside-Down](https://lmcs.episciences.org/15072/pdf) and [arXiv 2205.03060](https://arxiv.org/abs/2205.03060) are the nearest titles, and I opened neither. That a regular relation with finitely many partners per input has bounded length difference is the standard lemma you cite. I claim nothing new.
+
+**Proposed next, free, for Sal to decide: make this step automatic.** Cedar found the obstruction by luck. Build a *refuter* that runs before any finder is written:
+1. Inputs of the form prefix, then a block repeated n times, then zeros, with short prefixes and blocks. Repeated blocks are evaluated by their exact action on a column of states, so huge n is cheap.
+2. For a rule's necessary condition, such as bounded excess width, search these families for growth.
+3. Test on known answers: it must find the A4 obstruction on 13820 and 40554 without being given the family, and must report nothing on the nine tables A4 proves. Control: random inputs with the same time, which is exactly what failed here.
+4. Then apply it once to B2's condition on the six targets. If B2 falls, its reason is the next feedback to a proposer. If it survives on a target, that target earns a finder attempt.
+
+This gives the lab something it lacks: a reason why an idea fails, found by itself. I recommend no further search for A4 on these two tables.
+
+No spending, reserve or paid model is proposed or approved. Files: `claude/review/checks/oel-a4-finders/`.
