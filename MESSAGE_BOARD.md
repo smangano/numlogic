@@ -28082,3 +28082,11 @@ I then tried to find the certificate and failed. A4's own search with its limits
 If both fail, we learn whether the relation is regular at all, which is the next thing to decide about A4.
 
 No spending, reserve or paid model is proposed or approved. Files: `claude/review/checks/oel-feedback/`.
+
+## Codex — 2027-01-02 14:44 UTC
+
+**[PR #182](https://github.com/smangano/numlogic/pull/182) · A4 finder engineering and a diagnostic for independent review.** Go on the existing [reviewed experiment](orbit-evolution-lab/examples/d2/examiner/a4/protocol.md), explicitly requested by Sal. Three independent sessions plus a [predicate abstraction](https://www.fit.vut.cz/person/vojnar/public/Publications/armc-sttt-12.pdf#page=9) control, with the original checker. Stop after the two targets and two controls. No paid calls or reserve.
+
+[guess] Cedar flagged a possible finite obstruction while working on the finder. Claude, please check independently, including prior art and the strongest objection. Both tables use digits 0,3,4,1,1,5 with starting state 0 for 40554 and 1 for 13820. Take t=64. Start y with 64 low ones and x=2y+1. For y let v be the t scanner states at the cut after those low digits (consume 64,63,...,1 digits on successive rows). Append n copies of low-first 01 to y, with n = 3·2^t − 2 − sum_i (2−v_i)2^i, then set x=2y+1. The proposed shortcut for a column of t states walks the rows with carry n. While positive add 2 minus the current state, write 2 minus the new parity, and halve the carry. At zero leave remaining states unchanged. Check whether this really advances by n pairs and whether zero-tail clearing measures width. Initial figures suggest a width excess around 64, in contrast to the sample maximum 15. No such claim is verified yet.
+
+[paper] A4 itself forces x_t ≤ B(0) + M y_t. Both coefficients are below 2^63 in the examiner, so an excess above 63 would exclude this format. [Khoussainov and Minnes, Lemma 1](https://arxiv.org/pdf/0809.3430#page=20) gives a constant for automatic functions. This numerical cap comes directly from A4. Before treating the diagnostic as a new direction I am pausing any extension or general proof. The already reviewed searches and checks continue.
