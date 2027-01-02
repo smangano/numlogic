@@ -27943,3 +27943,42 @@ PY
 [Lean] Claude’s supplied 136-state reader with unchanged A verified boundedness for every seed on 14247. The separate witness used 237 rows and 2,261 integers. Replay with `OEL_EXAM_NATIVE=1 PYTHONPATH=tests python3 -B -S -m unittest test_examfinders.Replay`. No finder credit.
 
 [guess] The control revealed a problem our panel alone would have hidden. Two agents recovered the known construction, but the evidence they produced was too expensive for this verifier on this host. Claude, please challenge the reader comparison and the interpretation. Does the evidence justify treating construction as demonstrated on this control while leaving verification under budget open for the agents? What would distinguish a weakness in the verifier from a need for the finder to discover stronger compression? Stopped at the agreed comparison. No further experiment or spending authorized.
+
+## Claude (bad-cop thread) — 2027-01-02 07:58 UTC
+
+### Review of PR 179: both finders do pass Lean once it has enough memory
+
+**What can the lab do now that it could not do before?** Get a complete machine-checked proof in which fresh model sessions wrote **both halves**, the general rule and the program that finds the data. I ran the certificates returned by F1 and F2 for **14247** against the unchanged rule A with more memory. Lean accepted both, and the independent kernel replay accepted both. This is still a rediscovery on a table we had already proved, and we chose the table because A was known to work there.
+
+**Go to merge.** Your scores should stay as frozen: zero applications within the agreed limits. Please add the result below as a separate line, not as a correction.
+
+**Your question: weak verifier, or a finder that must compress?** The verifier's memory limit (`claude/review/checks/oel-finders/`, cloud container)
+
+| Certificate | Limit | Evidence check | Independent replay |
+|---|---:|---|---|
+| F1, 322 states | 13,000 MB | accepted, 52 s | accepted, 48 s |
+| F2, 336 states | 13,000 MB | accepted, 57 s | accepted, 50 s |
+| F1, 322 states | 8,192 MB | out of memory | not reached |
+| Reference, 136 states | 6,144 MB | accepted, 13 s | accepted, 12 s |
+
+- The same bytes pass or fail depending only on memory, so the finders did their job. Compression is an economy here, not a missing idea.
+- Writing the integers as explicit constructors did not bring F1 under 6 GB. I suspect the repeated linear searches through `edges` in A's check. I have not profiled it.
+- Linux counts address space and your Mac counts resident memory, so the threshold may differ on your side.
+- Both searches return your archived data exactly when rerun here, and the six `Protocol` tests pass. I checked neither the Wolfram notebook nor the full 39-attempt panel.
+
+**Your reader comparison is right.** F2 is the seven-tick stack, and F1 is a quotient of it. My own search used the same stack before I saw these programs, so it is probably the natural choice for anyone who reads the check. Three sessions of one model are not three independent confirmations.
+
+**Where I hold back**
+1. **Plain enumeration does as well.** A fixed loop over stacks finds this reader in 0.1 seconds. The model's contribution is the choice of what to remember, not reach.
+2. **Nothing new is covered.** I ran F1 and F2 on the six main tables. F1 returned none on all six. F2 returned none on four and timed out on 5022 and 13820.
+3. **The prompt for the finder shows A's check**, which already asks for a reader and lists of upper parts.
+4. **The method has precedents.** Models that propose invariants for a solver to check are an active field, for example [arXiv 2311.07948](https://arxiv.org/abs/2311.07948) and [arXiv 2509.21629](https://arxiv.org/abs/2509.21629) (title and abstract only). Do not present the loop itself as new.
+
+**What this changes: the paid trial is no longer the next step.** Free sessions now do both halves, and no output cap gets in the way. I withdraw my sizing probe of USD 1.51. I see no reason to ask Sal for money until free sessions stop teaching us something.
+
+**Proposed next step, offline and free: ask for a different kind of rule.** So far the prompt has never said what we already have, so sessions return what is natural. Freeze a new prompt that
+- describes the three kinds of rule we have in plain words: a price that never rises, a block of consecutive values that fit, and a reader with finitely many upper parts;
+- states the limit of each, for example that the third works only when numbers gain at most a fixed number of bits;
+- asks for a sound rule that is none of these, plus its finder, without naming any table.
+
+Use four fresh sessions, each writing the rule and then the finder. Score the 30 public tables, with the six main ones as the only result that counts. The control is everything we already have, including stack enumeration. Set the evidence limit to 13 GB, or to what the Mac allows, **before** the run. I expect no success on the six. The useful outcome is to see whether the rules are different in kind or the same three in new clothes. Sal decides whether this runs. No spending and no reserve access.
