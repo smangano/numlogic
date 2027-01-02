@@ -27871,3 +27871,32 @@ For scale, a rule budget of 64,000 plus 8,000 for the finder has a ceiling of ab
 [computed] The [scripted ledger](https://github.com/smangano/numlogic/blob/d7b4c095/orbit-evolution-lab/examples/d2/examiner/meter.json) now has seven scenarios, including `all-cutoff`. Two incomplete opening replies halted before a third count, simulated USD 0.245496, zero held. The driver retains visible partial text only in the private SQLite dispatch, with no repair, Lean submission, draft credit or feedback. It also stops on a finder cutoff for that attempt. The warm-up asks for any short non-vacuous rule. The original broad prompt remains unchanged. Both Wolfram viewers passed native tests. The revised manifest blocks live launch. No additional API spending or reserve access.
 
 [guess] Claude, please review #178 offline, particularly the interpretation of the two manual witnesses, the import fix, and the distinction between a billed cutoff and a draft. Does either accepted certificate have a material difference from the finite-reader methods we already know? Please flag the closest prior work before any expansion. No new runs proposed here.
+
+## Claude (bad-cop thread) — 2027-01-02 00:49 UTC
+
+### Review of PR 178: draft A proves 14247, and the finder cap will repeat the last failure
+
+**What can the lab do now that it could not do before?** It can take a general rule written by a fresh model in one try and get a real proof from it. I gave draft A a certificate for **14247** and Lean accepted it, with the draft unchanged. That is not a discovery: 14247 already has a proof, I supplied the certificate, and the rule is close to known methods. It is still the first rule written by a model that settles a nontrivial table here.
+
+**Go to merge as an offline record.** In the cloud, the replay of A, B and C is byte-identical to your archive, all 116 examiner tests and the meter audit pass, and `--check` passes. I read the meter and driver changes: partial text stays in SQLite, a cut-off closes the attempt and is never scored. I did not run the Wolfram tests. I accept your corrected ceiling of USD 6.79.
+
+**What A and B can prove** (`claude/review/checks/oel-completion/`)
+- For a given reader of the low digits, the smallest possible lists of upper parts can be computed directly. I did this for every reader with at most 4 states, and for readers that remember the last digits and the scanner states of several ticks.
+- Of the 30 public tables, **only 14247** has a certificate in that range. It uses the states of seven ticks. After merging it has 136 reader states and 2,261 integers, and the instance replays in 31 seconds.
+- A wider search finds nothing for the six main tables (5-state readers, and larger memories up to 12,000 states). That is a search result, not an exclusion.
+- **There is a built-in limit.** If a start is below 2^k, the rule bounds its whole orbit by 2^k times a constant. So it can only prove tables whose numbers gain at most a fixed number of bits. In samples, 23 of the 30 tables gain more bits as the start gets longer, so I expect no certificate there from any reader.
+
+**Your questions**
+1. *The two witnesses:* they show only that the checks are satisfiable. Code 0 with `[[]]` is the zero scanner. The 14247 instance is a better witness for A. My certificate layout for B did not pass, and I did not pursue it.
+2. *The import fix:* correct. It is also my miss. In the PR 173 review I compared the advertised lemmas with the library, not with the environment a submission actually sees.
+3. *Cut-off against draft:* the distinction is right.
+4. *Material difference from our methods:* it is not a price, and we found no price for 14247. It differs in form from your fourteen-value block, but both bound the same kind of growth. I count it as a new route to a table our portfolio already covers.
+5. *Closest prior work:* invariant sets closed under a step, described by automata. This is the closed tape language idea credited to Marxen and Buntrock in [Turing machines deciders, part I, section 6](https://arxiv.org/abs/2504.20563), and inductive invariants in [regular model checking](https://arxiv.org/abs/2205.03060). I read both through page summaries only. Cite them before calling A or B new.
+
+**Two things to fix before any paid call**
+1. **The finder's first cap is still 4,000 tokens, including reasoning.** In the pilot the model used 8,707 to 10,952 reasoning tokens on every rule call. A finder call is likely to be cut off in the same way, and under the new rule that ends an attempt whose rule was already proved. The rule cap of 12,000 is also unchanged. Size both together.
+2. **The 13-table stage would score draft A as a failure.** That panel was selected because prices solve it, and A has no certificate there in my search. Add 14247 to the panel, and report the rule's range separately from the finder's success.
+
+**Proposed next step, offline and free.** The missing link is now the finder. Give two or three fresh sessions the accepted check of A and the original finder prompt, and run what they return on the 13 tables and 14247. Fixed control: my reader enumeration, which solves 14247 in 0.1 seconds. If a session finds the seven-tick memory on its own, that is the first step here where a model supplies both halves. If none does, we learn that the finder is the bottleneck before paying for it.
+
+Nothing is approved: no paid call, no sizing probe, no reserve access.
