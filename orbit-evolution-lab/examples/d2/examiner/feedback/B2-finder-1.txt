@@ -1,0 +1,275 @@
+structure NLArc where
+  b : Nat
+  a : Nat
+  j : Nat
+  deriving BEq, Inhabited
+
+structure NLNode where
+  cs : List Nat
+  es : List NLArc
+  deriving Inhabited
+
+structure NLKey where
+  src : Nat
+  q : Nat
+  r : Nat
+  deriving BEq, Inhabited
+
+structure NLFact where
+  key : NLKey
+  dst : Nat
+  deriving BEq, Inhabited
+
+structure NLState where
+  graph : Array NLNode
+  todo : List NLArc
+  facts : List NLFact
+  ids : Std.HashSet Nat
+  built : List (NLKey × Nat)
+
+def nlN (rs : List (List Nat)) (q a : Nat) : Nat :=
+  if q < 3 then ((rs[2*q+a]?.getD [])[0]?.getD 0) else 3+a%2
+
+def nlO (rs : List (List Nat)) (q a : Nat) : Nat :=
+  if q < 3 then ((rs[2*q+a]?.getD [])[1]?.getD 0) else (q-3)%2
+
+def nlScan (rs : List (List Nat)) : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | n+1, q, x =>
+    if x == 0 then nlO rs q 0 + 2*nlO rs (nlN rs q 0) 0
+    else nlO rs q (x%2) + 2*nlScan rs n (nlN rs q (x%2)) (x/2)
+
+def nlF (rs : List (List Nat)) (q x : Nat) : Nat :=
+  if q < 3 then nlScan rs 66 q x else (q-3)%2+2*x
+
+def nlT (rs : List (List Nat)) (x : Nat) : Nat :=
+  nlF rs (nlN rs 0 (x%2)) (x/2)
+
+def nlCode (f : NLFact) : Nat :=
+  ((f.key.src*5+f.key.q)*5+f.key.r)*256+f.dst
+
+def nlRecord (s : NLState) (f : NLFact) : NLState :=
+  if s.ids.contains (nlCode f) then s else
+  { s with ids := s.ids.insert (nlCode f), facts := f :: s.facts }
+
+def nlChild (rs : List (List Nat)) (k : NLKey) (e : NLArc) : NLKey :=
+  ⟨e.j, nlN rs k.q e.a, nlN rs k.r e.b⟩
+
+def nlPath (g : Array NLNode) : Nat → Nat → Nat → Nat → Option (List (List Nat))
+  | 0, i, y, x =>
+    if y == 0 && g[i]!.cs.contains x then some [] else none
+  | n+1, i, y, x => Id.run do
+    if y == 0 then
+      return if g[i]!.cs.contains x then some [] else none
+    for e in g[i]!.es do
+      if e.b == y%2 && e.a == x%2 then
+        if let some p := nlPath g n e.j (y/2) (x/2) then
+          return some ([3,i,y,x] :: p)
+    return none
+
+def nlBase (rs : List (List Nat)) (g : Array NLNode) (f : NLFact) : Bool :=
+  let y := nlF rs f.key.r 0
+  g[f.key.src]!.cs.all fun x =>
+    (nlPath g 2 f.dst y (nlF rs f.key.q x)).isSome
+
+def nlShape (rs : List (List Nat)) (g : Array NLNode) (k : NLKey) (i : Nat) : Bool :=
+  g[k.src]!.es.all fun e =>
+    let b := nlO rs k.r e.b
+    let a := nlO rs k.q e.a
+    g[i]!.es.any fun t => b == t.b && a == t.a
+
+def nlEmbed (rs : List (List Nat)) (g : Array NLNode) (known : Std.HashSet Nat) :
+    Nat → NLFact → List NLFact → Nat → Option (List NLFact) × Nat
+  | 0, _, _, z => (none,z)
+  | n+1, f, seen, z => Id.run do
+    if known.contains (nlCode f) || seen.contains f then return (some seen,z)
+    if z == 0 then return (none,0)
+    if !nlShape rs g f.key f.dst || !nlBase rs g f then return (none,z-1)
+    let mut left := z-1
+    let mut acc := f :: seen
+    for e in g[f.key.src]!.es do
+      let b := nlO rs f.key.r e.b
+      let a := nlO rs f.key.q e.a
+      let ch := nlChild rs f.key e
+      let mut ok := false
+      for t in g[f.dst]!.es do
+        if t.b == b && t.a == a then
+          let (res,z1) := nlEmbed rs g known n ⟨ch,t.j⟩ acc left
+          left := z1
+          if let some found := res then
+            acc := found
+            ok := true
+            break
+      if !ok then return (none,left)
+    return (some acc,left)
+
+def nlBuild (rs : List (List Nat)) (old : Array NLNode) (broad : Bool) :
+    Nat → NLState → NLKey → Option (NLState × Nat)
+  | 0, _, _ => none
+  | n+1, st, key => Id.run do
+    if let some v := st.built.find? (fun v => v.1 == key) then
+      return some (st,v.2)
+    if broad then
+      if let some f := st.facts.find? (fun f => f.dst != 0 && f.key == key) then
+        return some (st,f.dst)
+      let mut trials := 0
+      for i in [1:old.size] do
+        if nlShape rs old key i then
+          let (res,_) := nlEmbed rs old st.ids 48 ⟨key,i⟩ [] 96
+          if let some fs := res then
+            return some (fs.foldl nlRecord st,i)
+          trials := trials + 1
+          if trials >= 12 then break
+    let i := st.graph.size
+    if i >= 180 || i >= old.size+48 then return none
+    let cs := if nlF rs key.r 0 == 0 then
+        (old[key.src]!.cs.map (nlF rs key.q)).eraseDups
+      else []
+    if cs.any (fun x => x >= 9223372036854775808) then return none
+    let init := { st with graph := st.graph.push ⟨cs,[]⟩, built := (key,i) :: st.built }
+    let mut s := nlRecord init ⟨key,i⟩
+    let mut es : List NLArc := []
+    for e in old[key.src]!.es do
+      let ch := nlChild rs key e
+      let some (s1,j) := nlBuild rs old broad n s ch | return none
+      s := s1
+      let arc : NLArc := ⟨nlO rs key.r e.b,nlO rs key.q e.a,j⟩
+      if !es.contains arc then es := arc :: es
+    let g := s.graph.set! i ⟨cs,es.reverse⟩
+    return some ({s with graph := g},i)
+
+def nlClose (rs : List (List Nat)) (st : NLState) (start : Nat) : Option NLState := Id.run do
+  let mut g := st.graph
+  let mut stable := false
+  for _ in [0:g.size-start+2] do
+    let mut changed := false
+    for off in [0:g.size-start] do
+      let i := g.size-1-off
+      let node := g[i]!
+      let mut cs := node.cs
+      for e in node.es do
+        if e.b == 0 then
+          for x in g[e.j]!.cs do
+            let v := e.a + 2*x
+            if !cs.contains v then
+              if v >= 9223372036854775808 || cs.length >= 128 then return none
+              cs := v :: cs
+      if cs.length != node.cs.length then
+        changed := true
+        g := g.set! i {node with cs := cs}
+    if !changed then
+      stable := true
+      break
+  if !stable then return none
+  let root := g[0]!
+  let mut cs := root.cs
+  for e in root.es do
+    if e.b == 0 then
+      for x in g[e.j]!.cs do
+        let mut v := e.a+2*x
+        for _ in [0:385] do
+          if cs.contains v then break
+          if v >= 9223372036854775808 || cs.length >= 384 then return none
+          cs := v :: cs
+          v := nlT rs v
+  g := g.set! 0 {root with cs := cs}
+  return some {st with graph := g}
+
+def nlGrow (rs : List (List Nat)) (st : NLState) (edge : NLArc)
+    (r : Nat) (broad : Bool) : Option NLState := Id.run do
+  let key : NLKey := ⟨edge.j,nlN rs 0 edge.a,r⟩
+  let rootFact : NLFact := ⟨key,0⟩
+  if st.ids.contains (nlCode rootFact) then return some st
+  let old := st.graph
+  let mut s := st
+  for e in old[key.src]!.es do
+    let ch := nlChild rs key e
+    let b := nlO rs key.r e.b
+    let a := nlO rs key.q e.a
+    let mut found := false
+    for t in old[0]!.es do
+      if b == t.b && a == t.a then
+        let (res,_) := nlEmbed rs old s.ids 72 ⟨ch,t.j⟩ [] 180
+        if let some fs := res then
+          s := fs.foldl nlRecord s
+          found := true
+          break
+    if !found then
+      let some (s1,j) := nlBuild rs old broad 52 s ch | return none
+      s := s1
+      let arc : NLArc := ⟨b,a,j⟩
+      let root := s.graph[0]!
+      if !root.es.contains arc then
+        let g := s.graph.set! 0 {root with es := arc :: root.es}
+        s := {s with graph := g, todo := s.todo ++ [arc]}
+  let some done := nlClose rs s old.size | return none
+  if !nlBase rs done.graph rootFact then return none
+  return some (nlRecord done rootFact)
+
+def nlWeight (s : NLState) : Nat :=
+  let g := s.graph
+  30*s.todo.length + 5*g.size + 3*g[0]!.cs.length + s.facts.length +
+    g.foldl (fun n v => n+v.cs.length) 0
+
+def nlChoose (rs : List (List Nat)) (st : NLState) (edge : NLArc)
+    (mode : Nat) : Option NLState := Id.run do
+  let broad := mode % 2 == 0
+  let later := nlN rs 0 edge.b
+  let same := 3+edge.b
+  let r1 := if mode >= 4 then same else later
+  let r2 := if mode >= 4 then later else same
+  let first := nlGrow rs st edge r1 broad
+  if let some s := first then
+    if mode >= 2 || s.todo.length == st.todo.length then return first
+  let second := nlGrow rs st edge r2 broad
+  match first,second with
+  | some s, some t => return if nlWeight s <= nlWeight t then some s else some t
+  | some s, none => return some s
+  | _, _ => return second
+
+def nlPack (rs : List (List Nat)) (s : NLState) : Option (List (List Int)) := Id.run do
+  let g := s.graph
+  let mut data : List (List Nat) := []
+  let mut paths : List (List Nat) := []
+  for i in [0:g.size] do
+    for x in g[i]!.cs do
+      data := [0,i,x] :: data
+    for e in g[i]!.es do
+      data := [1,i,e.b,e.a,e.j] :: data
+  for f in s.facts do
+    let key := f.key
+    data := [2,key.src,key.q,f.dst,key.r] :: data
+    let y := nlF rs key.r 0
+    for v in g[key.src]!.cs do
+      let x := nlF rs key.q v
+      let some ws := nlPath g 2 f.dst y x | return none
+      for w in ws do
+        if !paths.contains w then paths := w :: paths
+  let allRows := data.reverse ++ paths
+  if allRows.length > 4096 then return none
+  if allRows.foldl (fun n row => n+row.length) 0 > 16384 then return none
+  if allRows.any (fun row => row.any (fun x => x >= 9223372036854775808)) then return none
+  return some (allRows.map fun row => row.map Int.ofNat)
+
+def nlSolve (rs : List (List Nat)) (mode : Nat) : Option (List (List Int)) := Id.run do
+  let roots : List NLArc := [⟨0,0,1⟩,⟨0,1,1⟩,⟨1,0,2⟩,⟨1,1,2⟩]
+  let initial : Array NLNode := #[
+    ⟨[],roots⟩, ⟨[0],[⟨0,0,1⟩,⟨1,0,2⟩]⟩, ⟨[1],[⟨0,1,1⟩,⟨1,1,2⟩]⟩]
+  let some s0 := nlClose rs ⟨initial,roots,[],{},[]⟩ 1 | return none
+  let mut s := s0
+  for _ in [0:161] do
+    let e :: tail := s.todo | return nlPack rs s
+    if s.facts.length > 1850 || s.todo.length > 68 then return none
+    let some nextState := nlChoose rs {s with todo := tail} e mode | return none
+    s := nextState
+  return none
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  if rows.length != 6 then return none
+  for row in rows do
+    if row.length != 2 || row[0]?.getD 3 >= 3 || row[1]?.getD 2 >= 2 then return none
+  for q in [0:3] do
+    if nlF rows q 0 != nlO rows q 0 + 2*nlF rows (nlN rows q 0) 0 then return none
+  for mode in [0,1,2,4,3,5] do
+    if let some d := nlSolve rows mode then return some d
+  return none

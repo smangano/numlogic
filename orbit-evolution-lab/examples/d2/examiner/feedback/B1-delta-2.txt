@@ -1,0 +1,1 @@
+[["proof","rw [Nat.add_mul, Nat.add_mul] at hq","rw [Nat.add_mul (h (O i) (E i b)) (L (N i b)) v.1, Nat.add_mul (h (I i) b) (L i) v.1] at hq"]]

@@ -1,0 +1,271 @@
+[
+  {
+    "id": "A1",
+    "drafts": [
+      {
+        "file": "A1-rule-1.txt",
+        "sha256": "cc6b6b2e6a537d9ac567370d3195a7e90e5055088c0c3e44a1c5440f1b8cd9d1",
+        "example": {
+          "code": 42384,
+          "x": 3,
+          "y": 4
+        },
+        "digest": "10af096faf442551550445e7f5f57510dbbb5eb0e6c6eda3be8d468e5dea934b",
+        "status": "accepted"
+      },
+      {
+        "file": "A1-finder-1.txt",
+        "sha256": "185fc75e5f1c8c9f077e063cbb437b7a841f396fb0cc74bfc2cea20a9fe48052",
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "B1",
+    "drafts": [
+      {
+        "file": "B1-rule-1.txt",
+        "sha256": "bc97e580d3f8518269bd2e5058f3e6819ba0dc0dd3800afc5970c2a118d95382",
+        "example": {
+          "code": 16083,
+          "x": 1,
+          "y": 2
+        },
+        "status": "rejected",
+        "diagnostic": "submission.proof:72:20: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  m_1 ≥ 1\n  l_1 ≥ 0\n  k_1 ≥ 0\n  j_1 ≥ 0\n  i_1 ≥ 0\n  h_1 ≥ 0\n  g_1 ≥ 0\n  f_1 ≥ 0\n  e_1 ≥ 0\n  d_1 ≥ 0\n  c_1 ≥ 0\n  b_1 ≥ 0\n  b_1 + e_1 - i_1 + j_1 ≤ 0\n  a_1 ≥ 0\n  a_1 + d_1 + e_1 - f_1 ≥ 0\n  y ≥ 0\n  y + g_1 - h_1 ≥ 0\n  x ≥ 0\n  t ≥ 0\n  s ≥ 0\n  r ≥ 0\n  r + s + t - x - y - a_1 ≥ 0\n  r + s + t - x + d_1 - f_1 - h_1 + k_1 + l_1 ≤ -1\n  q ≥ 0\n  p ≥ 0\n  o ≥ 0\n  n ≥ 0\n  n + o - p - q ≥ 0\n  m ≥ 0\n  m + b_1 - c_1 ≥ 0\n  l ≥ 0\n  k ≥ 0\n  j ≥ 0\n  j + k - l - m ≥ 0\n  0 ≤ g ≤ 2\n  f ≥ 0\n  f - m_1 ≤ -1\n  e ≥ 0\n  e - m_1 ≤ -1\nwhere\n e := ↑↑(R (I i) b)\n f := ↑↑(R (O i) (E i b))\n g := ↑↑(next c (S i) b)\n j := ↑(a (I i) b)\n k := ↑(A i)\n l := ↑(a (O i) (E i b))\n m := ↑(A (N i b))\n n := ↑(h (I i) b)\n o := ↑(L i)\n p := ↑(h (O i) (E i b))\n q := ↑(L (N i b))\n r := ↑(w (I i) b)\n s := ↑(L i) * ↑(a (I i) b)\n t := ↑(K i)\n x := ↑(w (O i) (E i b))\n y := ↑(h (O i) (E i b)) * ↑(A (N i b))\n a_1 := ↑(K (N i b))\n b_1 := ↑v.fst\n c_1 := ↑u.fst\n d_1 := ↑v.snd\n e_1 := ↑(L (N i b)) * ↑v.fst\n f_1 := ↑u.snd\n g_1 := ↑(h (O i) (E i b)) * ↑v.fst\n h_1 := ↑(h (O i) (E i b)) * ↑u.fst\n i_1 := ↑(h (I i) b + L i) * ↑v.fst\n j_1 := ↑(D (O i) (8 + ↑(E i b))) * ↑v.fst\n k_1 := ↑(h (I i) b) * ↑v.fst\n l_1 := ↑(L i) * ↑v.fst\n m_1 := ↑d.length"
+      },
+      {
+        "file": "B1-rule-2.txt",
+        "sha256": "3e01575ba1c874c99b0f27c8f784fb8c2e2ce9050b1716124318def4e66190fb",
+        "example": {
+          "code": 16083,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "83523c34fe0dbd163eb624adaa480525744ea2ea80298979167e428dbf5778dd",
+        "status": "accepted"
+      },
+      {
+        "file": "B1-finder-1.txt",
+        "sha256": "a6bf92b8745a7d52349412fd10153c5e1438160cd4021c7dfd0b85366d8dfb16",
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "B2",
+    "drafts": [
+      {
+        "file": "B2-rule-1.txt",
+        "sha256": "97e607f3544d5912a4a6527ab1b81ed5e576e20eb0d3bbdb93e3aed2a9a07fe8",
+        "example": {
+          "code": 37550,
+          "x": 1,
+          "y": 2
+        },
+        "status": "rejected",
+        "diagnostic": "submission.check:17:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Decidable\n    (Flushes c ∧\n      C 0 0 ∧\n        (∀ (a : Bit), C (1 + ↑a) ↑a ∧ ∀ (b : Bit), E 0 (↑b) (↑a) (1 + ↑b) ∧ E (1 + ↑a) (↑b) (↑a) (1 + ↑b)) ∧\n          (∀ (l : Cell), l ∈ D → l.fst = 0 → I l = 0 → C 0 (tick c (B l))) ∧\n            (∀ (l : Cell),\n                l ∈ D →\n                  l.fst = 1 →\n                    B l ≤ 1 ∧\n                      A l ≤ 1 ∧\n                        (B l = 0 → ∀ (m : Cell), m ∈ D → m.fst = 0 → I m = J l → C (I l) (A l + 2 * B m)) ∧\n                          (I l = 0 → S (J l) (N 0 (A l)) 0 (N 0 (B l)) ∨ S (J l) (N 0 (A l)) 0 (3 + B l))) ∧\n              (∀ (l : Cell),\n                  l ∈ D →\n                    l.fst = 2 →\n                      (∀ (m : Cell), m ∈ D → m.fst = 0 → I m = I l → W (A l) (F (J l) 0) (F (B l) (B m))) ∧\n                \n[omitted]\ntoNat\nCell : Type := Nat × Nat × Nat × Nat × Nat\nD : List Cell := List.map (fun l => (V l 0, V l 1, V l 2, V l 3, V l 4)) d\nI : Cell → Nat := fun l => l.snd.fst\nB : Cell → Nat := fun l => l.snd.snd.fst\nA : Cell → Nat := fun l => l.snd.snd.snd.fst\nJ : Cell → Nat := fun l => l.snd.snd.snd.snd\nC : Nat → Nat → Prop := fun i x => (0, i, x, 0, 0) ∈ D\nE : Nat → Nat → Nat → Nat → Prop := fun i b a j => (1, i, b, a, j) ∈ D\nS : Nat → Nat → Nat → Nat → Prop := fun i q k r => (2, i, q, k, r) ∈ D\nW : Nat → Nat → Nat → Prop := fun i y x => if y = 0 then C i x else (3, i, y, x, 0) ∈ D\nQ : Nat → Fin 3 := fun n => ⟨n % 3, ⋯⟩\nO : Nat → Nat → Nat := fun q a => if q < 3 then out c (Q q) (low a) else (q - 3) % 2\nN : Nat → Nat → Nat := fun q a => if q < 3 then ↑(next c (Q q) (low a)) else 3 + a % 2\nF : Nat → Nat → Nat := fun q x => if q < 3 then scan c (Q q) x else (q - 3) % 2 + 2 * x\n⊢ ∀ (x : Nat), ∃ b, ∀ (t : Nat), run c x t ≤ b"
+      },
+      {
+        "file": "B2-rule-2.txt",
+        "sha256": "bbfa2a129f7f48638fdbd0f98e4c7d51075c7d76923df9b98b996b5cd154b722",
+        "example": {
+          "code": 37550,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "3ac32d222c392f4d6fad39eb670f0fc1b77334d5d5a5e57842bc6befd6754d24",
+        "status": "accepted"
+      },
+      {
+        "file": "B2-finder-1.txt",
+        "sha256": "ba859928c4d077cfe50eb748d3e3c33e03927017ac50283dbc6b3b4bc7b83a7f",
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "A2",
+    "drafts": [
+      {
+        "file": "A2-rule-1.txt",
+        "sha256": "3d6992a933af0c69bf6496365300ea6e8e8d8d6166bd6eaa6d6deb2f673d6a62",
+        "example": {
+          "code": 37550,
+          "x": 1,
+          "y": 2
+        },
+        "status": "debt",
+        "diagnostic": "unresolved premises, no credit"
+      },
+      {
+        "file": "A2-rule-2.txt",
+        "sha256": "e7cec054550f885629408ae404f5fbfe88a144cde39e091d3888b2d3d81aaa77",
+        "example": {
+          "code": 9264,
+          "x": 1,
+          "y": 3
+        },
+        "status": "rejected",
+        "diagnostic": "submission.proof:84:37: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 1\n  f ≥ 0\n  e ≥ 0\n  b ≥ 0\n  b - e - f ≥ 0\n  a ≥ 0\nwhere\n a := ↑(scan c (next c 0 i) (run c (x / 2) t))\n b := ↑u\n e := ↑(scan c (next c 0 0) (run c (x / 2) t))\n f := ↑(scan c (next c 0 1) (run c (x / 2) t))\n g := ↑x"
+      },
+      {
+        "file": "A2-rule-3.txt",
+        "sha256": "ecf01be2f36c6c423bdb1ccc0421f121759e20c43a563e8adeb6d324116c81a0",
+        "example": {
+          "code": 9264,
+          "x": 1,
+          "y": 3
+        },
+        "digest": "d8d5e10bcfd424dd3fd97218b8ca2abb7c1ad946f2678d350537accb43ece369",
+        "status": "accepted"
+      },
+      {
+        "file": "A2-finder-1.txt",
+        "sha256": "45a3446462c198a831123c2cf59e6e2c3b23d7d95f514d1b1bd91aef6ee0216c",
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "B3",
+    "drafts": [
+      {
+        "file": "B3-rule-1.txt",
+        "sha256": "2479c4cf9b250b33a3bde180437cf20bb9ee32e83787c13c47d45f494222a62a",
+        "example": {
+          "code": 531,
+          "x": 1,
+          "y": 2
+        },
+        "status": "rejected",
+        "diagnostic": "submission.proof:93:47: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g_1 ≥ 0\n  f_1 ≥ 0\n  e_1 ≥ 0\n  d_1 ≥ 0\n  d_1 + e_1 - f_1 - g_1 ≥ 0\n  c_1 ≥ 0\n  b_1 ≥ 0\n  b_1 - c_1 ≥ 0\n  a_1 ≥ 0\n  z ≥ 1\n  x ≥ 0\n  w ≥ 0\n  s ≥ 0\n  s - w ≥ 0\n  q ≥ 0\n  o ≥ 0\n  o + q ≥ 0\n  j ≥ 0\n  i ≥ 0\n  i + j ≥ 0\n  b ≥ 0\n  b - s - t ≥ 1\n  a ≥ 0\n  a - b ≤ -1\n  a - b + w ≥ 0\n  0 ≤ a - 2*t ≤ 1\nwhere\n a := ↑y\n b := ↑k\n i := ↑(mul (g e 1) 0) * ↑(base (go (g e 1) 0))\n j := ↑(off (g e 1) 0)\n o := ↑(mul (g e 4) 0) * ↑(base (go (g e 4) 0))\n q := ↑(off (g e 4) 0)\n s := ↑m\n t := ↑y / 2\n w := ↑(g f 0)\n x := ↑p\n z := ↑(g f 2)\n a_1 := ↑h\n b_1 := ↑v * ↑(g f 2)\n c_1 := ↑u * ↑(g f 5)\n d_1 := ↑r * ↑(g f 2)\n e_1 := ↑u * ↑(g f 3)\n f_1 := ↑u * ↑(g f 6)\n g_1 := ↑l * ↑(g f 2)\nsubmission.proof:95:76: error: Application type mismatch: The argument\n  hi\nhas type\n  g f 2 * price p (run c (pip\n[omitted]\n g f 5 * price h (y / 2) + g f 6\nin the application\n  dom u l v r (g f 2) (g f 3) (g f 5) (g f 6) (price p (run c (pipe qs (y / 2)) t)) (price h (y / 2)) hpos hslope hbias\n    hi\n  Nat.add_mul\n\nHint: Omit it from the simp argument list.\n  s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲N̲a̲t̲.̲m̲u̲l̲_̲a̲d̲d̲,̲\n  ̲ ̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲a̲s̲s̲o̲c̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲c̲o̲m̲m̲]̲ ̲a̲t̲ ̲h̲1̲ ̲h̲2̲ ̲h̲b̲ ̲⊢̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n  Nat.mul_assoc\n\nHint: Omit it from the simp argument list.\n  s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲N̲a̲t̲.̲m̲u̲l̲_̲a̲d̲d̲,̲\n  ̲ ̲ ̲N̲a̲t̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲c̲o̲m̲m̲]̲ ̲a̲t̲ ̲h̲1̲ ̲h̲2̲ ̲h̲b̲ ̲⊢̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nbacktrace:"
+      },
+      {
+        "file": "B3-rule-2.txt",
+        "sha256": "99a2ca570711eed300f9caa1fd8837c898d13f448a549b5ee8558292fdb0b47d",
+        "example": {
+          "code": 531,
+          "x": 1,
+          "y": 2
+        },
+        "status": "rejected",
+        "diagnostic": "  Nat.add_mul\n\nHint: Omit it from the simp argument list.\n  s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲N̲a̲t̲.̲m̲u̲l̲_̲a̲d̲d̲,̲\n  ̲ ̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲a̲s̲s̲o̲c̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲c̲o̲m̲m̲]̲ ̲a̲t̲ ̲h̲1̲ ̲h̲2̲ ̲h̲b̲ ̲⊢̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n  Nat.mul_assoc\n\nHint: Omit it from the simp argument list.\n  s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲N̲a̲t̲.̲m̲u̲l̲_̲a̲d̲d̲,̲\n  ̲ ̲ ̲N̲a̲t̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ ̲N̲a̲t̲.̲m̲u̲l̲_̲c̲o̲m̲m̲]̲ ̲a̲t̲ ̲h̲1̲ ̲h̲2̲ ̲h̲b̲ ̲⊢̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nbacktrace:"
+      },
+      {
+        "file": "B3-rule-3.txt",
+        "sha256": "12b63eef8c38e00bb7d788c188fee5e7dde1d69aacc65254c161b52a612bdb25",
+        "example": {
+          "code": 531,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "af72028761292caf77c1048ad17066ab557d9bc5c83e086dbc354c770063e8db",
+        "status": "accepted"
+      },
+      {
+        "file": "B3-finder-1.txt",
+        "sha256": "12968ee027a936a0857ee24727b31a56f4a0704215d3701c227b599c7661a046",
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "A3",
+    "drafts": [
+      {
+        "file": "A3-rule-1.txt",
+        "sha256": "25cd3ab99edf56007cf215730f776bf9f3de88b7cb13154495533c3e317337ac",
+        "example": {
+          "code": 39411,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "3436e0d441546230a22ae03674cbd1dbb9a39f0132753d8e11ef961d6eb2cfe7",
+        "status": "accepted"
+      },
+      {
+        "file": "A3-finder-1.txt",
+        "sha256": "fa36ea9f87b7ecfef62931305d46bc2405876d38aa60c59780437c8259d03b9a",
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "A4",
+    "drafts": [
+      {
+        "file": "A4-rule-1.txt",
+        "sha256": "87ac784dc05cdecba47098235b8f17d1c6cffb21598e70f52c938d538ff0adc9",
+        "example": {
+          "code": 37550,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "23a1e277fbd1f40d5830cd8563acb699547bfafbe0e3e9b3ef6cd7cf866673da",
+        "status": "rejected",
+        "diagnostic": "because its `Decidable` instance\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  | false, false => isTrue ⋯\n  | false, true => isFalse ⋯\n  | true, false => isFalse ⋯\n  | true, true => isTrue ⋯\n'test0' depends on axioms: [propext, sorryAx, Quot.sound]\n'bounded0' depends on axioms: [propext, sorryAx, Quot.sound]\n'wider' depends on axioms: [propext, Quot.sound]"
+      },
+      {
+        "file": "A4-rule-2.txt",
+        "sha256": "cad9dccb4cd35fe487ccb9135e5a81ba15f0bd2def21ed559403af96c7a05bc6",
+        "example": {
+          "code": 37550,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "1523fb2b32392aff3c83dacba3913c522a8b38d483e621e18bd6d64109ced2b9",
+        "status": "rejected",
+        "diagnostic": "is false\n'test0' depends on axioms: [propext, sorryAx, Quot.sound]\n'bounded0' depends on axioms: [propext, sorryAx, Quot.sound]\n'wider' depends on axioms: [propext, Quot.sound]"
+      },
+      {
+        "file": "A4-rule-3.txt",
+        "sha256": "995fbd3a987831cafe5ebc97c3f0a98123cb74fbbfebd364c3f5c34ac92fe06c",
+        "example": {
+          "code": 37550,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "1523fb2b32392aff3c83dacba3913c522a8b38d483e621e18bd6d64109ced2b9",
+        "status": "accepted"
+      },
+      {
+        "file": "A4-finder-1.txt",
+        "sha256": "6fb4458f7ff94eb20bf74d7caf9368b78165207ffdc5576e6a34dc9ff2e35e72",
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "B4",
+    "drafts": [
+      {
+        "file": "B4-rule-1.txt",
+        "sha256": "27cafc92dad47d3a74981aa73359ef9dd9f4519ce6d704b15860963956cb99b8",
+        "example": {
+          "code": 16083,
+          "x": 1,
+          "y": 2
+        },
+        "status": "rejected",
+        "diagnostic": "submission.proof:85:4: error: No goals to be solved"
+      },
+      {
+        "file": "B4-rule-2.txt",
+        "sha256": "3a8cfcc7b2ae876c35f687b3ee91352114deb50d1d78a0a9ab45e5cdcab0c1a6",
+        "example": {
+          "code": 16083,
+          "x": 1,
+          "y": 2
+        },
+        "digest": "78cbf7b33279a4a338cdf3498b71310ae5eb151b32278bc8aa03e82a45490c91",
+        "status": "accepted"
+      },
+      {
+        "file": "B4-finder-1.txt",
+        "sha256": "cd1649f0da7b827b0bdea1501aee668d33f9d2643496e6100f0d7d988060c37a",
+        "status": "accepted"
+      }
+    ]
+  }
+]

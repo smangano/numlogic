@@ -1,0 +1,50 @@
+[
+  {
+    "id": "A1",
+    "name": "Prices weighted by bit position",
+    "reason": "Add a charge for each adjacent pair of digits, plus a second charge multiplied by its position. The total bounds the bit width. Doubling any positive input strictly raises this score.",
+    "excluded": false
+  },
+  {
+    "id": "B1",
+    "name": "Position weights from a reader",
+    "reason": "A finite reader charges for each digit and weights the unread suffix. It adds one padding position per tick and proves that the second score cannot rise.",
+    "excluded": false
+  },
+  {
+    "id": "B2",
+    "name": "A partner that can pause",
+    "reason": "Pair x with its upper bits, obtained by dropping the lowest bit. A finite relation lets the smaller orbit advance or wait. A bound on the partner gives a bound on x.",
+    "excluded": false
+  },
+  {
+    "id": "A2",
+    "name": "Two ways to lift an orbit",
+    "reason": "After one step the original orbit follows the orbit from half the input through one of two maps. The partner always advances. This severely restricts cycle periods.",
+    "excluded": false
+  },
+  {
+    "id": "B3",
+    "name": "A price with a return deadline",
+    "reason": "A reader computes a score from digits by multiplication and addition. Each input must reach a score no larger than its own within a fixed deadline. Intermediate ticks can cost more.",
+    "excluded": false
+  },
+  {
+    "id": "A3",
+    "name": "A closed set of residues",
+    "reason": "Inside a closed set, width cannot increase above one bit or the current width, whichever is larger. Outside it, halving the values leaves ordinary ticks or pauses. This rules out cycles spanning two bits.",
+    "excluded": true
+  },
+  {
+    "id": "A4",
+    "name": "Two orbits in step",
+    "reason": "A finite relation pairs a value with its upper bits. Both orbits must tick together. The larger value is bounded by a constant plus a fixed multiple of its partner.",
+    "excluded": false
+  },
+  {
+    "id": "B4",
+    "name": "Two matrices for binary digits",
+    "reason": "Read a value by multiplying one two-by-two matrix per digit. The first coordinate bounds its width and cannot increase on ticks from a positive input. A step from zero has a separate allowance.",
+    "excluded": false
+  }
+]

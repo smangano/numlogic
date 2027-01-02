@@ -1,0 +1,11 @@
+Lockstep, largest width(x_t)-width(y_t), y_0 = x_0/2 (exhaustive to 17 bits; 4000 samples per width after, 600 ticks)
+code    8 bits  17 bits | 24  36  48  64
+13820     9      15     | 15  15  15  15
+40554    11      12     | 12  12  15  15
+5022      7      14     | 18  26  27  31
+28935    11      18     | 20  25  32  32
+13814    12      27     | 32  37  37  45
+40338    11      24     | 32  33  33  46
+1494     14      27     | 32  47  55  64
+bi.cpp: 18 settings, none closes (excess over 17 at round 8, or size limit).
+A4big.lean: A4's search with size limits lifted (54 -> 600 states), 8 settings each on 40554 and 13820: every one stops without a certificate.

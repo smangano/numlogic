@@ -1,0 +1,36 @@
+def search (rows : List (List Nat)) : Option (List (List Int)) :=
+  let entry := fun (q b : Nat) => rows.getD (2 * q + b) []
+  let move := fun (q b : Nat) => (entry q b).getD 0 0
+  let emitBit := fun (q b : Nat) => (entry q b).getD 1 0
+  let tailVal := fun (q : Nat) => emitBit q 0 + 2 * emitBit (move q 0) 0
+  let valid := (List.range 3).all fun q =>
+    tailVal q == emitBit q 0 + 2 * tailVal (move q 0)
+  let ids := List.range 9
+  let bits := List.range 2
+  let pairId := fun (a s : Nat) => 3 * a + s
+  let terminal := fun (k : Nat) =>
+    let a := k / 3
+    let z := tailVal (k % 3)
+    let a1 := move a (z % 2)
+    let a2 := move a1 (z / 2)
+    emitBit a (z % 2) + 2 * emitBit a1 (z / 2) + 4 * tailVal a2
+  let pairBit := fun (k b : Nat) => emitBit (k / 3) (emitBit (k % 3) b)
+  let advance := fun (k b : Nat) =>
+    pairId (move (k / 3) (emitBit (k % 3) b)) (move (k % 3) b)
+  let equivalent := fun (p : List Nat) (k l : Nat) => p.getD k 0 == p.getD l 0
+  let compatible := fun (p : List Nat) (k l : Nat) =>
+    equivalent p k l && terminal k == terminal l &&
+      bits.all (fun b =>
+        pairBit k b == pairBit l b && equivalent p (advance k b) (advance l b))
+  let refineClasses := fun (p : List Nat) =>
+    ids.map (fun k => (ids.find? (fun l => compatible p k l)).getD k)
+  let classes := (List.range 9).foldl (fun p _ => refineClasses p) (List.replicate 9 0)
+  let stable := ids.all (fun k => ids.all (fun l =>
+    !(equivalent classes k l) || compatible classes k l))
+  let closed := bits.all (fun i => bits.all (fun b =>
+    let lhs := advance (pairId 0 (move 0 i)) b
+    bits.any (fun j => equivalent classes lhs (pairId (move 0 j) (move 0 b)))))
+  if valid && tailVal 0 / 2 == 0 && stable && closed then
+    some [classes.map Int.ofNat]
+  else
+    none

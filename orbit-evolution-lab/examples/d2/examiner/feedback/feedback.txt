@@ -1,0 +1,1 @@
+Feedback from failed proofs: all targets have cycles on which the value rises and the width swings by two bits or more. No score that must drop on every rise can work. Nor can a profile whose first zero is always at the width or one later and must stay fixed on a cycle. Remember the fixed growth limit of method (3).

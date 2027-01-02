@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[Eight agents and one hint](milestones/Examiner-feedback.md)** · [Wolfram notebook](wolfram/ProofFeedback.nb). All eight authors supplied working examples. The old price method solved them too. Two independent proofs comparing pairs of orbits transferred to nine and six of the 24 controls. Neither group demonstrated a cycle spanning two bits with a verified rule or reached any of the six targets. Stop for review. No spending or reserve access.
+
 **[Four alternative proof rules](milestones/Examiner-alternatives.md)** · [Wolfram notebook](wolfram/AlternativeRules.nb). Lean accepted all four general proofs. None of the four finders produced evidence on any of the six targets. Short cycles rule out two of the rules regardless of search effort. The other two remain inconclusive. No spending or reserve access.
 
 **[Offline finder experiment](milestones/Examiner-finders.md)** · [Wolfram notebook](wolfram/FinderTrial.nb). Two finders rediscovered the seven-tick reader for 14247. Both reached the original 6 GiB limit. Claude later verified both certificates in Lean with more memory. Compare **Positive control** with **Higher-memory replay**. The original score stays at zero. None of the three programs returned data on the 13-machine panel. No paid calls or reserve access.
