@@ -1,0 +1,120 @@
+private def pipeMove (tab : Array Nat) : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | k+1, x, v =>
+    if x == 0 then 1 + tab[v]! / 2
+    else
+      let z := x - 1
+      let t := tab[2 * (z % 3) + v]!
+      1 + t / 2 + 3 * pipeMove tab k (z / 3) (t % 2)
+
+private def rawMove (tab : Array Nat) (depth width x v : Nat) : Nat :=
+  let m := 2^width
+  let s := x % (2*m)
+  let u := if s < m then 2*s + v else m + (2*s + v) % m
+  pipeMove tab depth (x / (2*m)) v * (2*m) + u
+
+private def tailScan (tab : Array Nat) : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | k+1, q, y =>
+    let t := tab[2*q + y%2]!
+    if y == 0 then t%2 + 2*(tab[2*(t/2)]! % 2)
+    else t%2 + 2 * tailScan tab k (t/2) (y/2)
+
+private def findGraph (tab : Array Nat) (depth width : Nat) :
+    Option (Array Nat × Array (Nat × Nat × Nat)) := Id.run do
+  let mut names : Array Nat := #[1]
+  let mut ids : Std.HashMap Nat Nat := {}
+  ids := ids.insert 1 0
+  let mut moves : Array Nat := #[]
+  for i in [:2730] do
+    if i >= names.size then break
+    let x := names[i]!
+    for v in [:2] do
+      let z := rawMove tab depth width x v
+      if let some j := ids[z]? then
+        moves := moves.push j
+      else
+        let j := names.size
+        if j >= 2730 then return none
+        ids := ids.insert z j
+        names := names.push z
+        moves := moves.push j
+  let n := names.size
+  let mut seen : Std.HashMap Nat Nat := {}
+  let mut edges : Array (Nat × Nat × Nat) := #[]
+  for v in [:2] do
+    let a := moves[v]!
+    let q := tab[v]! / 2
+    let tag := (3*a+q)*n
+    if !seen.contains tag then
+      seen := seen.insert tag 1
+      edges := edges.push (a,q,0)
+  for i in [:2730] do
+    if i >= edges.size then break
+    let (a,q,b) := edges[i]!
+    for v in [:2] do
+      let t := tab[2*q+v]!
+      let j := moves[2*a+v]!
+      let h := moves[2*b+t%2]!
+      let tag := (3*j+t/2)*n+h
+      if !seen.contains tag then
+        if edges.size >= 2730 then return none
+        seen := seen.insert tag 1
+        edges := edges.push (j,t/2,h)
+  return some (moves,edges)
+
+private def fillGraph (tab moves : Array Nat) (edges : Array (Nat × Nat × Nat)) :
+    Option (List (List Int)) := Id.run do
+  let n := moves.size / 2
+  let total := max n edges.size
+  let mut links : Array (List (Nat × Nat)) := Array.replicate n []
+  for e in edges do
+    let (a,q,b) := e
+    let l := links[a]!
+    links := links.set! a ((q,b)::l)
+  let mut ys : Array (List Nat) := Array.replicate n []
+  let mut todo : Array (Nat × Nat) := #[]
+  for i in [:n] do
+    todo := todo.push (i,0)
+  let mut high := 0
+  let mut used := 6*total
+  for i in [:16384] do
+    if i >= todo.size then break
+    let (a,y) := todo[i]!
+    for e in links[a]! do
+      let (q,b) := e
+      let t := tab[2*q+y%2]!
+      let j := moves[2*b+t%2]!
+      let z := tailScan tab 65 q y / 2
+      if z != 0 then
+        let l := ys[j]!
+        if !l.contains z then
+          if used >= 16384 || z >= 9223372036854775808 then return none
+          high := max high z
+          used := used+1
+          ys := ys.set! j (z::l)
+          todo := todo.push (j,z)
+  let mut ans : Array (List Int) := #[]
+  for i in [:total] do
+    let (a,q,b) := edges[i % edges.size]!
+    let u := if i < n then moves[2*i]! else 0
+    let v := if i < n then moves[2*i+1]! else 0
+    let l := if i < n then ys[i]! else []
+    let r := u :: v :: a :: q :: b :: (if i == 0 then high else 0) :: l
+    ans := ans.push (r.map Int.ofNat)
+  return some ans.toList
+
+def search (rows : List (List Nat)) : Option (List (List Int)) := Id.run do
+  if rows.length != 6 then return none
+  let tab := (rows.map fun r =>
+    2 * (((r[0]?).getD 0) % 3) + ((r[1]?).getD 0) % 2).toArray
+  for k in [:17] do
+    if let some (moves,edges) := findGraph tab k 0 then
+      if let some d := fillGraph tab moves edges then return some d
+    else break
+  for width in [1,2,3,4,5,6,7,8,9,10] do
+    for depth in [0,1,2,3,4,5,6,7,8] do
+      if let some (moves,edges) := findGraph tab depth width then
+        if let some d := fillGraph tab moves edges then return some d
+      else break
+  return none

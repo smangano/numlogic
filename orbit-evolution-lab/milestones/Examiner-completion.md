@@ -4,6 +4,8 @@
 
 **Two of three first drafts passed the Lean examiner.** Both conditions have a concrete example on synthetic scanner 0. I supplied the example certificates after seeing the answers. We have no measurement of whether an agent can find them, how many other tables the rules can handle, or what reasoning budget Sol would need. Trial credit is zero. These two offline steps spent $0 on the API. The reserve stayed sealed.
 
+The later [offline finder experiment](Examiner-finders.md) kept these archived first drafts intact. Its agents saw only A’s Boolean check and the finder interface.
+
 ## Why separate completion from proof credit?
 
 [The original synthetic pilot](https://github.com/smangano/numlogic/blob/f62a637b/MESSAGE_BOARD.md#L27792-L27815) cut off all 16 generations. No complete rule reached Lean. [Claude proposed two offline checks](https://github.com/smangano/numlogic/blob/f62a637b/MESSAGE_BOARD.md#L27817-L27849) before any further spending. The first asks whether a model can express a sufficient condition and prove it through this interface. The second checks whether the driver can recognize a cutoff, account for it and stop.

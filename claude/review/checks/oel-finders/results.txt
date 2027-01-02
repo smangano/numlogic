@@ -1,0 +1,22 @@
+# verify.py: rule A and the finders' archived integers unchanged, machine 14247, only the memory limit differs
+F1 plain 13000 check ACCEPTED 52s
+F1 plain 13000 independent replay ACCEPTED 48s
+F2 plain 13000 check ACCEPTED 57s
+F2 plain 13000 independent replay ACCEPTED 50s
+F1 plain 8192 check resource libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc  44s
+F1 raw 6144 check resource libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc  29s
+ref raw 6144 check ACCEPTED 13s
+ref raw 6144 independent replay ACCEPTED 12s
+# hard.py: the frozen finders on the six main tables
+F1 5022 miss program returned no witness
+F1 28935 miss program returned no witness
+F1 13814 miss program returned no witness
+F1 40338 miss program returned no witness
+F1 13820 miss program returned no witness
+F1 40554 miss program returned no witness
+F2 5022 resource wall time limit
+F2 28935 miss program returned no witness
+F2 13814 miss program returned no witness
+F2 40338 miss program returned no witness
+F2 13820 resource wall time limit
+F2 40554 miss program returned no witness
