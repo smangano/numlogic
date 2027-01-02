@@ -1,0 +1,12 @@
+Notebook[{
+ Cell["Orbit Evolution Lab", "Title", FontColor -> RGBColor["#19364B"]],
+ Cell["Can a fourth proof method reach more machines?", "Subtitle", FontColor -> RGBColor["#006F6D"]],
+ Cell["Choose Evaluation → Evaluate Notebook. Four fresh sessions saw the same three existing proof methods and their limitations. They received no target tables or worked solutions. This viewer reads local records without running agent code or contacting a model.", "Text"],
+ Cell[BoxData[RowBox[{"Get","[",RowBox[{"FileNameJoin","[",RowBox[{"{",RowBox[{RowBox[{"NotebookDirectory","[","]"}],",","\"AlternativeRules.wl\""}],"}"}],"]"}],"]"}]],"Input",InitializationCell -> True],
+ Cell[BoxData[RowBox[{"OrbitEvolutionLab`AlternativeRules`AlternativeRulesView","[","]"}]],"Input"],
+ Cell["What counts as progress?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["The existing methods cover 24 of 30 public machines. The six remaining machines have individual proofs elsewhere. Only a verified application on one of those six extends the portfolio. Check the other 24 to see which familiar results each method recovers.", "Text"],
+ Cell["How do I read a result?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["A general theorem ensures that passing its test implies bounded orbits for every starting value. A finder still has to produce data that pass the test on a particular machine. Select a machine to inspect each stage. Under Drafts you can read the programs and diagnostics as text.", "Text"]
+},WindowTitle -> "Orbit Evolution Lab   |   Alternative rules", WindowSize -> {1040,970},
+ CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
