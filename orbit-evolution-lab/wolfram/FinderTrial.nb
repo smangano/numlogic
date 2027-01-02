@@ -7,7 +7,9 @@ Notebook[{
  Cell["What does a usable finder do?", "Section", FontColor -> RGBColor["#19364B"]],
  Cell["The examiner runs the program on synthetic machine 0. A valid response freezes the program, even if it returns none. Only a failed smoke test allows a repair. Each frozen program then gets six transition rows per machine. A miss leaves the question open.", "Text"],
  Cell["Why separate machine 14247?", "Section", FontColor -> RGBColor["#19364B"]],
- Cell["The original 13 machines have known proofs using a different rule. For 14247, Claude had already supplied a compressed witness for A’s rule. Compare the finders with that witness under Positive control. Only Lean’s kernel can verify a proof application. The control stays outside the panel totals.", "Text"],
+ Cell["The original 13 machines have known proofs using a different rule. For 14247, Claude had already supplied a compressed witness for A’s rule. Compare the finders with that witness under Positive control. The control stays outside the panel totals.", "Text"],
+ Cell["What happened with more memory?", "Section", FontColor -> RGBColor["#19364B"]],
+ Cell["Choose Higher-memory replay to see Claude’s later Lean checks of the two saved certificates for 14247. Both passed. The original results keep the 6 GiB trial limit and zero finder credit. This notebook reads the verification log without launching Lean.", "Text"],
  Cell["Choose Saved text to inspect the first prompt and each submission. See CompletionCheck.nb for A’s original check and proof.", "Text"]
 },WindowTitle -> "Orbit Evolution Lab   |   Finder trial", WindowSize -> {1020,980},
  CellContext -> Notebook, StyleDefinitions -> "Default.nb", LightDark -> "Light", Background -> White]
