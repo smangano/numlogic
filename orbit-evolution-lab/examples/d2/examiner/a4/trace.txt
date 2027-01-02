@@ -1,0 +1,17 @@
+def explain (a : Array Nat) (orbit : List Nat) (depth : Nat) (sensitive : Bool) :
+    List Int := Id.run do
+  let mut g := paStart
+  let mut info : List Int := [if sensitive then 1 else 0, depth]
+  for _ in [:28] do
+    let arcs := g.foldl (fun k v => k + v.2.length) 0
+    info := Int.ofNat arcs :: Int.ofNat g.size :: info
+    if arcs > 320 then return -1 :: info.reverse
+    let (h,ids,roots) := paImage a g
+    let some b := paBounds h | return -2 :: info.reverse
+    let (can,dest) := paSim g.size h ids
+    if roots.all (fun q => can[q]! % 2 == 1) then
+      return (if (paEmit a orbit g h roots can dest b).isSome then 1 else -3) :: info.reverse
+    let colors := paColors a h b depth sensitive
+    let some res := paExpand g h roots can dest colors | return -4 :: info.reverse
+    g := res
+  return -5 :: info.reverse

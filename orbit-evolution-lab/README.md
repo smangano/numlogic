@@ -2,6 +2,8 @@
 
 **Can a program invent a useful mathematical method before it can solve the problem that needs it?**
 
+**[A4 finder trial](milestones/A4-finders.md)** · [Wolfram notebook](wolfram/A4Finders.nb). With A4 fixed, each of three fresh agents proved both controls. A predicate refinement comparison proved one. All four missed 13820 and 40554 before reaching the proof checker. Coverage stays at 24 of 30. Exact width gaps of 67 and 64 bits rule out A4 on both targets under its current coefficient limit. No spending or reserve access.
+
 **[Eight agents and one hint](milestones/Examiner-feedback.md)** · [Wolfram notebook](wolfram/ProofFeedback.nb). All eight authors supplied working examples. The old price method solved them too. Two independent proofs comparing pairs of orbits transferred to nine and six of the 24 controls. Neither group demonstrated a cycle spanning two bits with a verified rule or reached any of the six targets. Stop for review. No spending or reserve access.
 
 **[Four alternative proof rules](milestones/Examiner-alternatives.md)** · [Wolfram notebook](wolfram/AlternativeRules.nb). Lean accepted all four general proofs. None of the four finders produced evidence on any of the six targets. Short cycles rule out two of the rules regardless of search effort. The other two remain inconclusive. No spending or reserve access.

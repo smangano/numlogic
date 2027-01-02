@@ -1,0 +1,354 @@
+[
+  {
+    "code": 13820,
+    "depth": 0,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        7,
+        28
+      ],
+      [
+        14,
+        62
+      ],
+      [
+        27,
+        124
+      ],
+      [
+        48,
+        227
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 13820,
+    "depth": 0,
+    "sensitive": true,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        7,
+        28
+      ],
+      [
+        15,
+        68
+      ],
+      [
+        28,
+        129
+      ],
+      [
+        50,
+        229
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 13820,
+    "depth": 1,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        32
+      ],
+      [
+        28,
+        92
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 13820,
+    "depth": 1,
+    "sensitive": true,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        32
+      ],
+      [
+        29,
+        94
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 13820,
+    "depth": 2,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        32
+      ],
+      [
+        41,
+        105
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 13820,
+    "depth": 3,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        32
+      ],
+      [
+        43,
+        107
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 13820,
+    "depth": 5,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        32
+      ],
+      [
+        43,
+        107
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 13820,
+    "depth": 16,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        32
+      ],
+      [
+        43,
+        107
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 0,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        7,
+        25
+      ],
+      [
+        14,
+        63
+      ],
+      [
+        27,
+        145
+      ],
+      [
+        48,
+        268
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 0,
+    "sensitive": true,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        7,
+        25
+      ],
+      [
+        15,
+        68
+      ],
+      [
+        28,
+        151
+      ],
+      [
+        50,
+        274
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 1,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        28
+      ],
+      [
+        27,
+        76
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 1,
+    "sensitive": true,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        28
+      ],
+      [
+        28,
+        77
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 2,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        28
+      ],
+      [
+        33,
+        81
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 3,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        28
+      ],
+      [
+        34,
+        82
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 5,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        28
+      ],
+      [
+        34,
+        82
+      ]
+    ],
+    "reason": "expansion stopped"
+  },
+  {
+    "code": 40554,
+    "depth": 16,
+    "sensitive": false,
+    "path": [
+      [
+        3,
+        8
+      ],
+      [
+        11,
+        28
+      ],
+      [
+        34,
+        82
+      ]
+    ],
+    "reason": "expansion stopped"
+  }
+]
